@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "The identifier the registration endpoint issued for the new public client.",
+  "type": "object",
+  "required": [
+    "client_id",
+    "client_id_issued_at"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "client_id_issued_at": {
+      "type": "integer",
+      "format": "int64"
+    }
+  }
+}

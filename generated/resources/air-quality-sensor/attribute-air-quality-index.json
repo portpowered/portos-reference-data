@@ -1,0 +1,25 @@
+{
+  "description": "The air quality index the device reports, with the standard the value is measured in.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "integer",
+      "description": "Air quality index value",
+      "minimum": 0
+    },
+    "standard": {
+      "type": "string",
+      "description": "Air quality standard",
+      "enum": [
+        "AIR_QUALITY_INDEX",
+        "PARTS_PER_MILLION_2_5",
+        "PARTS_PER_MILLION_10"
+      ]
+    }
+  },
+  "required": [
+    "value",
+    "standard"
+  ],
+  "additionalProperties": false
+}

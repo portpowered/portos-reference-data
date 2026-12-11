@@ -1,0 +1,16 @@
+{
+  "description": "The temperature the water heater is set to reach, in degrees Celsius.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Temperature setpoint in degrees Celsius",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

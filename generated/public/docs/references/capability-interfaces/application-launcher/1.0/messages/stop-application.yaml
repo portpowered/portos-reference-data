@@ -1,3 +1,4 @@
+description: Close an application that is running on the device.
 type: object
 properties:
   catalogVendorId:

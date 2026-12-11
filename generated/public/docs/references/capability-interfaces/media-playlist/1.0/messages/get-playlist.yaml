@@ -1,3 +1,6 @@
+description: >-
+  Retrieve the contents of a playlist. Use the continuation token to read
+  further pages.
 type: object
 properties:
   playlistId:

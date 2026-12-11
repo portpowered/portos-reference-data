@@ -4,9 +4,8 @@ properties:
     type: array
     maxItems: 8
     description: >-
-      Optional public STUN configuration passed to the browser's standard RTCIceServer interface.
-      Omitted or empty means no ICE servers. Gathering starts only when a caller deliberately
-      initiates a session. TURN and credentials are excluded.
+      Optional public STUN servers for the browser's RTCIceServer interface. Omitted or empty means
+      none. TURN and credentials are excluded.
     items:
       type: object
       description: >-
@@ -137,6 +136,38 @@ properties:
     enum:
       - FULL_OFFER
       - TRICKLE
+  sessionModes:
+    type: array
+    minItems: 1
+    maxItems: 2
+    uniqueItems: true
+    description: >-
+      Session modes the endpoint accepts in initiate-session-with-offer. Omitted means SINGLE_PEER
+      only. SHARED attaches the caller as one subscriber of a live session that several callers
+      share.
+    items:
+      type: string
+      enum:
+        - SINGLE_PEER
+        - SHARED
+  offerModes:
+    type: array
+    minItems: 1
+    maxItems: 2
+    uniqueItems: true
+    description: >-
+      Who makes the offer: CALLER_OFFER (initiate-session-with-offer) or ENDPOINT_OFFER
+      (initiate-session-for-answer, SHARED only). Omitted means CALLER_OFFER only.
+    items:
+      type: string
+      enum:
+        - CALLER_OFFER
+        - ENDPOINT_OFFER
+  maxSharedSubscribers:
+    type: integer
+    minimum: 1
+    maximum: 16
+    description: Most subscribers a SHARED session holds at once. Present only when sessionModes lists SHARED.
   messageAuthorizationRequirements:
     type: array
     description: Per-message authorization requirements for RTC session messages.

@@ -8,6 +8,7 @@
       "pattern": "^port1/[^/]+/[^/]+/auth-links/[^/]+$"
     },
     "ownerId": {
+      "readOnly": true,
       "type": "string",
       "description": "The owner ID of the auth link"
     },
@@ -27,10 +28,20 @@
       "description": "The ID of the associated plugin"
     },
     "owner": {
-      "$ref": "/docs/references/schemas/Principal.json"
+      "readOnly": true,
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/Principal.json"
+        }
+      ]
     },
     "status": {
-      "$ref": "/docs/references/schemas/AuthLinkStatus.json"
+      "readOnly": true,
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/AuthLinkStatus.json"
+        }
+      ]
     },
     "authorizationVariantId": {
       "type": "string",
@@ -49,7 +60,12 @@
       "description": "The quoted strong entity tag of the auth link, for If-Match"
     },
     "readiness": {
-      "$ref": "/docs/references/schemas/AuthLinkReadiness.json"
+      "readOnly": true,
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/AuthLinkReadiness.json"
+        }
+      ]
     }
   }
 }

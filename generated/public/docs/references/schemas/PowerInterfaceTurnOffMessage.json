@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Turn the device off.",
   "type": "object",
   "additionalProperties": false
 }

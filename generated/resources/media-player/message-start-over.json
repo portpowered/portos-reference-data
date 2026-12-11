@@ -1,4 +1,5 @@
 {
+  "description": "Restart the current item from the beginning.",
   "type": "object",
   "additionalProperties": false
 }

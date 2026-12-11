@@ -1,3 +1,4 @@
+description: Search for tracks, albums, artists, playlists, shows or episodes with a query.
 type: object
 properties:
   query:
@@ -6,8 +7,9 @@ properties:
   type:
     type: string
     description: >-
-      Resource kind: track, album, artist, playlist, show or episode when
-      advertised. Defaults to track
+      Resource kind in lower case (track, album, artist, playlist, show or
+      episode), when advertised. Defaults to track. supportedSearchTypes lists
+      the same kinds in upper case.
     default: track
   album:
     type: string
@@ -20,8 +22,8 @@ properties:
   year:
     type: string
     description: >-
-      Search by year, can only be used when searching albums, years, and tracks.
-      You can pass a range like 1990-2000
+      Search by year. It can only be used when searching albums, artists and
+      tracks. You can pass a range such as 1990-2000.
   maxResults:
     type: integer
     minimum: 1

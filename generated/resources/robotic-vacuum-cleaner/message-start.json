@@ -1,4 +1,5 @@
 {
+  "description": "Start a cleaning run.",
   "type": "object",
   "additionalProperties": false
 }

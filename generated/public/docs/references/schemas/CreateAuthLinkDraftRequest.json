@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Create a draft auth link for a plugin authorization variant.",
+  "description": "Full writable draft representation. Omitted write-only OAuth credentials retain their encrypted stored value on replacement.",
   "additionalProperties": false,
   "required": [
     "pluginId",
@@ -9,6 +9,10 @@
     "regionalizationId"
   ],
   "properties": {
+    "id": {
+      "type": "string",
+      "description": "Existing draft ID for full replacement. Omit to create a server-assigned draft."
+    },
     "pluginId": {
       "type": "string",
       "description": "The plugin the link is for."
@@ -32,42 +36,10 @@
       "description": "The customer OAuth client, either an existing secret or new client credentials.",
       "oneOf": [
         {
-          "type": "object",
-          "title": "ExistingOAuthClient",
-          "additionalProperties": false,
-          "required": [
-            "secretId"
-          ],
-          "properties": {
-            "secretId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048,
-              "description": "An existing OAuth client secret owned by the caller."
-            }
-          }
+          "$ref": "/docs/references/schemas/ExistingOAuthClient.json"
         },
         {
-          "type": "object",
-          "title": "NewOAuthClient",
-          "additionalProperties": false,
-          "required": [
-            "clientId",
-            "clientSecret"
-          ],
-          "properties": {
-            "clientId": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048
-            },
-            "clientSecret": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048,
-              "writeOnly": true
-            }
-          }
+          "$ref": "/docs/references/schemas/NewOAuthClient.json"
         }
       ]
     }

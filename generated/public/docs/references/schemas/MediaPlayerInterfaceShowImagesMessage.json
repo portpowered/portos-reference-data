@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MediaPlayerInterfaceShowImagesMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-player",
+  "x-name": "show-images",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Show base64 images as a slideshow on the endpoint's screen, replacing what its own player plays. Requires a supportedImageMimeTypes entry for every image's mimeType.",
+  "type": "object",
+  "properties": {
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "description": "The images in the order they show.",
+      "items": {
+        "$ref": "/docs/references/schemas/PlayableImage.json"
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Optional name shown as now-playing name, so a state read can tell which slideshow shows."
+    },
+    "secondsPerImage": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60,
+      "default": 8,
+      "description": "How long each image shows before the next."
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "description": "Start over after the last image. False stops paused on the last image."
+    }
+  },
+  "required": [
+    "images"
+  ],
+  "additionalProperties": false
+}

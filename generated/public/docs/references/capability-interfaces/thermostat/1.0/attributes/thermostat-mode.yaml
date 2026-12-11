@@ -1,3 +1,4 @@
+description: 'The mode the thermostat is in: heat, cool, auto, eco or off.'
 type: object
 properties:
   value:

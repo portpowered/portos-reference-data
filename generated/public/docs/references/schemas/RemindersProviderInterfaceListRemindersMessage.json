@@ -6,6 +6,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
   "description": "List reminder lists and their reminders. Omit listId to enumerate all lists.",
   "type": "object",
   "additionalProperties": false,

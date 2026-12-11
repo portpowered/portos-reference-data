@@ -1,0 +1,30 @@
+description: List note summaries.
+type: object
+additionalProperties: false
+required:
+  - notes
+properties:
+  notes:
+    type: array
+    items:
+      description: Identifying information for a note.
+      type: object
+      additionalProperties: false
+      required:
+        - noteId
+      properties:
+        noteId:
+          type: string
+          minLength: 1
+        folderId:
+          type: string
+          minLength: 1
+        title:
+          type: string
+        snippet:
+          type: string
+      title: NoteSummary
+  nextCursor:
+    type: string
+    minLength: 1
+title: NotesProviderInterfaceListNotesResponseMessage

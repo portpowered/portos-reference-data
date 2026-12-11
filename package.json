@@ -1,6 +1,6 @@
 {
   "name": "@portpowered/reference-data",
-  "version": "0.5.27",
+  "version": "0.5.28",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -11,12 +11,32 @@
   },
   "type": "module",
   "files": [
-    "generated",
     "README.md",
+    "go.mod",
+    "assets.go",
+    "assets_test.go",
+    "devices.ts",
+    "device-graph-storage.d.ts",
+    "generated/authorization",
+    "generated/capabilities",
+    "generated/guides",
+    "generated/openapi",
+    "generated/resources",
+    "generated/public/auth.md",
+    "generated/public/llms.txt",
+    "generated/public/docs",
     "scripts/public-hosts.mjs",
+    "scripts/catalog-reference-hosts.mjs",
+    "scripts/device-discovery-routes.mjs",
+    "scripts/device-graph-storage.mjs",
     "scripts/validate-public-assets.mjs"
   ],
   "exports": {
+    "./devices/types": "./devices.ts",
+    "./devices/graph-storage": {
+      "types": "./device-graph-storage.d.ts",
+      "default": "./scripts/device-graph-storage.mjs"
+    },
     "./capabilities": "./generated/capabilities/capabilities.json",
     "./openapi": "./generated/openapi/openapi.json",
     "./guides": "./generated/guides/guides.json",

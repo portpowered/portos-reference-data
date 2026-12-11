@@ -1,0 +1,27 @@
+{
+  "description": "A view that answered or offered has ended, and why.",
+  "type": "object",
+  "required": [
+    "viewId",
+    "reason"
+  ],
+  "properties": {
+    "viewId": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "description": "STOPPED_BY_USER (back or home), STOPPED_BY_REQUEST (stop-viewing), SESSION_ENDED, CONNECTION_LOST, MAX_DURATION, REPLACED by a newer view, or NO_ANSWER (no answer in time).",
+      "enum": [
+        "STOPPED_BY_USER",
+        "STOPPED_BY_REQUEST",
+        "SESSION_ENDED",
+        "CONNECTION_LOST",
+        "MAX_DURATION",
+        "REPLACED",
+        "NO_ANSWER"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

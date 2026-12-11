@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "A data channel both peers create out of band: ordered, negotiated, with this label and SCTP stream id.",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "id"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The channel's label; send-viewing-data names it."
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1023,
+      "description": "The SCTP stream id both peers use."
+    }
+  }
+}

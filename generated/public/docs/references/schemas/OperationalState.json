@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.",
+  "enum": [
+    "STOPPED",
+    "RUNNING",
+    "PAUSED",
+    "ERROR",
+    "CHARGING",
+    "DOCKED",
+    "RETURNING_TO_DOCK",
+    "DOCK_MAINTENANCE",
+    "GOING_TO_POINT"
+  ],
+  "x-enum-varnames": [
+    "OperationalStateStopped",
+    "OperationalStateRunning",
+    "OperationalStatePaused",
+    "OperationalStateError",
+    "OperationalStateCharging",
+    "OperationalStateDocked",
+    "OperationalStateReturningToDock",
+    "OperationalStateDockMaintenance",
+    "OperationalStateGoingToPoint"
+  ]
+}

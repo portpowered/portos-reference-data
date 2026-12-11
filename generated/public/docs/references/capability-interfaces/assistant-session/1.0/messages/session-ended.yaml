@@ -1,0 +1,33 @@
+description: >-
+  A session ended; reason says why. COMPLETED means a listen:false session gave
+  its reply, REMOTE means an agent sent end-session. Transcripts are never
+  included.
+type: object
+required:
+  - sessionId
+  - origin
+  - reason
+  - endedAt
+properties:
+  sessionId:
+    type: string
+    minLength: 1
+    maxLength: 128
+  origin:
+    type: string
+    enum:
+      - WAKE
+      - REMOTE
+  reason:
+    type: string
+    enum:
+      - USER
+      - TIMEOUT
+      - MUTED
+      - COMPLETED
+      - REMOTE
+      - ERROR
+  endedAt:
+    type: string
+    format: date-time
+additionalProperties: false

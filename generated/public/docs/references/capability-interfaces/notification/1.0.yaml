@@ -6,9 +6,14 @@ description: >-
   delivery flow to the rest of an integration.
 messages:
   - name: notification
-    description: null
+    description: >-
+      A notification delivered to target users, with its title, body, priority and delivery
+      channels.
     directionality: out
     schema:
+      description: >-
+        A notification delivered to target users, with its title, body, priority and delivery
+        channels.
       type: object
       properties:
         notificationId:
@@ -58,9 +63,10 @@ messages:
         - body
       additionalProperties: false
   - name: notification-schedule
-    description: null
+    description: Schedule recurring or future push notifications.
     directionality: in
     schema:
+      description: Schedule recurring or future push notifications.
       type: object
       properties:
         scheduleId:
@@ -173,9 +179,10 @@ messages:
         - schedule
       additionalProperties: false
   - name: notification-trigger
-    description: null
+    description: Trigger a push notification immediately or when conditions are met.
     directionality: in
     schema:
+      description: Trigger a push notification immediately or when conditions are met.
       type: object
       properties:
         triggerId:
@@ -316,7 +323,51 @@ messages:
         - notification
       additionalProperties: false
 attributes: []
-configuration: null
+configuration:
+  description: >-
+    Notifications can be triggered immediately or scheduled. Follow notification events to connect
+    the delivery flow to the rest of an integration.
+  type: object
+  properties:
+    maxTitleLength:
+      type: integer
+      description: Maximum length of notification titles
+      minimum: 1
+      maximum: 200
+      default: 200
+    maxBodyLength:
+      type: integer
+      description: Maximum length of notification body text
+      minimum: 1
+      maximum: 2000
+      default: 2000
+    supportedChannels:
+      type: array
+      items:
+        type: string
+        enum:
+          - PUSH
+          - EMAIL
+          - SMS
+          - IN_APP
+          - WEBHOOK
+      description: Supported notification channels
+    defaultPriority:
+      type: string
+      description: Default priority for notifications
+      enum:
+        - LOW
+        - NORMAL
+        - HIGH
+        - URGENT
+      default: NORMAL
+  required:
+    - maxTitleLength
+    - maxBodyLength
+    - supportedChannels
+    - defaultPriority
+  additionalProperties: false
+  title: NotificationCapabilityInterfaceConfiguration
 authorization:
   configuration: endpoint:read
   attributes: endpoint:read

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NotesProviderInterfaceListNoteFoldersMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/notes-provider",
+  "x-name": "list-note-folders",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "x-state-changing": false,
+  "description": "List note folders.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque next-page cursor."
+    }
+  }
+}

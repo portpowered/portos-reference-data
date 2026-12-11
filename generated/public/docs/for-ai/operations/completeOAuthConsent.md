@@ -45,17 +45,7 @@ post:
     content:
       application/json:
         schema:
-          type: object
-          required:
-            - request_id
-            - approved
-          properties:
-            request_id:
-              type: string
-            approved:
-              type: boolean
-            scope:
-              type: string
+          $ref: /docs/references/schemas/OAuthAuthorizeConsentRequest.json
         example:
           request_id: SERVER_ISSUED_PENDING_REQUEST_ID
           approved: true
@@ -67,13 +57,7 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            required:
-              - redirect_url
-            properties:
-              redirect_url:
-                type: string
-                format: uri
+            $ref: /docs/references/schemas/OAuthAuthorizeConsentResponse.json
           example:
             redirect_url: >-
               https://auth.portoperatingsystem.com/oauth/authorization-response?request_id=SERVER_ISSUED_RESPONSE_ID
@@ -86,6 +70,7 @@ post:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [OAuthAuthorizeConsentRequest.json](/docs/references/schemas/OAuthAuthorizeConsentRequest.json)
+- [OAuthAuthorizeConsentResponse.json](/docs/references/schemas/OAuthAuthorizeConsentResponse.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

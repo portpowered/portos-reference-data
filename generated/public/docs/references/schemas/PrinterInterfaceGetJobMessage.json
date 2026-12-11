@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrinterInterfaceGetJobMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/printer",
+  "x-name": "get-job",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "x-state-changing": false,
+  "description": "Read a print job, for example to confirm that it completed.",
+  "type": "object",
+  "properties": {
+    "jobId": {
+      "$ref": "/docs/references/schemas/PrintJobId.json"
+    }
+  },
+  "required": [
+    "jobId"
+  ],
+  "additionalProperties": false
+}

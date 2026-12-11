@@ -1,0 +1,39 @@
+{
+  "description": "Start turning the camera left, right, up or down in an active camera session. It turns until stopped or at the end of its range, or after seconds when given. Answers with a ptz-position message.",
+  "type": "object",
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "ID of the caller's active RTC session on this endpoint."
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LEFT",
+        "RIGHT",
+        "UP",
+        "DOWN"
+      ]
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1,
+      "description": "Fraction of the camera's top turning speed. Without it the camera turns at full speed."
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60,
+      "description": "How long to turn before the provider stops the camera. The camera stops earlier at the end of its range."
+    }
+  },
+  "required": [
+    "sessionId",
+    "direction"
+  ],
+  "additionalProperties": false,
+  "title": "CameraInterfaceMovePtzMessage"
+}

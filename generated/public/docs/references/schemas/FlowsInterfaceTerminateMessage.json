@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Stop a running flow, optionally gracefully and with cleanup.",
   "type": "object",
   "properties": {
     "flowId": {

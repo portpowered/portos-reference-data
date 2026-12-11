@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/contact-sensor",
+  "x-name": "detection-state",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Whether the contact sensor detects an opening. DETECTED means open (contact broken, such as an open door or window); NOT_DETECTED means closed.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

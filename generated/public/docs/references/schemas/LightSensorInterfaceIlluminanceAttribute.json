@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/light-sensor",
+  "x-name": "illuminance",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The light level the sensor measures, in lux.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Illuminance as the Matter MeasuredValue, 10000 x log10(lux) + 1. 0 means too low to measure; null means the measurement is invalid."
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Allowlisted Sonos clip error identifier. Omit unrecognized codes and vendor error text rather than exposing arbitrary payloads.",
+  "enum": [
+    "ERROR_AUDIO_CLIP_ID_NOT_FOUND",
+    "ERROR_AUDIO_CLIP_MEDIA_ERROR",
+    "ERROR_AUDIO_CLIP_PAUSE_CONTENT_FAILED"
+  ]
+}

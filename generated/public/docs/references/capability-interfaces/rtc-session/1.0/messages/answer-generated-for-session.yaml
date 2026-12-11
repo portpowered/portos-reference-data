@@ -1,3 +1,6 @@
+description: >-
+  The answer generated for a real-time communication session, which completes
+  the connection.
 type: object
 required:
   - answer
@@ -32,4 +35,8 @@ properties:
         description: The content of the answer
         title: RtcAnswerValue
     title: RtcAnswer
+  sessionExpiresAt:
+    type: string
+    format: date-time
+    description: When the session ends at the latest. Present for SHARED subscribers.
 additionalProperties: false

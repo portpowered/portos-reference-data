@@ -1,0 +1,17 @@
+{
+  "description": "Whether the tracker's locator signal, such as a beep or light, is on or off.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "ON",
+        "OFF"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

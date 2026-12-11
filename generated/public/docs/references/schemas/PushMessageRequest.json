@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "A message a connected device pushes to Port OS, such as a state report or the reply to a request. The device's Port OS access token names its auth link; `target` names the route of that link the message is about.",
+  "required": [
+    "header",
+    "target",
+    "payload"
+  ],
+  "properties": {
+    "header": {
+      "$ref": "/docs/references/schemas/PushMessageHeader.json"
+    },
+    "target": {
+      "$ref": "/docs/references/schemas/PushMessageTarget.json"
+    },
+    "context": {
+      "$ref": "/docs/references/schemas/DeviceMessageRequestContext.json"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The message body. Its shape is defined by the receiving plugin or capability interface for the header."
+    }
+  }
+}

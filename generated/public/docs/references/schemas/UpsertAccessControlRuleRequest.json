@@ -10,6 +10,7 @@
   "properties": {
     "id": {
       "type": "string",
+      "minLength": 1,
       "description": "The ID of the access control rule to upsert on.\n",
       "example": "port1/systems/zero/access-control-rules/123"
     },
@@ -23,13 +24,13 @@
     },
     "resource": {
       "type": "string",
-      "description": "The resource to grant access to.  This could be an endpoint, a flow, a secret, etc.  You can define this as either a class of resources, or a specific resource. \nExamples: - port1/users/alice/endpoints/thermostat-zero grants access to that thermostat - port1/users/alice/flows/* grants access to all flows owned by alice\n",
-      "example": "port1/users/alice/endpoints/thermostat-zero"
+      "description": "The resource to grant access to.  This could be an endpoint, a flow, a secret, etc.  You can define this as either a class of resources, or a specific resource. \nExamples: - port1/principals/alice/endpoints/thermostat-zero grants access to that thermostat - port1/principals/alice/flows/* grants access to all flows owned by alice\n",
+      "example": "port1/principals/alice/endpoints/thermostat-zero"
     },
     "identity": {
       "type": "string",
-      "description": "The identity to grant access to. This could be a user, a role, a group, etc. You can define this as either a class of identities, or a specific identity.\nExamples: - port1/account/john/users/alice grants access to alice - port1/account/john/users/* grants access to all users owned by john - * just grants access to all identities\n",
-      "example": "port1/account/john/users/alice"
+      "description": "The identity to grant access to. This could be a user, a role, a group, etc. You can define this as either a class of identities, or a specific identity.\nExamples: - port1/principals/bob grants access to bob - * just grants access to all identities\n",
+      "example": "port1/principals/bob"
     },
     "conditions": {
       "type": "array",

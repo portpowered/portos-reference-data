@@ -2,7 +2,6 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "required": [
-    "redirect_uris",
     "token_endpoint_auth_method"
   ],
   "properties": {
@@ -13,8 +12,7 @@
     },
     "redirect_uris": {
       "type": "array",
-      "description": "Exact callbacks must form either an entirely localhost/loopback set or an entirely remote HTTPS set. HTTP is allowed only for localhost or literal loopback IPs. Local and remote callbacks cannot be mixed; user information and fragments are forbidden.",
-      "minItems": 1,
+      "description": "Required, with one to eight entries, for an authorization_code client. Exact callbacks must form either an entirely localhost/loopback set or an entirely remote HTTPS set. HTTP is allowed only for localhost or literal loopback IPs. Local and remote callbacks cannot be mixed; user information and fragments are forbidden. A device_code client lists none (omitted or empty) and gets an empty list back.",
       "maxItems": 8,
       "items": {
         "type": "string",
@@ -32,18 +30,21 @@
     "grant_types": {
       "type": "array",
       "maxItems": 2,
+      "uniqueItems": true,
+      "description": "authorization_code, optionally with refresh_token, each at most once. Omitted, the server registers authorization_code and refresh_token and returns them. A list naming urn:ietf:params:oauth:grant-type:device_code registers a device client (RFC 8628) instead, which may add only refresh_token and cannot add authorization_code. Device authorization and the device_code token request each need a DPoP proof (RFC 9449), and the refresh token is bound to that key.",
       "items": {
         "type": "string",
         "enum": [
           "authorization_code",
-          "refresh_token"
+          "refresh_token",
+          "urn:ietf:params:oauth:grant-type:device_code"
         ],
         "x-enum-exempt": "RFC 6749 and RFC 7591 define case-sensitive OAuth grant type identifiers."
       }
     },
     "response_types": {
       "type": "array",
-      "minItems": 1,
+      "description": "[code] for an authorization_code client (the default when omitted). A device_code client lists none (omitted or empty) and gets an empty list back.",
       "maxItems": 1,
       "items": {
         "type": "string",
@@ -55,7 +56,7 @@
     },
     "scope": {
       "type": "string",
-      "description": "Space-separated OAuthScope values accepted by the deployment DCR allowed_scopes policy. Omission selects the first configured scope; defaults to endpoint:read."
+      "description": "Space-separated OAuthScope values accepted by the deployment DCR allowed_scopes policy. Omission selects every DCR-allowed scope; the user's consent at authorization still decides what a token gets."
     },
     "client_uri": {
       "type": "string",

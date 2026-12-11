@@ -1,0 +1,55 @@
+{
+  "description": "The ink, toner and other supplies the printer reports, with their remaining level.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "description": "One ink, toner or other supply in a printer.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The supply's name as the printer reports it, such as Black Toner."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "INK",
+              "TONER",
+              "DRUM",
+              "WASTE",
+              "RIBBON",
+              "OTHER"
+            ],
+            "description": "What kind of supply it is. WASTE is a waste ink or toner container, which fills up rather than runs out."
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "The colorant as an RGB hex value in the form #RRGGBB. Absent for a supply without a color."
+          },
+          "levelPercent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Remaining level in percent (for WASTE, how full it is). Absent when the printer does not report a level."
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "additionalProperties": false,
+        "title": "PrinterSupply"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false
+}

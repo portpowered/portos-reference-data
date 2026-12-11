@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Observed Sonos music-service coordinates for the current item. Not a portable catalog ID or playable URL; keep the opaque values exactly as reported.",
+  "required": [
+    "integration",
+    "objectId"
+  ],
+  "properties": {
+    "integration": {
+      "type": "string",
+      "enum": [
+        "SONOS"
+      ],
+      "description": "Integration defining this native identity format, independent of the source catalog provider."
+    },
+    "serviceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[^\\x00-\\x1F\\x7F-\\x9F]+$",
+      "description": "Exact service identifier reported by Sonos, when present."
+    },
+    "objectId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[^\\x00-\\x1F\\x7F-\\x9F]+$",
+      "description": "Exact opaque content identifier reported by Sonos, including its original case and percent escapes."
+    },
+    "accountId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 13,
+      "pattern": "^[^\\x00-\\x1F\\x7F-\\x9F]+$",
+      "description": "Exact Sonos music-service account coordinate, when present. This is not a credential and must not authorize subsequent playback by itself."
+    }
+  },
+  "additionalProperties": false
+}

@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: fan-speed
-    description: null
+    description: The extractor hood fan speed, as a percentage from 0 to 100.
     schema:
+      description: The extractor hood fan speed, as a percentage from 0 to 100.
       type: object
       properties:
         value:

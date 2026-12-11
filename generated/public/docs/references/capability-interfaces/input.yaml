@@ -6,9 +6,10 @@ description: >-
   to show which source is selected.
 messages:
   - name: navigate-input
-    description: null
+    description: Move to the next or previous input in the device's input list.
     directionality: in
     schema:
+      description: Move to the next or previous input in the device's input list.
       type: object
       required:
         - direction
@@ -20,9 +21,10 @@ messages:
             - DOWN
       additionalProperties: false
   - name: select-input
-    description: null
+    description: Switch the device to an input. Provide the input name or its index.
     directionality: in
     schema:
+      description: Switch the device to an input. Provide the input name or its index.
       type: object
       properties:
         input:
@@ -35,8 +37,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: input
-    description: null
+    description: The input the device is using now, by name and index.
     schema:
+      description: The input the device is using now, by name and index.
       type: object
       properties:
         value:

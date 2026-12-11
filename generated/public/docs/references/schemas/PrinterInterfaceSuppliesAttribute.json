@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/printer",
+  "x-name": "supplies",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The ink, toner and other supplies the printer reports, with their remaining level.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "/docs/references/schemas/PrinterSupply.json"
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false
+}

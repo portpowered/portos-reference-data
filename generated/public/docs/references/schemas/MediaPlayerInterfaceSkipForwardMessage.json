@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Skip forward in the current item by a number of milliseconds.",
   "type": "object",
   "properties": {
     "deltaPositionMilliseconds": {

@@ -5,7 +5,8 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Query a bounded endpoint-scoped PIN record page. Requires message-send permission. Continuations bind caller, endpoint and page size; return pin-records-report with the request correlation token in its header.",
+  "x-state-changing": false,
+  "description": "Query a bounded page of the endpoint's PIN records. Requires message-send permission. Replies with pin-records-report.",
   "type": "object",
   "properties": {
     "maxResults": {

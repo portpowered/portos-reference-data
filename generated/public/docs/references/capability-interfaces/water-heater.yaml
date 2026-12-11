@@ -6,9 +6,10 @@ description: >-
   the settings supplied by a connected heater.
 messages:
   - name: set-mode
-    description: null
+    description: Set the water heater's mode.
     directionality: in
     schema:
+      description: Set the water heater's mode.
       type: object
       properties:
         mode:
@@ -23,9 +24,10 @@ messages:
         - mode
       additionalProperties: false
   - name: set-temperature
-    description: null
+    description: Set the temperature the water heater should reach, in degrees Celsius.
     directionality: in
     schema:
+      description: Set the temperature the water heater should reach, in degrees Celsius.
       type: object
       properties:
         temperature:
@@ -38,8 +40,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: mode
-    description: null
+    description: The mode the water heater is in.
     schema:
+      description: The mode the water heater is in.
       type: object
       properties:
         value:
@@ -54,8 +57,9 @@ attributes:
         - value
       additionalProperties: false
   - name: temperature-setpoint
-    description: null
+    description: The temperature the water heater is set to reach, in degrees Celsius.
     schema:
+      description: The temperature the water heater is set to reach, in degrees Celsius.
       type: object
       properties:
         value:

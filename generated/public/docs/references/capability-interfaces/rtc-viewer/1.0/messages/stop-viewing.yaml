@@ -1,0 +1,12 @@
+description: >-
+  Stops the view with this viewId and releases its session. Stopping a view that
+  is not playing succeeds.
+type: object
+required:
+  - viewId
+properties:
+  viewId:
+    type: string
+    minLength: 1
+    maxLength: 64
+additionalProperties: false

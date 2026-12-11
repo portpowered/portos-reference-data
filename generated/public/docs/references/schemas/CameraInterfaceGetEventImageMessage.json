@@ -5,6 +5,8 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
+  "description": "Retrieve the image captured for a camera event, identified by its event ID and timestamp.",
   "type": "object",
   "properties": {
     "eventId": {

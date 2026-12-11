@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "The result of an embedding request: the location, format and MIME type of the generated embedding.",
   "type": "object",
   "required": [
     "uri"

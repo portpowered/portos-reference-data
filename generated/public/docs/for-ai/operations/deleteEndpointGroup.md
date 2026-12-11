@@ -4,7 +4,10 @@ DELETE `/{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}`
 
 Delete an endpoint group
 
-Delete an endpoint group by ID.
+Delete a group with BEST_EFFORT provider synchronization by default. HTTP 200 is an evaluated
+outcome; inspect status and errors. Failed provider attempts can return NOT_APPLIED while
+retaining received provider truth. DELETE accepts no request body. A first delete of an unknown id
+returns 404; retries of an accepted delete replay the saved response for 24 hours.
 
 
 ## Authorization
@@ -31,8 +34,15 @@ delete:
     - Endpoint Groups
   operationId: deleteEndpointGroup
   summary: Delete an endpoint group
-  description: |
-    Delete an endpoint group by ID.
+  description: >
+    Delete a group with BEST_EFFORT provider synchronization by default. HTTP 200 is an evaluated
+
+    outcome; inspect status and errors. Failed provider attempts can return NOT_APPLIED while
+
+    retaining received provider truth. DELETE accepts no request body. A first delete of an unknown
+    id
+
+    returns 404; retries of an accepted delete replay the saved response for 24 hours.
   security:
     - oauth2:
         - group:manage
@@ -63,9 +73,20 @@ delete:
         type: string
       description: The ID of the endpoint group to delete
     - $ref: /docs/references/parameters/IfMatch.json
+    - $ref: /docs/references/parameters/IdempotencyKey.json
+    - $ref: /docs/references/parameters/ProviderSyncQuery.json
   responses:
-    '202':
-      description: Endpoint group deletion accepted
+    '200':
+      description: Evaluated delete outcome; inspect status and errors even on HTTP 200.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/EndpointGroupMutationResponse.json
+          example:
+            status: APPLIED
+            providerDispatches: []
+            deletedGroupId: port1/principals/user123/endpoint-groups/kitchen
+            errors: []
     '400':
       description: Invalid request payload
       content:
@@ -106,6 +127,18 @@ delete:
             message: Resource not found
             code: NOT_FOUND
             family: NOT_FOUND
+    '409':
+      description: A request with the same Idempotency-Key is in flight
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: IDEMPOTENCY_KEY_IN_FLIGHT
+            family: CONFLICT
+            message: >-
+              A request with this Idempotency-Key is still being processed; retry after it
+              completes.
     '412':
       description: The If-Match etag does not match the current group version; re-read the group and retry
       content:
@@ -116,6 +149,16 @@ delete:
             message: group etag does not match; re-read the group and retry
             code: PRECONDITION_FAILED
             family: PRECONDITION_FAILED
+    '422':
+      description: The same Idempotency-Key was used with another payload
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: IDEMPOTENCY_KEY_REUSED
+            family: UNPROCESSABLE_ENTITY
+            message: This Idempotency-Key was used with a different request; use a new key.
     '428':
       description: The If-Match header is missing
       content:
@@ -142,7 +185,10 @@ delete:
 
 ## Linked components
 
+- [IdempotencyKey.json](/docs/references/parameters/IdempotencyKey.json)
 - [IfMatch.json](/docs/references/parameters/IfMatch.json)
+- [ProviderSyncQuery.json](/docs/references/parameters/ProviderSyncQuery.json)
+- [EndpointGroupMutationResponse.json](/docs/references/schemas/EndpointGroupMutationResponse.json)
 - [Error.json](/docs/references/schemas/Error.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

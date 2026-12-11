@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Skip to the next item.",
   "type": "object",
   "additionalProperties": false
 }

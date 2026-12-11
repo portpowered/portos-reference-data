@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/control-routes-provider",
+  "x-name": "batch-dispatch-results",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "Per-item batch admission and replies. Reports may contain a completed subset; omitted or pending items must not be treated as successful. Item IDs must be unique and belong to the request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "/docs/references/schemas/ProviderBatchItemResult.json"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Create an expiring, revocable access key for API use or website sign-in.",
+  "description": "Create a revocable credential or fully replace its writable label. Credential identity, scope, purpose and expiry are immutable after creation.",
   "additionalProperties": false,
   "properties": {
     "purpose": {
@@ -13,7 +13,7 @@
     },
     "expires_in": {
       "type": "integer",
-      "description": "Lifetime in seconds, default 3600. Website sign-in keys require a positive lifetime of at most 604800 (seven days)."
+      "description": "Lifetime in seconds, default 3600. Website sign-in keys allow 1 to 7776000 seconds (90 days)."
     },
     "scope": {
       "type": "string",
@@ -22,6 +22,10 @@
     "label": {
       "type": "string",
       "description": "Optional human-readable label for the token (e.g. \"CLI token\")."
+    },
+    "id": {
+      "type": "string",
+      "description": "Existing server-assigned token identifier for a label-only full replacement. On replacement only id and label may be supplied."
     }
   }
 }

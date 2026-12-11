@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Open an application on the device. Optionally pass data for the application to start with.",
   "type": "object",
   "properties": {
     "catalogVendorId": {

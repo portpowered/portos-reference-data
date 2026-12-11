@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "A folder available from a notes provider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "folderId",
+    "title"
+  ],
+  "properties": {
+    "folderId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parentFolderId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    }
+  }
+}

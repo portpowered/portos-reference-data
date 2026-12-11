@@ -93,12 +93,25 @@ get:
   responses:
     '200':
       description: Access control rules retrieved successfully
+      headers:
+        ETag:
+          $ref: /docs/references/headers/ETag.json
       content:
         application/json:
           schema:
             $ref: /docs/references/schemas/GetAccessControlRulesResponse.json
           example:
-            results: []
+            results:
+              - id: port1/principals/alice/access-control-rules/read-lamp
+                etag: '"2"'
+                owner: port1/principals/alice
+                operation: port1/systems/zero/operations/endpoint-read
+                resource: port1/principals/alice/endpoints/lamp
+                identity: port1/principals/bob
+                effect: ALLOW
+                conditions: []
+            paginationContext:
+              nextToken: ''
     '400':
       description: Invalid owner, ID, page size, or pagination token
       content:
@@ -139,6 +152,7 @@ get:
 
 ## Linked components
 
+- [ETag.json](/docs/references/headers/ETag.json)
 - [ExpandQuery.json](/docs/references/parameters/ExpandQuery.json)
 - [MaxResultsQuery.json](/docs/references/parameters/MaxResultsQuery.json)
 - [NextTokenQuery.json](/docs/references/parameters/NextTokenQuery.json)

@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: geolocation
-    description: null
+    description: The geographic coordinates the device reports.
     schema:
+      description: The geographic coordinates the device reports.
       type: object
       required:
         - coordinate

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "routes"
+  ],
+  "properties": {
+    "requestId": {
+      "$ref": "/docs/references/schemas/BatchOperationRequestId.json"
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/Route.json"
+      }
+    }
+  },
+  "description": "The stored routes for one committed, caller-correlated provider discovery report."
+}

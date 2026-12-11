@@ -1,4 +1,5 @@
 {
+  "description": "Schedule recurring or future push notifications.",
   "type": "object",
   "properties": {
     "scheduleId": {

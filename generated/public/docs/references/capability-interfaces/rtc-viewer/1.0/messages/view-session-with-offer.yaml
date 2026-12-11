@@ -1,0 +1,60 @@
+description: >-
+  Plays a live WebRTC session full screen from a full SDP offer and answers with
+  viewing-answer-generated. The offer sets
+
+  directions; a new view replaces the playing one. See the screens skill.
+type: object
+required:
+  - viewId
+  - offer
+properties:
+  viewId:
+    type: string
+    minLength: 1
+    maxLength: 64
+    description: The caller's id for this view; stop-viewing and viewing-ended name it.
+  offer:
+    type: object
+    description: An RTC session offer
+    properties:
+      format:
+        type: string
+        enum:
+          - SDP
+      value:
+        type: string
+        description: The SDP offer session contents
+    title: RtcOffer
+  sessionLease:
+    type: object
+    description: >-
+      What keeps a shared session subscriber attached: the message request whose
+      hold the viewer keeps open. Copy it unchanged into
+      view-session-with-offer; other peers' offers have none.
+    required:
+      - messageRequest
+    properties:
+      messageRequest:
+        type: string
+        minLength: 1
+        maxLength: 128
+        description: >-
+          The message request that attached the subscriber. Its holder opens GET
+          /message-requests/{id}/hold and keeps it open while it plays; closing
+          the hold detaches the subscriber.
+    additionalProperties: false
+    title: RtcSessionLease
+  title:
+    type: string
+    minLength: 1
+    maxLength: 80
+    description: >-
+      Shown over the video for a few seconds when it starts, such as the
+      camera's name.
+  maxDuration:
+    type: integer
+    minimum: 1
+    maximum: 3600
+    default: 3600
+    description: Longest the view plays, in seconds.
+additionalProperties: false

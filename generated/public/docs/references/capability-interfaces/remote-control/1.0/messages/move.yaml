@@ -1,17 +1,29 @@
+description: >-
+  Drive at a forward speed and turning rate for a set duration. Send one move at
+  a time and wait for its result, which carries the measured pose, distance and
+  turn.
 type: object
 properties:
   velocity:
     type: number
-    description: Forward/backward speed
+    description: Speed in metres per second. Positive drives forward, negative reverses.
   omega:
     type: number
-    description: Angular velocity for turning
+    description: >-
+      Turning rate in radians per second. Positive turns left (counter-clockwise
+      seen from above), negative turns right.
   duration:
     type: integer
-    description: Duration in milliseconds
+    description: >-
+      How long to hold this velocity and omega, in milliseconds. A multiple of
+      durationIncrement between minDuration and maxDuration in the route's
+      remote-control configuration.
   seqNum:
     type: integer
-    description: Sequence number for ordering move commands
+    description: >-
+      Sequence number for ordering moves. Starts at 1 after start-session and
+      increases by one on each move; it keeps counting when the device has
+      dropped remote control and the next move re-enters it.
 required:
   - velocity
   - omega

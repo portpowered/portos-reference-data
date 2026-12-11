@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "Reports that a real-time communication session has disconnected.",
   "type": "object",
   "additionalProperties": false
 }

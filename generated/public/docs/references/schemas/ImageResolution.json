@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Output resolution tier of a generated image. STANDARD is about 1 megapixel (a 1K tier), HIGH is about 2K and ULTRA is about 4K. A model lists the tiers it supports in the model catalog.",
+  "enum": [
+    "STANDARD",
+    "HIGH",
+    "ULTRA"
+  ],
+  "x-enum-varnames": [
+    "ImageResolutionStandard",
+    "ImageResolutionHigh",
+    "ImageResolutionUltra"
+  ]
+}

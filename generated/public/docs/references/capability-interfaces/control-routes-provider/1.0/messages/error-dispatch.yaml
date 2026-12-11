@@ -1,6 +1,6 @@
 description: >-
-  Response to acknowledge a message was dispatched, it confirms that a message
-  was dispatched, and that the result was not successful.
+  Response acknowledging that a message was dispatched. It confirms that the
+  message was dispatched and that the result was not successful.
 type: object
 properties:
   error:

@@ -1,25 +1,111 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "description": "Creates or updates an endpoint simulator.",
-  "allOf": [
-    {
-      "$ref": "/docs/references/schemas/SimulatorSharedFields.json"
+  "description": "Creates a server-identified simulator or fully replaces its writable document. Omitted configuration resets to the device type defaults. Observed state and associations are server-owned.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "device_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Existing simulator ID to replace; omitted on create. An unknown ID returns 404.",
+      "pattern": "^port1/[^/]+/[^/]+/endpoint-simulators/[^/]+$"
     },
-    {
-      "type": "object",
-      "required": [
-        "name"
+    "name": {
+      "$ref": "/docs/references/schemas/TypeValue.json"
+    },
+    "device_type": {
+      "type": "string",
+      "description": "The type of device being simulated",
+      "enum": [
+        "LIGHT",
+        "LOCK",
+        "SENSOR",
+        "THERMOSTAT",
+        "TELEVISION",
+        "CAMERA",
+        "VACUUM",
+        "COLORED_LIGHT",
+        "SWITCH",
+        "PLUG",
+        "FAN",
+        "CLOSURE",
+        "WINDOW_COVERING",
+        "CONTACT_SENSOR",
+        "HUMIDITY_SENSOR",
+        "LIGHT_SENSOR",
+        "STANDALONE_TEMPERATURE_SENSOR",
+        "AIR_QUALITY_SENSOR",
+        "CO_SENSOR",
+        "COOKTOP",
+        "DISHWASHER",
+        "MICROWAVE_OVEN",
+        "OVEN",
+        "REFRIGERATOR",
+        "EXTRACTOR_HOOD",
+        "LAUNDRY_WASHER",
+        "LAUNDRY_DRYER",
+        "AUDIO_PLAYER",
+        "MEDIA_PLAYER",
+        "MEDIA_PROVIDER",
+        "SPEAKER",
+        "TEXT_MESSAGE_RECEIVER",
+        "CALENDAR_PROVIDER",
+        "KEYPAD",
+        "LOCATION_TRACKER",
+        "SMOKE_ALARM",
+        "SECURITY_PANEL",
+        "PET_FEEDER",
+        "FILESYSTEM",
+        "LIGHTING_HUB"
       ],
-      "properties": {
-        "name": {
-          "$ref": "/docs/references/schemas/TypeValue.json"
-        },
-        "id": {
-          "type": "string",
-          "description": "The unique identifier for the simulator (optional; if provided, performs an update/upsert)",
-          "pattern": "^port1\\.simulator\\..*"
-        }
-      }
+      "x-enum-varnames": [
+        "Light",
+        "Lock",
+        "Sensor",
+        "Thermostat",
+        "Television",
+        "Camera",
+        "Vacuum",
+        "ColoredLight",
+        "Switch",
+        "Plug",
+        "Fan",
+        "Closure",
+        "WindowCovering",
+        "ContactSensor",
+        "HumiditySensor",
+        "LightSensor",
+        "StandaloneTemperatureSensor",
+        "AirQualitySensor",
+        "CoSensor",
+        "Cooktop",
+        "Dishwasher",
+        "MicrowaveOven",
+        "Oven",
+        "Refrigerator",
+        "ExtractorHood",
+        "LaundryWasher",
+        "LaundryDryer",
+        "AudioPlayer",
+        "MediaPlayer",
+        "MediaProvider",
+        "Speaker",
+        "TextMessageReceiver",
+        "CalendarProvider",
+        "Keypad",
+        "LocationTracker",
+        "SmokeAlarm",
+        "SecurityPanel",
+        "PetFeeder",
+        "Filesystem",
+        "LightingHub"
+      ]
+    },
+    "configuration": {
+      "$ref": "/docs/references/schemas/SimulatorConfiguration.json"
     }
-  ]
+  }
 }

@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/generative-ui",
+  "x-name": "get-components-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "The A2UI version and catalogs, the payload limit, the screen and every component the device can render, with property schemas and rendering notes.",
+  "type": "object",
+  "required": [
+    "catalogVersion",
+    "catalogIds",
+    "maxPayloadBytes",
+    "display",
+    "components"
+  ],
+  "properties": {
+    "catalogVersion": {
+      "type": "string",
+      "description": "The A2UI version. Always 1.0."
+    },
+    "catalogIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The catalog ids for `createSurface`. On Android TV, a surface that uses Timer names the Port OS TV catalog."
+    },
+    "maxPayloadBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The most A2UI bytes one call may carry."
+    },
+    "display": {
+      "$ref": "/docs/references/schemas/GenerativeUiDisplay.json"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/GenerativeUiComponentDescriptor.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

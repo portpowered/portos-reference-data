@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/system-commands",
+  "x-name": "auth-link-refresh",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Refresh credentials through the named link provider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authLinkId",
+    "etag"
+  ],
+  "properties": {
+    "authLinkId": {
+      "type": "string",
+      "description": "Full auth link ID."
+    },
+    "etag": {
+      "type": "string",
+      "description": "Current strong auth link etag."
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "properties": {
     "supportedMediaResources": {
       "type": "array",
-      "description": "Exact play-media URI combinations accepted by this route. Member or endpoint unions do not imply support by every route.",
+      "description": "Accepted play-media URIs for this route only, not member or endpoint unions.",
       "items": {
         "title": "SupportedMediaResource",
         "description": "A provider, media type and resource-kind combination accepted by a control route.",
@@ -42,7 +42,7 @@
     "supportedAudioProviders": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Audio services accepted by search-and-play on this endpoint. These describe command support, not active subscriptions.",
+      "description": "Search-and-play audio services, not active subscriptions.",
       "items": {
         "type": "string",
         "description": "Media service identifier. A provider enum value does not imply that every endpoint supports that service; use the endpoint's advertised provider lists.",
@@ -67,7 +67,7 @@
     "supportedVideoProviders": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Video services accepted by search-and-play on this endpoint. These describe command support, not installed applications or active subscriptions.",
+      "description": "Search-and-play video services, not installed apps/subscriptions.",
       "items": {
         "$ref": "#/properties/supportedAudioProviders/items"
       }
@@ -100,8 +100,7 @@
           "LOADING",
           "ERROR"
         ]
-      },
-      "description": "Supported playback states"
+      }
     },
     "supportedPlaybackSpeeds": {
       "type": "array",
@@ -145,8 +144,7 @@
           "IMAGE",
           "PLAYLIST"
         ]
-      },
-      "description": "List of supported media types"
+      }
     },
     "supportedFormats": {
       "type": "array",
@@ -166,7 +164,7 @@
           "GIF"
         ]
       },
-      "description": "List of supported media formats"
+      "description": "Formats the route accepts per command. FILE and LIVE_STREAM can differ; see supportedMediaResources and the per-command MIME type lists."
     },
     "maxPlaylistSize": {
       "type": "integer",
@@ -191,10 +189,10 @@
     "supportedURISourceTypes": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Exact source kinds accepted by play-uri on this route. With URI support, omission admits FILE only; an empty list admits none. LIVE_STREAM must be explicitly listed. This does not resolve provider catalog identities.",
+      "description": "Source kinds play-uri accepts on this route. Omitted admits FILE only; an empty list admits none. LIVE_STREAM must be listed explicitly.",
       "items": {
         "type": "string",
-        "description": "Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is continuous live audio and requires explicit route support. Neither value resolves a catalog provider identity.",
+        "description": "Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is continuous live audio and needs explicit route support.",
         "enum": [
           "FILE",
           "LIVE_STREAM"
@@ -204,6 +202,22 @@
     "supportedAudioMimeTypes": {
       "type": "array",
       "description": "Audio MIME types accepted by play-audio. Advertise play-audio only when audio output is supported.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedVideoMimeTypes": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Video MIME types accepted by play-video. Advertise play-video only when the endpoint has a screen that plays them.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedImageMimeTypes": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Image MIME types accepted by show-images and add-images. Advertise those messages only when the endpoint has a screen that shows them.",
       "items": {
         "type": "string"
       }
@@ -220,7 +234,7 @@
         "CLIP",
         "QUEUE"
       ],
-      "description": "CLIP means finite immediate play-audio playback, which may interrupt or duck current content. QUEUE means finite controllable play-audio playback that replaces the current playback session. Neither mode appends to an existing queue, resolves a provider track, or establishes a live stream."
+      "description": "How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current content; QUEUE is controllable finite playback that replaces the current session."
     }
   },
   "additionalProperties": false,

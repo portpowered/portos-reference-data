@@ -1,4 +1,5 @@
 {
+  "description": "Move the barrier to a position, as a percentage from 0 to 100.",
   "type": "object",
   "properties": {
     "position": {

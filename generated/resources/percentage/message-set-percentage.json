@@ -1,4 +1,5 @@
 {
+  "description": "Set the percentage to a specific value.",
   "type": "object",
   "required": [
     "percentage"

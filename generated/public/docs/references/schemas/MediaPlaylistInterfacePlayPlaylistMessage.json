@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Play a playlist, optionally on a specific endpoint.",
   "type": "object",
   "properties": {
     "playlistId": {

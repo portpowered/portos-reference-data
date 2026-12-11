@@ -1,4 +1,5 @@
 {
+  "description": "Rewind the current item.",
   "type": "object",
   "additionalProperties": false
 }

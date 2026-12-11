@@ -29,16 +29,29 @@ messages:
       additionalProperties: false
       title: FilesystemProviderInterfaceDeleteFileResponseMessage
   - name: download-file
-    description: Download file.
+    description: >-
+      Download file. For photos, set variant to MEDIUM to get a screen-sized copy instead of the
+      full-size original.
     directionality: in
     schema:
-      description: Download file.
+      description: >-
+        Download file. For photos, set variant to MEDIUM to get a screen-sized copy instead of the
+        full-size original.
       type: object
       properties:
         fileId:
           type: string
           minLength: 1
           description: Provider identifier for the file.
+        variant:
+          type: string
+          enum:
+            - ORIGINAL
+            - MEDIUM
+          default: ORIGINAL
+          description: >-
+            Which rendition to return. MEDIUM is a screen-sized JPEG of a photo; a provider without
+            one rejects it instead of returning the original.
       required:
         - fileId
       additionalProperties: false
@@ -58,6 +71,13 @@ messages:
           type: string
           format: date-time
           description: Expiration of the download URL, if supplied by the provider.
+        mimeType:
+          type: string
+          description: Media type of the returned content, when the provider reports it.
+        size:
+          type: integer
+          format: int64
+          description: Size in bytes of the returned content, when the provider reports it.
       required:
         - uri
       additionalProperties: false
@@ -107,10 +127,14 @@ messages:
         - albums
       additionalProperties: false
   - name: list-folder
-    description: Request to list files and folders from a filesystem provider
+    description: >-
+      List files and folders from a filesystem provider. Photo libraries list newest first; each
+      item reports createdAt, size and mimeType.
     directionality: in
     schema:
-      description: Request to list files and folders from a filesystem provider
+      description: >-
+        List files and folders from a filesystem provider. Photo libraries list newest first; each
+        item reports createdAt, size and mimeType.
       type: object
       properties:
         folderId:
@@ -124,6 +148,19 @@ messages:
           minimum: 1
           maximum: 1000
           description: Maximum number of items to return.
+        createdAfter:
+          type: string
+          format: date-time
+          description: >-
+            Return only items created at or after this instant, for photos the date taken. Providers
+            that cannot filter by date reject the request.
+        createdBefore:
+          type: string
+          format: date-time
+          description: >-
+            Return only items created before this instant (exclusive). For photos, the date the
+            photo was taken. Providers that cannot filter by date reject the request instead of
+            ignoring this field.
       additionalProperties: false
   - name: list-folder-response
     description: Response containing a list of files and folders from a filesystem provider
@@ -156,6 +193,17 @@ messages:
                 description: File size in bytes
               extension:
                 type: string
+              createdAt:
+                type: string
+                format: date-time
+                description: >-
+                  When the item was created. For photos, the date the photo was taken. Omitted when
+                  the provider does not report it.
+              mimeType:
+                type: string
+                description: >-
+                  Media type of the item's content, for example image/jpeg. Omitted when the
+                  provider does not report it.
             required:
               - name
               - type

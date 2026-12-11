@@ -1,3 +1,4 @@
+description: Send text to the device or service.
 type: object
 properties:
   text:

@@ -1,2 +1,3 @@
+description: Stop the current cleaning run.
 type: object
 additionalProperties: false

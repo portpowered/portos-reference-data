@@ -1,0 +1,16 @@
+{
+  "description": "How full the feeder's food container is, as a percentage from 0 (empty) to 100 (full).",
+  "type": "object",
+  "properties": {
+    "percent": {
+      "type": "integer",
+      "description": "Remaining food as a percentage of the container (0-100).",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "percent"
+  ],
+  "additionalProperties": false
+}

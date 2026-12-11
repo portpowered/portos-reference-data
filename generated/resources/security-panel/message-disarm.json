@@ -1,4 +1,5 @@
 {
+  "description": "Disarms the security panel. The body takes no fields: send an empty object ({}). Unknown fields are rejected. Read the arm-state attribute to confirm it reports DISARMED.",
   "type": "object",
   "additionalProperties": false
 }

@@ -1,0 +1,15 @@
+{
+  "description": "End a session at once, in any state. Ending a session that already ended succeeds. The device then sends session-ended with reason REMOTE.",
+  "type": "object",
+  "required": [
+    "sessionId"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "additionalProperties": false
+}

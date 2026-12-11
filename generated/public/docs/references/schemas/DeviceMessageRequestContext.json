@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Metadata a device sends with a message pushed to POST /messages. Only correlationToken is accepted; the gateway-set sequence and sentAt are refused.",
+  "properties": {
+    "correlationToken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._~-]{1,128}$",
+      "description": "The token of the request this message answers, copied unchanged. 1 to 128 URL-safe characters (letters, digits, `.`, `_`, `~`, `-`), the form the device gateway issues and accepts."
+    }
+  },
+  "additionalProperties": false
+}

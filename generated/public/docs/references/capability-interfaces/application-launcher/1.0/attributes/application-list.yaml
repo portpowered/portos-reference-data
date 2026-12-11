@@ -1,3 +1,4 @@
+description: The applications the device can launch, as reported by the device.
 type: object
 properties:
   applications:

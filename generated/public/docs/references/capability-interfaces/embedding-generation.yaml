@@ -6,9 +6,14 @@ description: >-
   integrations that work with vector representations of content.
 messages:
   - name: embedding-uri
-    description: null
+    description: >-
+      The result of an embedding request: the location, format and MIME type of the generated
+      embedding.
     directionality: out
     schema:
+      description: >-
+        The result of an embedding request: the location, format and MIME type of the generated
+        embedding.
       type: object
       required:
         - uri
@@ -24,9 +29,10 @@ messages:
           description: MIME type of the embedding resource
       additionalProperties: false
   - name: generate-embedding
-    description: null
+    description: Generate an embedding from an audio sample, optionally with reference text for the audio.
     directionality: in
     schema:
+      description: Generate an embedding from an audio sample, optionally with reference text for the audio.
       type: object
       required:
         - audioUrl

@@ -1,0 +1,62 @@
+description: >-
+  Active audio queue controls on one playback route. Saved playlists use media-playlist. Advertise
+  only implemented messages; a read may return a provider-limited window.
+type: object
+properties:
+  supportedMediaResources:
+    type: array
+    description: Exact media identities accepted by this route's queue controls.
+    items:
+      title: SupportedMediaResource
+      description: A provider, media type and resource-kind combination accepted by a control route.
+      type: object
+      properties:
+        provider:
+          type: string
+          description: >-
+            Media service identifier. A provider enum value does not imply that every endpoint
+            supports that service; use the endpoint's advertised provider lists.
+          enum:
+            - SPOTIFY
+            - AMAZON_MUSIC
+            - APPLE_MUSIC
+            - AUDIBLE
+            - TUNE_IN
+            - PANDORA
+            - IHEART_RADIO
+            - SIRIUSXM
+            - DEEZER
+            - TIDAL
+            - YOUTUBE
+            - NETFLIX
+            - PRIME_VIDEO
+            - DAILYMOTION
+        mediaType:
+          type: string
+          enum:
+            - AUDIO
+            - VIDEO
+            - IMAGE
+        resourceKinds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            description: Lowercase resource-kind segment from the provider URI.
+      required:
+        - provider
+        - mediaType
+        - resourceKinds
+      additionalProperties: false
+  maxItemsPerPlay:
+    type: integer
+    minimum: 1
+    maximum: 100
+    description: Maximum ordered items accepted by play-queue in one request.
+  requiresQueueVersion:
+    type: boolean
+    description: >-
+      Whether add-to-queue requires queueVersion copied from a fresh get-queue result to reject
+      concurrent edits.
+additionalProperties: false

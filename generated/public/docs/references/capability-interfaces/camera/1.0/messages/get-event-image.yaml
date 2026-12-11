@@ -1,3 +1,6 @@
+description: >-
+  Retrieve the image captured for a camera event, identified by its event ID and
+  timestamp.
 type: object
 properties:
   eventId:

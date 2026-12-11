@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "In-scope membership removals implied by an exclusive provider move.",
+  "additionalProperties": false,
+  "required": [
+    "groupRouteId",
+    "memberEndpointIds"
+  ],
+  "properties": {
+    "groupRouteId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The Port OS group route affected by the removal."
+    },
+    "memberEndpointIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Endpoint members removed from this route."
+    }
+  }
+}

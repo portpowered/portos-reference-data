@@ -5,6 +5,41 @@ description: >-
   Calendar providers list events from a connected calendar. Use the returned events to give an
   assistant schedule context or build an automation around an upcoming appointment.
 messages:
+  - name: list-calendars
+    description: List available calendars.
+    directionality: in
+    schema:
+      description: List available calendars.
+      type: object
+      additionalProperties: false
+      title: CalendarProviderInterfaceListCalendarsMessage
+  - name: list-calendars-response
+    description: Available calendars.
+    directionality: out
+    schema:
+      description: Available calendars.
+      type: object
+      additionalProperties: false
+      required:
+        - calendars
+      properties:
+        calendars:
+          type: array
+          items:
+            description: A calendar available from a calendar provider.
+            type: object
+            additionalProperties: false
+            required:
+              - calendarId
+              - title
+            properties:
+              calendarId:
+                type: string
+                minLength: 1
+              title:
+                type: string
+            title: Calendar
+      title: CalendarProviderInterfaceListCalendarsResponseMessage
   - name: list-events
     description: Request to list events from a calendar provider
     directionality: in
@@ -12,6 +47,23 @@ messages:
       description: Request to list events from a calendar provider
       type: object
       additionalProperties: false
+      properties:
+        startDate:
+          type: string
+          format: date
+          description: First local calendar date to include. Supply both dates together.
+        endDate:
+          type: string
+          format: date
+          description: Last local calendar date to include.
+        timeZone:
+          type: string
+          minLength: 1
+          description: IANA time zone used to interpret the date range.
+        calendarId:
+          type: string
+          minLength: 1
+          description: Calendar identifier returned by list-calendars.
   - name: list-events-response
     description: Response containing a list of events from a calendar provider
     directionality: out
@@ -35,6 +87,26 @@ messages:
                 type: string
               allDay:
                 type: boolean
+              calendarId:
+                type: string
+                minLength: 1
+              startTime:
+                type: string
+                format: date-time
+              endTime:
+                type: string
+                format: date-time
+              startDate:
+                type: string
+                format: date
+                description: Local start date of an all-day event.
+              endDate:
+                type: string
+                format: date
+                description: Exclusive local end date of an all-day event.
+              timeZone:
+                type: string
+                minLength: 1
             required:
               - eventId
             title: CalendarEvent

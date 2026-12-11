@@ -1,5 +1,5 @@
 {
-  "description": "Request to list files and folders from a filesystem provider",
+  "description": "List files and folders from a filesystem provider. Photo libraries list newest first; each item reports createdAt, size and mimeType.",
   "type": "object",
   "properties": {
     "folderId": {
@@ -15,6 +15,16 @@
       "minimum": 1,
       "maximum": 1000,
       "description": "Maximum number of items to return."
+    },
+    "createdAfter": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Return only items created at or after this instant, for photos the date taken. Providers that cannot filter by date reject the request."
+    },
+    "createdBefore": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Return only items created before this instant (exclusive). For photos, the date the photo was taken. Providers that cannot filter by date reject the request instead of ignoring this field."
     }
   },
   "additionalProperties": false

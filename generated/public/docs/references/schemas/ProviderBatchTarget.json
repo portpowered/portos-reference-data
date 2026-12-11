@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Provider-owned route selected for one batch item. The cookie and group routes carry routing context fixed for this invocation. Authorization belongs to the trusted outer transport envelope.",
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "cookie": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "groupRoutes": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "/docs/references/schemas/MessageTargetGroupRoute.json"
+      }
+    }
+  }
+}

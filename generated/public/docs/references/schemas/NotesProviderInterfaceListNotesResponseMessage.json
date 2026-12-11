@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NotesProviderInterfaceListNotesResponseMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/notes-provider",
+  "x-name": "list-notes-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "List note summaries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "notes"
+  ],
+  "properties": {
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/NoteSummary.json"
+      }
+    },
+    "nextCursor": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

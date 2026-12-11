@@ -1,0 +1,20 @@
+{
+  "description": "The mode the water heater is in.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "OFF",
+        "AUTO",
+        "HEAT",
+        "ECO",
+        "BOOST"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

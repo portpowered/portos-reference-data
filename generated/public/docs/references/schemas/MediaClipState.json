@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Vendor-reported physical clip lifecycle. SCHEDULED is command acceptance and is excluded. Unknown values and silence do not imply DONE.",
+  "enum": [
+    "ACTIVE",
+    "DONE",
+    "ERROR",
+    "DISMISSED",
+    "INTERRUPTED"
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "description": "Pause a running flow, optionally creating a checkpoint first.",
   "type": "object",
   "properties": {
     "flowId": {

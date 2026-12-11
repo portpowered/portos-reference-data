@@ -1,0 +1,156 @@
+name: notes-provider
+namespace: port1/systems/zero/capability-interfaces/notes-provider
+version: '1.0'
+description: null
+messages:
+  - name: get-note
+    description: Read the body of an individual note.
+    directionality: in
+    schema:
+      description: Read the body of an individual note.
+      type: object
+      additionalProperties: false
+      required:
+        - noteId
+      properties:
+        noteId:
+          type: string
+          minLength: 1
+          description: Note identifier from list-notes.
+      title: NotesProviderInterfaceGetNoteMessage
+  - name: get-note-response
+    description: A note and its plain-text body.
+    directionality: out
+    schema:
+      description: A note and its plain-text body.
+      type: object
+      additionalProperties: false
+      required:
+        - note
+        - body
+      properties:
+        note:
+          description: Identifying information for a note.
+          type: object
+          additionalProperties: false
+          required:
+            - noteId
+          properties:
+            noteId:
+              type: string
+              minLength: 1
+            folderId:
+              type: string
+              minLength: 1
+            title:
+              type: string
+            snippet:
+              type: string
+          title: NoteSummary
+        body:
+          type: string
+      title: NotesProviderInterfaceGetNoteResponseMessage
+  - name: list-note-folders
+    description: List note folders.
+    directionality: in
+    schema:
+      description: List note folders.
+      type: object
+      additionalProperties: false
+      properties:
+        cursor:
+          type: string
+          minLength: 1
+          description: Opaque next-page cursor.
+      title: NotesProviderInterfaceListNoteFoldersMessage
+  - name: list-note-folders-response
+    description: List note folders.
+    directionality: out
+    schema:
+      description: List note folders.
+      type: object
+      additionalProperties: false
+      required:
+        - folders
+      properties:
+        folders:
+          type: array
+          items:
+            description: A folder available from a notes provider.
+            type: object
+            additionalProperties: false
+            required:
+              - folderId
+              - title
+            properties:
+              folderId:
+                type: string
+                minLength: 1
+              parentFolderId:
+                type: string
+                minLength: 1
+              title:
+                type: string
+            title: NoteFolder
+        nextCursor:
+          type: string
+          minLength: 1
+      title: NotesProviderInterfaceListNoteFoldersResponseMessage
+  - name: list-notes
+    description: List note summaries.
+    directionality: in
+    schema:
+      description: List note summaries.
+      type: object
+      additionalProperties: false
+      properties:
+        cursor:
+          type: string
+          minLength: 1
+          description: Opaque next-page cursor.
+        folderId:
+          type: string
+          minLength: 1
+          description: Select a folder returned by list-note-folders.
+      title: NotesProviderInterfaceListNotesMessage
+  - name: list-notes-response
+    description: List note summaries.
+    directionality: out
+    schema:
+      description: List note summaries.
+      type: object
+      additionalProperties: false
+      required:
+        - notes
+      properties:
+        notes:
+          type: array
+          items:
+            description: Identifying information for a note.
+            type: object
+            additionalProperties: false
+            required:
+              - noteId
+            properties:
+              noteId:
+                type: string
+                minLength: 1
+              folderId:
+                type: string
+                minLength: 1
+              title:
+                type: string
+              snippet:
+                type: string
+            title: NoteSummary
+        nextCursor:
+          type: string
+          minLength: 1
+      title: NotesProviderInterfaceListNotesResponseMessage
+attributes: []
+configuration: null
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

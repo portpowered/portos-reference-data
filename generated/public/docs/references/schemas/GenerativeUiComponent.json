@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One A2UI component in the flat v1.0 form: `id`, a `component` the route lists in `supportedComponents`, and its properties. get-components returns each component's property schema.",
+  "required": [
+    "id",
+    "component"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The component's id, unique on the surface. The root component is `root`; containers name children by id."
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1,
+      "x-configured-subset": "supportedComponents",
+      "description": "The component name, for example `Text` or `Column`."
+    }
+  },
+  "additionalProperties": true
+}

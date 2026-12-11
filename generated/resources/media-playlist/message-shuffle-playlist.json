@@ -1,4 +1,5 @@
 {
+  "description": "Shuffle the order of a playlist.",
   "type": "object",
   "properties": {
     "playlistId": {

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NotesProviderInterfaceListNoteFoldersResponseMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/notes-provider",
+  "x-name": "list-note-folders-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "List note folders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "folders"
+  ],
+  "properties": {
+    "folders": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/NoteFolder.json"
+      }
+    },
+    "nextCursor": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

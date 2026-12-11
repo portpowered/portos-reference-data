@@ -1,2 +1,3 @@
+description: Turn the device off.
 type: object
 additionalProperties: false

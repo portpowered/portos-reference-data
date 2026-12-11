@@ -1,0 +1,16 @@
+description: >-
+  Delete one saved scene offered by the selected group or endpoint. Use its
+  exact available-scenes identifier. This does not delete a group or change its
+  membership.
+type: object
+properties:
+  sceneId:
+    type: string
+    minLength: 1
+    maxLength: 256
+    description: >-
+      Exact identifier returned in the selected target's available-scenes
+      attribute.
+required:
+  - sceneId
+additionalProperties: false

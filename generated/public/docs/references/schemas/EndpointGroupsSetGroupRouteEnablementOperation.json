@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Enables or disables one stored provider group route. Disabling retains its observations but removes its membership and interfaces from resolution. Enabling an orphan can create or attach a group. The route starting etag is always required. groupEtag is required when the route has an associated group. Only PORTOS_ONLY is supported; another mode returns 422 PROVIDER_SYNC_UNSUPPORTED.",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "operation",
+    "groupRouteId",
+    "etag",
+    "enablement"
+  ],
+  "properties": {
+    "requestId": {
+      "$ref": "/docs/references/schemas/BatchOperationRequestId.json"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "SET_GROUP_ROUTE_ENABLEMENT"
+      ],
+      "x-enum-varnames": [
+        "SetGroupRouteEnablement"
+      ],
+      "description": "Operation discriminator."
+    },
+    "groupRouteId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The Port OS group route ID."
+    },
+    "etag": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The native route's starting etag from a group-route read."
+    },
+    "groupEtag": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The associated group's starting etag; required when the route has a group."
+    },
+    "enablement": {
+      "$ref": "/docs/references/schemas/Enablement.json"
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "PORTOS_ONLY",
+      "description": "Only PORTOS_ONLY is supported, and it is the default."
+    }
+  }
+}

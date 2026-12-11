@@ -1,3 +1,4 @@
+description: The power level the device is set to.
 type: object
 properties:
   value:

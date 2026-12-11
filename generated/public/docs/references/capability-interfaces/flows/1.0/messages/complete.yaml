@@ -1,3 +1,6 @@
+description: >-
+  Reports that a flow has finished, with its completion status, result and
+  duration.
 type: object
 properties:
   flowId:

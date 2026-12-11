@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/generative-ui",
+  "x-name": "get-surface",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "x-state-changing": false,
+  "externalDocs": {
+    "description": "A2UI specification",
+    "url": "https://a2ui.org/"
+  },
+  "description": "Read back the surface on screen: components, data model, last applied sequence, visibility and screen. The reply comes from the device.",
+  "type": "object",
+  "properties": {
+    "surfaceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The surface to read. Omit for the surface on screen."
+    }
+  },
+  "additionalProperties": false
+}

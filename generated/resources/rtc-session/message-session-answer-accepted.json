@@ -1,0 +1,18 @@
+{
+  "description": "The endpoint applied the viewer's answer; the viewer connects next.",
+  "type": "object",
+  "required": [
+    "sessionId"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string"
+    },
+    "sessionExpiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the attachment ends at the latest."
+    }
+  },
+  "additionalProperties": false
+}

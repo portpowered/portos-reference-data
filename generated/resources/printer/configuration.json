@@ -1,0 +1,60 @@
+{
+  "description": "Printers print an image and answer with the print job. Read the route configuration for the paper sizes, sides and color modes it accepts, read the job to confirm it printed, cancel it if needed, and read printer-state and supplies to see why a printer stopped or what is running low.",
+  "type": "object",
+  "properties": {
+    "supportedDocumentTypes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The document MIME types this printer prints, such as image/jpeg and image/png.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "image/jpeg",
+          "image/png",
+          "application/pdf"
+        ]
+      }
+    },
+    "supportedSides": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The sides values this printer accepts. A printer without duplex lists only ONE_SIDED.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ONE_SIDED",
+          "TWO_SIDED_LONG_EDGE",
+          "TWO_SIDED_SHORT_EDGE"
+        ]
+      }
+    },
+    "supportedColorModes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The colorMode values this printer accepts. A monochrome printer lists only MONOCHROME.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "COLOR",
+          "MONOCHROME"
+        ]
+      }
+    },
+    "supportedMedia": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "description": "The paper sizes loaded or selectable on this printer, as PWG 5101.1 self-describing media names such as iso_a4_210x297mm or na_letter_8.5x11in.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+_[a-z0-9.-]+_[0-9.]+x[0-9.]+(mm|in)$",
+        "maxLength": 64
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Lists the models a provider offers for its generation capability interfaces, with the configuration each supports and how to prompt it",
+  "type": "object",
+  "properties": {
+    "capabilityInterface": {
+      "type": "string",
+      "description": "Canonical name of a generation capability interface, for example port1/systems/zero/capability-interfaces/image-generation. Omit to list every model."
+    }
+  },
+  "additionalProperties": false
+}

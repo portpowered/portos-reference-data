@@ -1,4 +1,5 @@
 {
+  "description": "Reports that a node in a flow has finished, with its status, result and the nodes that run next.",
   "type": "object",
   "properties": {
     "flowId": {

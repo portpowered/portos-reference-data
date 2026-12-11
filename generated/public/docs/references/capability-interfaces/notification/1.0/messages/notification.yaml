@@ -1,3 +1,6 @@
+description: >-
+  A notification delivered to target users, with its title, body, priority and
+  delivery channels.
 type: object
 properties:
   notificationId:

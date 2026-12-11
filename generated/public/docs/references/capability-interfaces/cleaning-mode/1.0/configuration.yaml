@@ -12,9 +12,8 @@ properties:
     items:
       type: string
       description: >-
-        What a cleaning robot does: vacuum only, mop only, or vacuum and mop together. CUSTOM is a
-        vendor-specific setting with no Port OS name (for example per-room settings); devices report
-        it but do not accept it.
+        What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific
+        setting that devices report but do not accept.
       enum:
         - VACUUM
         - MOP

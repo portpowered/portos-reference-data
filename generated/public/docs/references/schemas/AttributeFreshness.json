@@ -1,0 +1,9 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Whether the value is current enough to present as the device's present state.\n\n`FRESH`: the provider reported a sample within the last 30 seconds, or a\nforced refresh (`forceDeviceAttributeQuery=true` or `forceDeviceQuery`) read the\nprovider during this request and the provider reported no sample time.\n\n`STALE`: the value is older than 30 seconds, came from stored state, or is a\nprovider's own last known value. A forced refresh cannot make a provider's old\nsample newer: when the provider (for example a thermostat reached through a\nvoice-assistant account) answers with the sample it already holds, the value\nkeeps its original `sampledAt` and is `STALE`. Report the value together with\n`sampledAt`, never as the present reading.\n",
+  "enum": [
+    "FRESH",
+    "STALE"
+  ]
+}

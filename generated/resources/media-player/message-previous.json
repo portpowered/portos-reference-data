@@ -1,4 +1,5 @@
 {
+  "description": "Go back to the previous item.",
   "type": "object",
   "additionalProperties": false
 }

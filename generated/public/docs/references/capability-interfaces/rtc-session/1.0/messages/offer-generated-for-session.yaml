@@ -1,0 +1,54 @@
+description: >-
+  The endpoint's offer for a subscriber that answers: a full SDP offer with
+  every ICE candidate, and the lease the viewer holds while it plays.
+type: object
+required:
+  - sessionId
+  - offer
+  - sessionLease
+  - answerDeadline
+properties:
+  sessionId:
+    type: string
+  offer:
+    type: object
+    description: An RTC session offer
+    properties:
+      format:
+        type: string
+        enum:
+          - SDP
+      value:
+        type: string
+        description: The SDP offer session contents
+    title: RtcOffer
+  sessionLease:
+    type: object
+    description: >-
+      What keeps a shared session subscriber attached: the message request whose
+      hold the viewer keeps open. Copy it unchanged into
+      view-session-with-offer; other peers' offers have none.
+    required:
+      - messageRequest
+    properties:
+      messageRequest:
+        type: string
+        minLength: 1
+        maxLength: 128
+        description: >-
+          The message request that attached the subscriber. Its holder opens GET
+          /message-requests/{id}/hold and keeps it open while it plays; closing
+          the hold detaches the subscriber.
+    additionalProperties: false
+    title: RtcSessionLease
+  answerDeadline:
+    type: string
+    format: date-time
+    description: >-
+      The answer must arrive by this time; afterwards the subscriber is closed
+      and complete-session-with-answer fails with not found.
+  sessionExpiresAt:
+    type: string
+    format: date-time
+    description: When the attachment ends at the latest.
+additionalProperties: false

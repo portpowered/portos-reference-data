@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Set the temperature the water heater should reach, in degrees Celsius.",
   "type": "object",
   "properties": {
     "temperature": {

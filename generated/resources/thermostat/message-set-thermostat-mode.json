@@ -1,4 +1,5 @@
 {
+  "description": "Set the thermostat's mode.",
   "type": "object",
   "required": [
     "mode"

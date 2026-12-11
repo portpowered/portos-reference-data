@@ -1,0 +1,13 @@
+{
+  "description": "The color temperature of the light, in degrees Kelvin.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

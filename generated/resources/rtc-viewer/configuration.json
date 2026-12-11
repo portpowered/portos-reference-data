@@ -1,0 +1,96 @@
+{
+  "description": "What this device's viewer plays: a live WebRTC session, such as a camera's shared session shown on a TV, that it answers or, with ENDPOINT_OFFER, offers.",
+  "type": "object",
+  "required": [
+    "supportedStreams",
+    "iceMode"
+  ],
+  "properties": {
+    "supportedStreams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Streams the viewer can receive. Directions describe the device, so a viewer lists RECVONLY streams.",
+      "items": {
+        "type": "object",
+        "description": "A discoverable RTC media stream supported by an endpoint.",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mediaKind",
+          "direction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable identifier for the stream within the endpoint contract."
+          },
+          "mediaKind": {
+            "type": "string",
+            "enum": [
+              "AUDIO",
+              "VIDEO"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Direction from the endpoint perspective; browser SENDONLY and RECVONLY are reversed.",
+            "enum": [
+              "SENDRECV",
+              "SENDONLY",
+              "RECVONLY",
+              "INACTIVE"
+            ]
+          },
+          "codecs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "description": "Ordered permitted RTP codec MIME types, such as audio/opus or video/H264. Omitted uses browser defaults.",
+            "items": {
+              "type": "string",
+              "pattern": "^(audio|video)/[A-Za-z0-9.+-]+$",
+              "maxLength": 128
+            }
+          }
+        },
+        "title": "RtcSessionSupportedStream"
+      }
+    },
+    "iceMode": {
+      "type": "string",
+      "description": "FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates.",
+      "enum": [
+        "FULL_OFFER"
+      ]
+    },
+    "offerModes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "description": "Who makes the offer: CALLER_OFFER (view-session-with-offer) or ENDPOINT_OFFER (view-session-for-answer, with data channels). Omitted means CALLER_OFFER only.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "CALLER_OFFER",
+          "ENDPOINT_OFFER"
+        ]
+      }
+    },
+    "maxVideoWidth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7680,
+      "description": "Widest video the viewer decodes, in pixels."
+    },
+    "maxVideoHeight": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4320,
+      "description": "Tallest video the viewer decodes, in pixels."
+    }
+  },
+  "additionalProperties": false
+}

@@ -15,22 +15,7 @@
       ]
     },
     "paginationContext": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "maxResults": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100,
-          "default": 10,
-          "description": "Maximum authorized matching endpoints in this page."
-        },
-        "nextToken": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Opaque server-issued continuation token. Repeat the same query, page size, expansions, forceDeviceQuery setting, and authenticated grant. Modified, expired, or differently bound tokens return 400; restart without nextToken. Follow nextToken until absent, including empty pages."
-        }
-      }
+      "$ref": "/docs/references/schemas/PaginationRequestContext.json"
     },
     "expand": {
       "type": "array",
@@ -45,10 +30,15 @@
         "x-enum-exempt": "Existing published REST expansion token shared with GET /endpoints."
       }
     },
+    "includeChildEndpoints": {
+      "type": "boolean",
+      "default": false,
+      "description": "A query returns root endpoints only: an endpoint that is part of another endpoint (for example an oven cavity of its range, which reports `parentEndpointId`) is left out, and the parent lists its parts in `childEndpointIds`. Send true to match those parts too. A query that selects endpoints by exact id or by groupId returns them either way. Repeat the same setting when following nextToken. A part whose parent the caller cannot read is still returned."
+    },
     "forceDeviceQuery": {
       "type": "boolean",
       "default": false,
-      "description": "Refresh reported device attributes for the selected page. Requires expand to contain interfaces.attributes. An accepted command is not proof of device state; inspect the returned sample times and partial errors. Disabled endpoints cannot be forcibly refreshed."
+      "description": "Refresh reported device attributes for the selected page. Requires expand to contain interfaces.attributes. An accepted command is not proof of device state; inspect each attribute's sampledAt and freshness and the partial errors. A provider can answer with its own last known sample, which is returned as STALE. Disabled endpoints cannot be forcibly refreshed."
     }
   }
 }

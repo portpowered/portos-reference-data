@@ -5,11 +5,12 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Play route-supported public HTTPS audio without transcoding or catalog-page resolution. Delivery does not prove audible playback.",
   "type": "object",
   "properties": {
     "uri": {
       "type": "string",
-      "description": "Public HTTPS URI of the audio to play",
+      "description": "Public HTTPS audio URI without credentials.",
       "format": "uri",
       "minLength": 1
     },
@@ -18,7 +19,7 @@
       "description": "Optional title for display or logging purposes"
     },
     "sourceType": {
-      "description": "URI transport semantics. Omission retains FILE behavior. LIVE_STREAM requires explicit live source support on the selected route; it must not be interpreted as a finite clip.",
+      "description": "FILE by default. LIVE_STREAM requires declared live support, with separate formats; it is not a finite clip.",
       "allOf": [
         {
           "$ref": "/docs/references/schemas/AudioUriSourceType.json"

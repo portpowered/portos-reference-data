@@ -1,0 +1,18 @@
+description: Whether the viewer is playing a session now.
+type: object
+properties:
+  state:
+    type: string
+    enum:
+      - IDLE
+      - CONNECTING
+      - PLAYING
+    description: >-
+      IDLE: nothing plays. CONNECTING: answered, waiting for media. PLAYING:
+      media is on screen.
+  viewId:
+    type: string
+    description: The view in progress; absent when IDLE.
+required:
+  - state
+additionalProperties: false

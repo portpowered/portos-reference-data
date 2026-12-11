@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Trigger a push notification immediately or when conditions are met.",
   "type": "object",
   "properties": {
     "triggerId": {

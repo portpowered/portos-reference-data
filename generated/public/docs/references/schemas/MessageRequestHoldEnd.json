@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reason"
+  ],
+  "description": "Why a session hold ended.",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "enum": [
+        "DETACHED",
+        "SESSION_CLOSED",
+        "EXPIRED"
+      ],
+      "description": "DETACHED: the subscriber left (disconnect-session, its peer went away, or no hold was open for 30 seconds). SESSION_CLOSED: the shared session ended for every subscriber. EXPIRED: the subscriber reached its session duration.\n"
+    }
+  }
+}

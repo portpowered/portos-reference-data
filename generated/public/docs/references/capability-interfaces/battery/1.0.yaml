@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: battery
-    description: null
+    description: The battery level of the device and a report of its condition.
     schema:
+      description: The battery level of the device and a report of its condition.
       type: object
       properties:
         level:

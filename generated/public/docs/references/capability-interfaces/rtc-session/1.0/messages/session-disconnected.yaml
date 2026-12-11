@@ -1,2 +1,3 @@
+description: Reports that a real-time communication session has disconnected.
 type: object
 additionalProperties: false

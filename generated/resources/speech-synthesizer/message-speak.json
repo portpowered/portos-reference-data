@@ -1,4 +1,5 @@
 {
+  "description": "Speak the input aloud on the device.",
   "type": "object",
   "required": [
     "input"

@@ -2,6 +2,26 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "string",
   "x-enum-exempt": "OAuth scope tokens carried in issued access tokens",
+  "x-enum-metadata": {
+    "secret:read": {
+      "x-anonymous-dcr": false
+    },
+    "secret:write": {
+      "x-anonymous-dcr": false
+    },
+    "principal:read": {
+      "x-anonymous-dcr": false
+    },
+    "principal:write": {
+      "x-anonymous-dcr": false
+    },
+    "access-control-rule:read": {
+      "x-anonymous-dcr": false
+    },
+    "access-control-rule:write": {
+      "x-anonymous-dcr": false
+    }
+  },
   "enum": [
     "endpoint:read",
     "endpoint:write",
@@ -9,9 +29,6 @@
     "message:send",
     "secret:read",
     "secret:write",
-    "flow:read",
-    "flow:write",
-    "flow:trigger",
     "principal:read",
     "principal:write",
     "subscription:read",

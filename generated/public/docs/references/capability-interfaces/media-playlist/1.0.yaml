@@ -6,9 +6,10 @@ description: >-
   playlist, shuffle it, or ask the device to play it.
 messages:
   - name: add-to-playlist
-    description: null
+    description: Add tracks to a playlist.
     directionality: in
     schema:
+      description: Add tracks to a playlist.
       type: object
       properties:
         playlistId:
@@ -26,9 +27,10 @@ messages:
         - tracks
       additionalProperties: false
   - name: create-playlist
-    description: null
+    description: Create a playlist, optionally with an initial list of tracks.
     directionality: in
     schema:
+      description: Create a playlist, optionally with an initial list of tracks.
       type: object
       properties:
         name:
@@ -44,9 +46,10 @@ messages:
         - name
       additionalProperties: false
   - name: get-playlist
-    description: null
+    description: Retrieve the contents of a playlist. Use the continuation token to read further pages.
     directionality: in
     schema:
+      description: Retrieve the contents of a playlist. Use the continuation token to read further pages.
       type: object
       properties:
         playlistId:
@@ -87,9 +90,10 @@ messages:
       required: []
       additionalProperties: false
   - name: play-playlist
-    description: null
+    description: Play a playlist, optionally on a specific endpoint.
     directionality: in
     schema:
+      description: Play a playlist, optionally on a specific endpoint.
       type: object
       properties:
         playlistId:
@@ -116,14 +120,10 @@ messages:
           example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
           pattern: >-
             ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
-          description: >
-            Exact provider resource identity. The canonical form is
-            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id,
-            with no URI version. Spotify emits audio track, playlist, album, artist, show and
-            episode identities. The prior authority remains readable. YouTube and YouTube Music
-            share provider youtube, with video/video and video/channel resource kinds. Copy an ID
-            returned by search or library discovery; do not send a search phrase as an ID. See
-            https://portoperatingsystem.com/docs/media.
+          description: >-
+            Exact provider resource identity,
+            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+            Copy it from search or library discovery; never send a search phrase.
         tracks:
           type: array
           items:
@@ -289,9 +289,10 @@ messages:
         - playlists
       additionalProperties: false
   - name: remove-from-playlist
-    description: null
+    description: Remove a track from a playlist, by its index or its URI.
     directionality: in
     schema:
+      description: Remove a track from a playlist, by its index or its URI.
       type: object
       properties:
         playlistId:
@@ -332,9 +333,10 @@ messages:
         - name
       additionalProperties: false
   - name: shuffle-playlist
-    description: null
+    description: Shuffle the order of a playlist.
     directionality: in
     schema:
+      description: Shuffle the order of a playlist.
       type: object
       properties:
         playlistId:

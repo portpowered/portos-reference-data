@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/generative-ui",
+  "x-name": "get-surface-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "The surface the device holds: components, data model, last applied sequence, visibility, the screen and the device's time zone.",
+  "type": "object",
+  "required": [
+    "visible",
+    "sequence",
+    "components",
+    "display"
+  ],
+  "properties": {
+    "surfaceId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The surface id, or null when the device holds no surface."
+    },
+    "visible": {
+      "type": "boolean",
+      "description": "False when the viewer left the surface; it stays held until closed or replaced."
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The last applied sequence of the surface (0 when none)."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/GenerativeUiComponent.json"
+      },
+      "description": "The components of the surface in the flat A2UI form."
+    },
+    "dataModel": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The surface's data model."
+    },
+    "display": {
+      "$ref": "/docs/references/schemas/GenerativeUiDisplay.json"
+    },
+    "timeZone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$",
+      "description": "The device's IANA time zone, for example `America/Los_Angeles`. Convert a set time the person asks for (\"at 7 pm\") to the UTC `endsAt` of a `Timer` with it. Absent when the device app predates it."
+    }
+  },
+  "additionalProperties": false
+}

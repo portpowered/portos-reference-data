@@ -35,6 +35,13 @@
     "label": {
       "type": "string",
       "description": "Human-readable label, if set."
+    },
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong resource version."
     }
-  }
+  },
+  "required": [
+    "etag"
+  ]
 }

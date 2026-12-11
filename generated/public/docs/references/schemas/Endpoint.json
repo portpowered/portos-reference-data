@@ -7,9 +7,14 @@
     "type",
     "interfaces",
     "ownerId",
-    "enablement"
+    "enablement",
+    "etag"
   ],
   "properties": {
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong version of the writable endpoint document. Send it in If-Match when replacing or deleting."
+    },
     "enablement": {
       "$ref": "/docs/references/schemas/Enablement.json"
     },
@@ -76,7 +81,7 @@
     },
     "parentEndpointId": {
       "type": "string",
-      "description": "The endpoint this endpoint is part of, when a provider reports it as a component of another endpoint (for example a SmartThings oven cavity of its range). Derived from `IS_PART_OF` relationships between routes; when routes disagree the lowest parent endpoint ID is returned. Absent when the endpoint has no parent.",
+      "description": "The endpoint this endpoint is part of, when a provider reports it as a component of another endpoint (for example a SmartThings oven cavity of its range). Derived from `IS_PART_OF` relationships between routes; when routes disagree the lowest parent endpoint ID is returned. Absent when the endpoint has no parent. Endpoint lists leave such endpoints out unless `includeChildEndpoints` is true; read one by its ID.",
       "pattern": "^port1/[^/]+/[^/]+/endpoints/[^/]+$"
     },
     "childEndpointIds": {

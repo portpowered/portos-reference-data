@@ -7,44 +7,13 @@ scopes:
   group:manage: Manage authorized groups and membership.
   subscription:read: Read authorized subscriptions.
   subscription:write: Manage authorized subscriptions.
-  secret:read: Read secrets; unavailable to anonymous DCR clients.
-  secret:write: Manage secrets; unavailable to anonymous DCR clients.
-  flow:read: Read flows; unavailable to anonymous DCR clients.
-  flow:write: Manage flows; unavailable to anonymous DCR clients.
-  flow:trigger: Trigger flows; unavailable to anonymous DCR clients.
-  principal:read: Read principals; unavailable to anonymous DCR clients.
-  principal:write: Manage principals; unavailable to anonymous DCR clients.
-  access-control-rule:read: Read resource rules; unavailable to anonymous DCR clients.
-  access-control-rule:write: Manage resource rules; unavailable to anonymous DCR clients.
+  secret:read: Read secrets.
+  secret:write: Manage secrets.
+  principal:read: Read principals.
+  principal:write: Manage principals.
+  access-control-rule:read: Read resource rules.
+  access-control-rule:write: Manage resource rules.
 operations:
-  - path: /integration-requests
-    runtimePath: /integration-requests
-    method: POST
-    operationId: requestFutureIntegration
-    security: []
-    delegated: false
-    resourcePermissionRequired: false
-  - path: /ping
-    runtimePath: /ping
-    method: GET
-    operationId: ping
-    security: []
-    delegated: false
-    resourcePermissionRequired: false
-  - path: /ready
-    runtimePath: /ready
-    method: GET
-    operationId: getReadiness
-    security: []
-    delegated: false
-    resourcePermissionRequired: false
-  - path: /metrics
-    runtimePath: /metrics
-    method: GET
-    operationId: getMetrics
-    security: []
-    delegated: false
-    resourcePermissionRequired: false
   - path: /.well-known/oauth-authorization-server
     runtimePath: /.well-known/oauth-authorization-server
     method: GET
@@ -73,10 +42,17 @@ operations:
     security: []
     delegated: false
     resourcePermissionRequired: false
+  - path: /.well-known/oauth-protected-resource/mcp/typed
+    runtimePath: /.well-known/oauth-protected-resource/mcp/typed
+    method: GET
+    operationId: getTypedMCPOAuthProtectedResourceMetadata
+    security: []
+    delegated: false
+    resourcePermissionRequired: false
   - path: /endpoints
     runtimePath: /endpoints
     method: GET
-    operationId: enumerateEndpoints
+    operationId: listEndpoints
     security:
       - oauth2:
           - endpoint:read
@@ -87,26 +63,6 @@ operations:
     runtimePath: /endpoints
     method: POST
     operationId: upsertEndpoint
-    security:
-      - oauth2:
-          - endpoint:write
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: /endpoints
-    runtimePath: /endpoints
-    method: PATCH
-    operationId: modifyEndpoint
-    security:
-      - oauth2:
-          - endpoint:write
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: /endpoints
-    runtimePath: /endpoints
-    method: DELETE
-    operationId: deleteEndpoint
     security:
       - oauth2:
           - endpoint:write
@@ -126,58 +82,20 @@ operations:
     conditionalScopes:
       groupId:
         - group:read
-  - path: /events
-    runtimePath: /events
+  - path: /messages
+    runtimePath: /messages
     method: POST
-    operationId: createSyntheticEvent
+    operationId: sendMessage
     security:
+      - oauth2:
+          - message:send
       - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /events/receipts/{receiptId}
-    runtimePath: /events/receipts/{receiptId}
-    method: GET
-    operationId: getEventReceipt
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /event-dead-letters
-    runtimePath: /event-dead-letters
-    method: GET
-    operationId: enumerateEventDeadLetters
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /event-dead-letters/{id}
-    runtimePath: /event-dead-letters/{id}
-    method: GET
-    operationId: getEventDeadLetter
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /event-dead-letters/{id}
-    runtimePath: /event-dead-letters/{id}
-    method: DELETE
-    operationId: deleteEventDeadLetter
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /event-dead-letters/{id}/redrives
-    runtimePath: /event-dead-letters/{id}/redrives
-    method: POST
-    operationId: redriveEventDeadLetter
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
+    delegated: true
+    resourcePermissionRequired: false
   - path: /endpoint-simulators
     runtimePath: /endpoint-simulators
     method: GET
-    operationId: enumerateSimulators
+    operationId: listSimulators
     security:
       - bearerAuth: []
     delegated: false
@@ -186,14 +104,6 @@ operations:
     runtimePath: /endpoint-simulators
     method: POST
     operationId: upsertSimulator
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /endpoint-simulators
-    runtimePath: /endpoint-simulators
-    method: DELETE
-    operationId: deleteSimulator
     security:
       - bearerAuth: []
     delegated: false
@@ -218,28 +128,10 @@ operations:
       - bearerAuth: []
     delegated: true
     resourcePermissionRequired: true
-  - path: /routes
-    runtimePath: /routes
-    method: DELETE
-    operationId: deleteRoute
-    security:
-      - oauth2:
-          - endpoint:write
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: /discovery
-    runtimePath: /discovery
-    method: POST
-    operationId: synchronizeRoutes
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
   - path: /plugins
     runtimePath: /plugins
     method: GET
-    operationId: enumeratePlugins
+    operationId: listPlugins
     security:
       - oauth2: []
       - bearerAuth: []
@@ -248,14 +140,23 @@ operations:
   - path: /plugins
     runtimePath: /plugins
     method: POST
-    operationId: upsertPluginRequest
+    operationId: upsertPlugin
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /plugins
-    runtimePath: /plugins
+  - path: /{namespace}/{principalType}/{principalId}/plugins/{pluginId}
+    runtimePath: /{namespace}/{principalType}/{principalId}/plugins/{pluginId}
+    method: GET
+    operationId: getPlugin
+    security:
+      - oauth2: []
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true
+  - path: /{namespace}/{principalType}/{principalId}/plugins/{pluginId}
+    runtimePath: /{namespace}/{principalType}/{principalId}/plugins/{pluginId}
     method: DELETE
     operationId: deletePlugin
     security:
@@ -263,18 +164,10 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /plugins/establish
-    runtimePath: /plugins/establish
-    method: POST
-    operationId: establishPlugin
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
   - path: /auth-links
     runtimePath: /auth-links
     method: GET
-    operationId: enumerateAuthLinks
+    operationId: listAuthLinks
     security:
       - oauth2: []
       - bearerAuth: []
@@ -289,109 +182,38 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /auth-links
-    runtimePath: /auth-links
-    method: DELETE
-    operationId: deleteAuthLink
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
   - path: /auth-link-drafts
     runtimePath: /auth-link-drafts
     method: POST
-    operationId: createAuthLinkDraft
+    operationId: upsertAuthLinkDraft
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /auth-links/oauth-client-credentials
-    runtimePath: /auth-links/oauth-client-credentials
+  - path: /auth-link-client-credentials
+    runtimePath: /auth-link-client-credentials
     method: GET
-    operationId: enumerateAuthLinkClientCredentials
+    operationId: listAuthLinkClientCredentials
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: >-
-      /{namespace}/{principalType}/{principalId}/auth-links/{authLinkId}/update-draft
-    runtimePath: >-
-      /{namespace}/{principalType}/{principalId}/auth-links/{authLinkId}/update-draft
+  - path: /plugin-auth-code-exchanges
+    runtimePath: /plugin-auth-code-exchanges
     method: POST
-    operationId: updateAuthLinkDraft
+    operationId: upsertPluginAuthCodeExchange
     security:
-      - oauth2: []
+      - oauth2:
+          - endpoint:write
       - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /auth-links/establish
-    runtimePath: /auth-links/establish
-    method: POST
-    operationId: establishAuthLink
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /auth-links/refresh
-    runtimePath: /auth-links/refresh
-    method: POST
-    operationId: refreshAuthLinkToken
-    security:
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /plugin-auth-multifactor-exchange
-    runtimePath: /plugin-auth-multifactor-exchange
-    method: POST
-    operationId: pluginAuthMultifactorExchange
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /plugin-auth-code-exchange
-    runtimePath: /plugin-auth-code-exchange
-    method: POST
-    operationId: pluginAuthCodeExchange
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /plugin-auth-code-link
-    runtimePath: /plugin-auth-code-link
-    method: POST
-    operationId: pluginAuthCodeLink
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /plugin-oauth-authorizations
-    runtimePath: /plugin-oauth-authorizations
-    method: POST
-    operationId: beginPluginOAuthAuthorization
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /plugin-oauth-authorization-completions
-    runtimePath: /plugin-oauth-authorization-completions
-    method: POST
-    operationId: completePluginOAuthAuthorization
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
+    delegated: true
     resourcePermissionRequired: true
   - path: /endpoint-groups
     runtimePath: /endpoint-groups
     method: GET
-    operationId: enumerateEndpointGroups
+    operationId: listEndpointGroups
     security:
       - oauth2:
           - group:read
@@ -401,7 +223,7 @@ operations:
   - path: /endpoint-groups
     runtimePath: /endpoint-groups
     method: POST
-    operationId: createEndpointGroup
+    operationId: upsertEndpointGroup
     security:
       - oauth2:
           - group:manage
@@ -411,7 +233,7 @@ operations:
   - path: /endpoint-groups-manage
     runtimePath: /endpoint-groups-manage
     method: POST
-    operationId: endpointGroupsManage
+    operationId: upsertEndpointGroupsBatch
     security:
       - oauth2:
           - group:manage
@@ -421,22 +243,10 @@ operations:
   - path: /relationships
     runtimePath: /relationships
     method: GET
-    operationId: enumerateRelationships
+    operationId: listRelationships
     security:
       - oauth2:
           - group:read
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/set-name
-    runtimePath: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/set-name
-    method: POST
-    operationId: setEndpointGroupName
-    security:
-      - oauth2:
-          - group:manage
       - bearerAuth: []
     delegated: true
     resourcePermissionRequired: true
@@ -460,34 +270,20 @@ operations:
       - bearerAuth: []
     delegated: true
     resourcePermissionRequired: true
-  - path: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/add-members
-    runtimePath: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/add-members
-    method: POST
-    operationId: addEndpointGroupMembers
-    security:
-      - oauth2:
-          - group:manage
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/remove-members
-    runtimePath: >-
-      /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/remove-members
-    method: POST
-    operationId: removeEndpointGroupMembers
-    security:
-      - oauth2:
-          - group:manage
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
   - path: /group-routes
     runtimePath: /group-routes
     method: GET
-    operationId: enumerateGroupRoutes
+    operationId: listGroupRoutes
+    security:
+      - oauth2:
+          - group:read
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /{namespace}/{principalType}/{principalId}/group-routes/{groupId}
+    runtimePath: /{namespace}/{principalType}/{principalId}/group-routes/{groupId}
+    method: GET
+    operationId: getEndpointGroupRoute
     security:
       - oauth2:
           - group:read
@@ -522,8 +318,8 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /access-control-rules/audit
-    runtimePath: /access-control-rules/audit
+  - path: /access-control-rule-audit-entries
+    runtimePath: /access-control-rule-audit-entries
     method: GET
     operationId: getAccessControlRuleAudit
     security:
@@ -552,7 +348,7 @@ operations:
   - path: /secrets
     runtimePath: /secrets
     method: GET
-    operationId: enumerateSecrets
+    operationId: listSecrets
     security:
       - oauth2: []
       - bearerAuth: []
@@ -567,7 +363,7 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/secrets/{secretId}
+  - path: /{namespace}/{principalType}/{principalId}/secrets/{secretId}
     runtimePath: /{namespace}/{principalType}/{principalId}/secrets/{secretId}
     method: DELETE
     operationId: deleteSecret
@@ -579,7 +375,7 @@ operations:
   - path: /principals
     runtimePath: /principals
     method: GET
-    operationId: enumeratePrincipals
+    operationId: listPrincipals
     security:
       - oauth2: []
       - bearerAuth: []
@@ -589,15 +385,6 @@ operations:
     runtimePath: /principals
     method: POST
     operationId: upsertPrincipal
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /{namespace}/{principalType}/{principalId}
-    runtimePath: /{namespace}/{principalType}/{principalId}
-    method: DELETE
-    operationId: deletePrincipal
     security:
       - oauth2: []
       - bearerAuth: []
@@ -620,7 +407,7 @@ operations:
   - path: /tokens
     runtimePath: /tokens
     method: GET
-    operationId: enumerateTokens
+    operationId: listTokens
     security:
       - oauth2: []
       - bearerAuth: []
@@ -629,7 +416,16 @@ operations:
   - path: /tokens
     runtimePath: /tokens
     method: POST
-    operationId: createToken
+    operationId: upsertToken
+    security:
+      - oauth2: []
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true
+  - path: /{namespace}/{principalType}/{principalId}/tokens/{tokenId}
+    runtimePath: /{namespace}/{principalType}/{principalId}/tokens/{tokenId}
+    method: GET
+    operationId: getToken
     security:
       - oauth2: []
       - bearerAuth: []
@@ -638,24 +434,28 @@ operations:
   - path: /{namespace}/{principalType}/{principalId}/tokens/{tokenId}
     runtimePath: /{namespace}/{principalType}/{principalId}/tokens/{tokenId}
     method: DELETE
-    operationId: invalidateToken
+    operationId: deleteToken
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /auth/raise
-    runtimePath: /auth/raise
-    method: POST
-    operationId: raiseAnonymousPrincipal
-    security: []
+  - path: /relay-credentials
+    runtimePath: /relay-credentials
+    method: GET
+    operationId: getRelayCredentials
+    security:
+      - oauth2: []
+      - bearerAuth: []
     delegated: false
     resourcePermissionRequired: false
-  - path: /auth/callback
-    runtimePath: /auth/callback
-    method: POST
-    operationId: handleOAuthCallback
-    security: []
+  - path: /relay-tunnel
+    runtimePath: /relay-tunnel
+    method: GET
+    operationId: getRelayTunnel
+    security:
+      - oauth2: []
+      - bearerAuth: []
     delegated: false
     resourcePermissionRequired: false
   - path: /auth/device-authorization
@@ -669,7 +469,7 @@ operations:
   - path: /oauth-clients
     runtimePath: /oauth-clients
     method: GET
-    operationId: enumerateOAuthClients
+    operationId: listOAuthClients
     security:
       - oauth2: []
       - bearerAuth: []
@@ -678,13 +478,13 @@ operations:
   - path: /oauth-clients
     runtimePath: /oauth-clients
     method: POST
-    operationId: createOAuthClient
+    operationId: upsertOAuthClient
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/oauth-clients/{clientId}
+  - path: /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}
     runtimePath: /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}
     method: GET
     operationId: getOAuthClient
@@ -693,16 +493,7 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/oauth-clients/{clientId}
-    runtimePath: /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}
-    method: PUT
-    operationId: updateOAuthClient
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/oauth-clients/{clientId}
+  - path: /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}
     runtimePath: /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}
     method: DELETE
     operationId: deleteOAuthClient
@@ -711,7 +502,8 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
+  - path: >-
+      /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
     runtimePath: >-
       /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
     method: GET
@@ -721,22 +513,34 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
+  - path: >-
+      /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
     runtimePath: >-
       /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets
     method: POST
-    operationId: generateOAuthClientSecret
+    operationId: upsertOAuthClientSecret
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
   - path: >-
-      /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}
+      /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}
+    runtimePath: >-
+      /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}
+    method: GET
+    operationId: getOAuthClientSecret
+    security:
+      - oauth2: []
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true
+  - path: >-
+      /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}
     runtimePath: >-
       /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}
     method: DELETE
-    operationId: revokeOAuthClientSecret
+    operationId: deleteOAuthClientSecret
     security:
       - oauth2: []
       - bearerAuth: []
@@ -772,6 +576,13 @@ operations:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: false
+  - path: /oauth/authorization-request/client
+    runtimePath: /oauth/authorization-request/client
+    method: GET
+    operationId: getOAuthAuthorizationClient
+    security: []
+    delegated: false
+    resourcePermissionRequired: false
   - path: /oauth/authorization-response
     runtimePath: /oauth/authorization-response
     method: GET
@@ -779,29 +590,10 @@ operations:
     security: []
     delegated: false
     resourcePermissionRequired: false
-  - path: /messages
-    runtimePath: /messages
-    method: POST
-    operationId: sendMessage
-    security:
-      - oauth2:
-          - message:send
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: /messages-gateway
-    runtimePath: /messages-gateway
-    method: POST
-    operationId: pushToMessageGateway
-    security:
-      - oauth2: []
-      - bearerAuth: []
-    delegated: false
-    resourcePermissionRequired: true
   - path: /subscriptions
     runtimePath: /subscriptions
     method: GET
-    operationId: enumerateSubscriptions
+    operationId: listSubscriptions
     security:
       - oauth2:
           - subscription:read
@@ -830,16 +622,6 @@ operations:
     resourcePermissionRequired: true
   - path: /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}
     runtimePath: /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}
-    method: PATCH
-    operationId: patchSubscription
-    security:
-      - oauth2:
-          - subscription:write
-      - bearerAuth: []
-    delegated: true
-    resourcePermissionRequired: true
-  - path: /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}
-    runtimePath: /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}
     method: DELETE
     operationId: deleteSubscription
     security:
@@ -848,34 +630,143 @@ operations:
       - bearerAuth: []
     delegated: true
     resourcePermissionRequired: true
-  - path: /webhooks/smartthings
-    runtimePath: /webhooks/smartthings
-    method: POST
-    operationId: handleSmartThingsWebhook
+  - path: /principals/{principalId}
+    runtimePath: /principals/{principalId}
+    method: GET
+    operationId: getPrincipal
     security:
       - oauth2: []
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /webhooks/google-cloud-scheduler
-    runtimePath: /webhooks/google-cloud-scheduler
+  - path: /principals/{principalId}
+    runtimePath: /principals/{principalId}
+    method: DELETE
+    operationId: deletePrincipal
+    security:
+      - oauth2: []
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true
+  - path: /endpoints/{id}
+    runtimePath: /endpoints/{id}
+    method: GET
+    operationId: getEndpoint
+    security:
+      - oauth2:
+          - endpoint:read
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /endpoints/{id}
+    runtimePath: /endpoints/{id}
+    method: DELETE
+    operationId: deleteEndpoint
+    security:
+      - oauth2:
+          - endpoint:write
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /endpoints-manage
+    runtimePath: /endpoints-manage
     method: POST
-    operationId: handleGoogleCloudSchedulerWebhook
+    operationId: upsertEndpointsBatch
+    security:
+      - oauth2:
+          - endpoint:write
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /routes/{id}
+    runtimePath: /routes/{id}
+    method: GET
+    operationId: getRoute
+    security:
+      - oauth2:
+          - endpoint:read
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /routes/{id}
+    runtimePath: /routes/{id}
+    method: DELETE
+    operationId: deleteRoute
+    security:
+      - oauth2:
+          - endpoint:write
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /routes-manage
+    runtimePath: /routes-manage
+    method: POST
+    operationId: upsertRoutesBatch
     security:
       - bearerAuth: []
     delegated: false
     resourcePermissionRequired: true
-  - path: /tuya/qrcode
-    runtimePath: /tuya/qrcode
-    method: POST
-    operationId: generateTuyaQrCode
-    security: []
+  - path: /auth-links/{id}
+    runtimePath: /auth-links/{id}
+    method: GET
+    operationId: getAuthLink
+    security:
+      - oauth2: []
+      - bearerAuth: []
     delegated: false
-    resourcePermissionRequired: false
-  - path: /tuya/validatetoken
-    runtimePath: /tuya/validatetoken
-    method: POST
-    operationId: validateTuyaLoginCode
-    security: []
+    resourcePermissionRequired: true
+  - path: /auth-links/{id}
+    runtimePath: /auth-links/{id}
+    method: DELETE
+    operationId: deleteAuthLink
+    security:
+      - oauth2: []
+      - bearerAuth: []
     delegated: false
-    resourcePermissionRequired: false
+    resourcePermissionRequired: true
+  - path: /message-requests
+    runtimePath: /message-requests
+    method: POST
+    operationId: upsertMessageRequest
+    security:
+      - oauth2:
+          - message:send
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /message-requests/{id}
+    runtimePath: /message-requests/{id}
+    method: GET
+    operationId: getMessageRequest
+    security:
+      - oauth2:
+          - message:send
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /message-requests/{id}/hold
+    runtimePath: /message-requests/{id}/hold
+    method: GET
+    operationId: getMessageRequestHold
+    security:
+      - oauth2:
+          - message:send
+      - bearerAuth: []
+    delegated: true
+    resourcePermissionRequired: true
+  - path: /endpoint-simulators/{id}
+    runtimePath: /endpoint-simulators/{id}
+    method: GET
+    operationId: getSimulator
+    security:
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true
+  - path: /endpoint-simulators/{id}
+    runtimePath: /endpoint-simulators/{id}
+    method: DELETE
+    operationId: deleteSimulator
+    security:
+      - bearerAuth: []
+    delegated: false
+    resourcePermissionRequired: true

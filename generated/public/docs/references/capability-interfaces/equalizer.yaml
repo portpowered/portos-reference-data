@@ -6,9 +6,10 @@ description: >-
   keep an audio control in step with the device.
 messages:
   - name: adjust-bands
-    description: null
+    description: Raise or lower the gain of equalizer bands relative to their current values.
     directionality: in
     schema:
+      description: Raise or lower the gain of equalizer bands relative to their current values.
       type: object
       required:
         - bands
@@ -33,9 +34,10 @@ messages:
             title: EqualizerBandDelta
       additionalProperties: false
   - name: set-bands
-    description: null
+    description: Set the gain of equalizer bands to specific values.
     directionality: in
     schema:
+      description: Set the gain of equalizer bands to specific values.
       type: object
       required:
         - bands
@@ -60,9 +62,10 @@ messages:
             title: EqualizerBand
       additionalProperties: false
   - name: set-mode
-    description: null
+    description: Select an equalizer preset.
     directionality: in
     schema:
+      description: Select an equalizer preset.
       type: object
       required:
         - mode
@@ -72,8 +75,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: bands
-    description: null
+    description: The current gain of each equalizer band.
     schema:
+      description: The current gain of each equalizer band.
       type: object
       properties:
         values:
@@ -98,8 +102,9 @@ attributes:
         - values
       additionalProperties: false
   - name: mode
-    description: null
+    description: The equalizer preset the device is using.
     schema:
+      description: The equalizer preset the device is using.
       type: object
       properties:
         value:

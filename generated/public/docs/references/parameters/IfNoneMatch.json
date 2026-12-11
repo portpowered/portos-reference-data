@@ -1,0 +1,10 @@
+{
+  "name": "If-None-Match",
+  "in": "header",
+  "required": false,
+  "description": "The quoted strong entity tag of the representation the client last read (its `ETag` response header). The server returns the current representation when the tag differs. When it still matches, the server answers 304 Not Modified, after waiting for a change when the `Prefer` wait preference is also sent. Exactly one strong tag is accepted; weak tags, lists and the wildcard return 400.\n",
+  "schema": {
+    "$ref": "/docs/references/schemas/EntityTagCondition.json"
+  },
+  "example": "\"3f2a9c1d5b7e4a60\""
+}

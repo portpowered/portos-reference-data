@@ -45,7 +45,12 @@ post:
         schema:
           $ref: /docs/references/schemas/EvaluateAccessControlRuleRequest.json
         example:
-          requests: port1/principals/example
+          operation: port1/systems/zero/operations/endpoint-read
+          requesterContext:
+            requesterId: port1/principals/bob
+          resourceContext:
+            resourceId: port1/principals/alice/endpoints/thermostat-zero
+          entities: []
   responses:
     '200':
       description: Access control rule evaluated successfully
@@ -54,7 +59,7 @@ post:
           schema:
             $ref: /docs/references/schemas/EvaluateAccessControlRuleResponse.json
           example:
-            id: port1/principals/user123/resources/abc-123
+            result: ALLOW
     '400':
       description: Invalid request payload
     '500':

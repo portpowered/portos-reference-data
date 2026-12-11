@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "A provider-reported relationship between typed port resources. Identity is `externalId` within the reporting plugin and auth link; resubmitting the same `externalId` updates the relationship. Omission from a later synchronization is not a deletion instruction.\n",
+  "description": "A provider-reported relationship between typed port resources. Identity is `externalId` within the reporting plugin and auth link; resubmitting the same `externalId` updates the relationship. Omission from a later synchronization is not a deletion instruction. MEMBER_OF is an output-only membership projection and is rejected as provider input, including native route-to-group-route membership edges. Supply native members in GroupRoute.memberPluginRouteIds instead.\n",
   "additionalProperties": false,
   "required": [
     "externalId",
@@ -16,7 +16,7 @@
       "description": "Plugin-owned stable identifier of the relationship."
     },
     "type": {
-      "$ref": "/docs/references/schemas/RelationshipType.json"
+      "$ref": "/docs/references/schemas/PluginDiscoveryRelationshipType.json"
     },
     "source": {
       "$ref": "/docs/references/schemas/PluginDiscoveryRelationshipVertex.json"

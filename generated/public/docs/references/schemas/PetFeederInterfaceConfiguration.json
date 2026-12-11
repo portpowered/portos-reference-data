@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/pet-feeder",
+  "x-name": "pet-feeder",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "type": "object",
+  "properties": {
+    "supportedUnits": {
+      "type": "array",
+      "description": "Units trigger-feed accepts on this feeder. Omitted means every unit.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PORTIONS",
+          "CUPS",
+          "GRAMS",
+          "POUNDS",
+          "OUNCES"
+        ],
+        "x-enum-varnames": [
+          "Portions",
+          "Cups",
+          "Grams",
+          "Pounds",
+          "Ounces"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

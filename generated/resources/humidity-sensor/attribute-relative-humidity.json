@@ -1,0 +1,13 @@
+{
+  "description": "The relative humidity the sensor measures.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

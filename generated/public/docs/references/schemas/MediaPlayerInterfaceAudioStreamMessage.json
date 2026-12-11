@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "A chunk of an audio stream the player sends, with its stream ID and sequence, and whether it is the final chunk.",
   "type": "object",
   "properties": {
     "streamId": {

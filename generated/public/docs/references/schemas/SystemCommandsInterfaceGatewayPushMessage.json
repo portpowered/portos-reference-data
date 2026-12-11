@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/system-commands",
+  "x-name": "gateway-push",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Publish one canonical provider event to Port OS. The authenticated provider identity governs admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event"
+  ],
+  "properties": {
+    "event": {
+      "$ref": "/docs/references/schemas/ProviderEventMessage.json"
+    }
+  }
+}

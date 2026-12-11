@@ -6,15 +6,17 @@ description: >-
   conditions in a room and decide when to run ventilation or another automation.
 messages:
   - name: get-air-quality
-    description: null
+    description: Ask the device to report its current air quality reading.
     directionality: in
     schema:
+      description: Ask the device to report its current air quality reading.
       type: object
       additionalProperties: false
 attributes:
   - name: air-quality-index
-    description: null
+    description: The air quality index the device reports, with the standard the value is measured in.
     schema:
+      description: The air quality index the device reports, with the standard the value is measured in.
       type: object
       properties:
         value:

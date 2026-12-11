@@ -4,71 +4,91 @@
   "description": "A route within an endpoint group linking a plugin route to a group with interface metadata.",
   "required": [
     "id",
-    "associatedGroupId",
     "associatedPluginId",
     "associatedPluginRouteId",
     "associatedAuthLinkId",
     "ownerId",
-    "interfaces"
+    "interfaces",
+    "enablement",
+    "etag"
   ],
   "properties": {
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong version of the stored native route. Send as If-Match when deleting."
+    },
     "pluginProfileId": {
       "type": "string",
       "minLength": 1,
-      "description": "Stable profile ID selected from the registered plugin declaration."
+      "description": "Stable profile ID from the registered plugin declaration."
     },
     "ontologicalTypes": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Actual classifications of this native group route."
+      "description": "Actual native group route classifications."
     },
     "id": {
       "type": "string",
-      "description": "The unique identifier for the group route",
+      "description": "Unique group route ID.",
       "pattern": "^port1/[^/]+/[^/]+/endpoint-group-routes/[^/]+$",
       "example": "port1/principals/example/endpoint-group-routes/living-room"
     },
     "associatedGroupId": {
       "type": "string",
-      "description": "The ID of the associated endpoint group",
+      "description": "The associated endpoint group ID; omitted for an orphaned route.",
       "pattern": "^port1/[^/]+/[^/]+/endpoint-groups/[^/]+$"
     },
     "associatedPluginId": {
       "type": "string",
-      "description": "The ID of the associated plugin"
+      "description": "Associated plugin ID."
     },
     "associatedPluginRouteId": {
       "type": "string",
-      "description": "The stable plugin-owned route identifier associated with this group route. Use this value, not the Port OS group route `id`, when matching group route membership back to synchronized plugin or fixture route identities.\n"
+      "description": "Stable plugin-owned route ID. Match synchronized plugin or fixture membership with this value, not the Port OS group route `id`.\n"
     },
     "associatedAuthLinkId": {
       "type": "string",
-      "description": "The ID of the associated auth link"
+      "description": "Associated auth link ID."
     },
     "ownerId": {
       "type": "string",
-      "description": "The ID of the owner of the group route"
+      "description": "Group route owner's ID."
     },
     "memberPluginRouteIds": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "List of member plugin route IDs of the group route"
+      "description": "Member plugin route IDs."
     },
     "interfaces": {
       "type": "array",
       "items": {
         "$ref": "/docs/references/schemas/RouteInterface.json"
       },
-      "description": "List of interfaces supported by the group route"
+      "description": "Supported interfaces."
     },
     "pluginCustomMetadata": {
       "type": "object",
       "additionalProperties": true,
-      "description": "A set of custom metadata that the plugin uses and attaches to the group route, this is meant specifically for the plugin to use."
+      "description": "Provider-defined route metadata for plugin use."
+    },
+    "name": {
+      "type": "string",
+      "description": "The provider-native group name, which can differ from the customer aggregate name."
+    },
+    "enablement": {
+      "$ref": "/docs/references/schemas/Enablement.json"
+    },
+    "memberEndpointIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Resolved Port OS endpoint IDs in this native route."
     }
   }
 }

@@ -34,6 +34,15 @@
     },
     "target": {
       "$ref": "/docs/references/schemas/EndpointGroupEtagReference.json"
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "PORTOS_ONLY",
+      "description": "Only PORTOS_ONLY is supported; another mode returns 422 PROVIDER_SYNC_UNSUPPORTED."
     }
   }
 }

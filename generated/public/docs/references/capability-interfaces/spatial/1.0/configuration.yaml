@@ -1,18 +1,21 @@
 description: >-
-  Descriptive spatial declaration of a group route (home, floor/map, room or zone). The spatial
-  interface declares no control messages; cleaning is sent to the robot endpoint.
+  Descriptive spatial declaration of a group route (home, floor/map, room or zone) or of a located
+  endpoint (role DEVICE). It declares no control messages.
 type: object
 required:
   - role
 properties:
   role:
     type: string
-    description: 'Spatial role of a group route: a whole home, a floor or map, a room, or a zone within a room'
+    description: >-
+      Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing,
+      declared on an endpoint route, that reports its pose.
     enum:
       - HOME
       - FLOOR
       - ROOM
       - ZONE
+      - DEVICE
   coordinateSystem:
     type: object
     description: >-

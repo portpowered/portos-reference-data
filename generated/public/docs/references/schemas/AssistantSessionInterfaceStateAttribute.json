@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/assistant-session",
+  "x-name": "state",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "What the device's assistant is doing. MUTED means the microphone privacy latch is set; it outranks every other state and no session can start.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "LISTENING",
+        "THINKING",
+        "SPEAKING",
+        "MUTED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

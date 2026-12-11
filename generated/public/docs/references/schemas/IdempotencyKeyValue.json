@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Client-chosen identifier for replaying the same operation and payload safely.",
+  "minLength": 1,
+  "maxLength": 255
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).",
+  "required": [
+    "widthPx",
+    "heightPx",
+    "widthDp",
+    "heightDp",
+    "density",
+    "safeAreaInsetDp",
+    "viewingDistance"
+  ],
+  "properties": {
+    "widthPx": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Width in pixels of the panel the app renders to."
+    },
+    "heightPx": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Height in pixels of the panel the app renders to."
+    },
+    "widthDp": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV."
+    },
+    "heightDp": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV."
+    },
+    "density": {
+      "type": "number",
+      "minimum": 0.1,
+      "description": "Pixels per dp."
+    },
+    "safeAreaInsetDp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The overscan margin, in dp, that the renderer keeps clear on every edge."
+    },
+    "viewingDistance": {
+      "type": "string",
+      "enum": [
+        "TEN_FOOT",
+        "ARM_LENGTH"
+      ],
+      "description": "How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show."
+    }
+  },
+  "additionalProperties": false
+}

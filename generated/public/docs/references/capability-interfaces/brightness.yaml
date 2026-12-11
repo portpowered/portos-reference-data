@@ -24,9 +24,10 @@ messages:
         - brightnessDelta
       additionalProperties: false
   - name: set-brightness
-    description: null
+    description: Set the brightness of the device to a level.
     directionality: in
     schema:
+      description: Set the brightness of the device to a level.
       type: object
       additionalProperties: false
       properties:
@@ -39,8 +40,9 @@ messages:
         - brightness
 attributes:
   - name: brightness
-    description: null
+    description: The brightness level the device is set to.
     schema:
+      description: The brightness level the device is set to.
       type: object
       properties:
         value:

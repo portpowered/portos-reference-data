@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrinterInterfaceCancelJobResponseMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/printer",
+  "x-name": "cancel-job-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "The print job after the cancel request; it reads CANCELED once the printer has stopped it.",
+  "type": "object",
+  "properties": {
+    "job": {
+      "$ref": "/docs/references/schemas/PrintJob.json"
+    }
+  },
+  "required": [
+    "job"
+  ],
+  "additionalProperties": false
+}

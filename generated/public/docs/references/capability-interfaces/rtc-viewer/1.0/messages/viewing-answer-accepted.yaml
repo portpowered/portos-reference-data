@@ -1,0 +1,8 @@
+description: The viewer applied the answer; it connects next and plays full screen.
+type: object
+required:
+  - viewId
+properties:
+  viewId:
+    type: string
+additionalProperties: false

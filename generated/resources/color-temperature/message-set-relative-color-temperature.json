@@ -1,0 +1,15 @@
+{
+  "description": "Set white color temperature within the device's physical range. Zero selects its warmest setting and 100 its coolest. Use set-color-temperature only when the target advertises absolute Kelvin control.",
+  "type": "object",
+  "properties": {
+    "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "percent"
+  ],
+  "additionalProperties": false
+}

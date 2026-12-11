@@ -1,8 +1,7 @@
 description: >-
-  Clean one or more rooms, in the requested order. Each entry is a canonical
-  endpoint group the robot can control through a CAN_CONTROL relationship. More
-  than one room requires the configuration to declare supportsMultiRoomCleaning;
-  otherwise the request is rejected with MULTI_ROOM_UNSUPPORTED.
+  Clean one or more rooms in the requested order. Each entry is an endpoint
+  group the robot can control. More than one room needs
+  supportsMultiRoomCleaning in the configuration.
 type: object
 properties:
   groupIds:

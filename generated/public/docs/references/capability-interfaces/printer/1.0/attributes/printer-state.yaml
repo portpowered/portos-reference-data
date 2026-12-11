@@ -1,0 +1,42 @@
+description: >-
+  Whether the printer is ready, printing or stopped, and why it needs attention,
+  such as an empty paper tray or a paper jam.
+type: object
+properties:
+  value:
+    type: string
+    enum:
+      - IDLE
+      - PROCESSING
+      - STOPPED
+    description: >-
+      IDLE is ready for a job, PROCESSING is printing, STOPPED cannot print
+      until someone acts on the reasons.
+  acceptingJobs:
+    type: boolean
+    description: >-
+      Whether the printer takes new jobs now. A paused queue or an offline
+      printer is false; print-document is then refused.
+  reasons:
+    type: array
+    uniqueItems: true
+    description: Conditions that need attention. Empty when nothing does.
+    items:
+      type: string
+      enum:
+        - MEDIA_EMPTY
+        - MEDIA_LOW
+        - MEDIA_JAM
+        - MARKER_SUPPLY_EMPTY
+        - MARKER_SUPPLY_LOW
+        - MARKER_WASTE_FULL
+        - COVER_OPEN
+        - OUTPUT_AREA_FULL
+        - OFFLINE
+        - PAUSED
+        - OTHER
+required:
+  - value
+  - acceptingJobs
+  - reasons
+additionalProperties: false

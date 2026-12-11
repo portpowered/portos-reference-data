@@ -1,0 +1,66 @@
+{
+  "description": "Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps sent and the time and speed turned in this camera session.",
+  "type": "object",
+  "properties": {
+    "movedDegrees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How far this request turned the camera, in degrees, after stopping at the end of the range. It is 0 for a move-ptz without seconds, which answers as soon as the camera starts turning."
+    },
+    "panDegrees": {
+      "type": "number",
+      "description": "Degrees to the right of panReference. Negative means left of the session start."
+    },
+    "panReference": {
+      "type": "string",
+      "enum": [
+        "LEFT_END",
+        "SESSION_START"
+      ],
+      "description": "LEFT_END once the camera has been turned to its left or right end in this session, so panDegrees runs from 0 to panRangeDegrees."
+    },
+    "panRangeDegrees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How far the camera can pan from its left end to its right end."
+    },
+    "panMoving": {
+      "type": "boolean",
+      "description": "Whether the camera is still turning on the pan axis after a move-ptz without seconds."
+    },
+    "tiltDegrees": {
+      "type": "number",
+      "description": "Degrees up from tiltReference. Negative means below the session start."
+    },
+    "tiltReference": {
+      "type": "string",
+      "enum": [
+        "BOTTOM_END",
+        "SESSION_START"
+      ],
+      "description": "BOTTOM_END once the camera has been turned to its top or bottom end in this session, so tiltDegrees runs from 0 to tiltRangeDegrees."
+    },
+    "tiltRangeDegrees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How far the camera can tilt from its bottom end to its top end."
+    },
+    "tiltMoving": {
+      "type": "boolean",
+      "description": "Whether the camera is still turning on the tilt axis after a move-ptz without seconds."
+    }
+  },
+  "required": [
+    "movedDegrees",
+    "panDegrees",
+    "panReference",
+    "panRangeDegrees",
+    "panMoving",
+    "tiltDegrees",
+    "tiltReference",
+    "tiltRangeDegrees",
+    "tiltMoving"
+  ],
+  "additionalProperties": false,
+  "title": "CameraInterfacePtzPositionMessage"
+}

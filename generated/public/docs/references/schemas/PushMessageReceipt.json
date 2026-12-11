@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "The receipt of a pushed message Port OS accepted.",
+  "required": [
+    "receiptId"
+  ],
+  "properties": {
+    "receiptId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Identifies the accepted message. A retry with the same Idempotency-Key returns the same receipt."
+    }
+  }
+}

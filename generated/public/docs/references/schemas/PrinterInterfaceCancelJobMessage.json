@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrinterInterfaceCancelJobMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/printer",
+  "x-name": "cancel-job",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Cancel a print job that has not finished. Pages already printed stay printed.",
+  "type": "object",
+  "properties": {
+    "jobId": {
+      "$ref": "/docs/references/schemas/PrintJobId.json"
+    }
+  },
+  "required": [
+    "jobId"
+  ],
+  "additionalProperties": false
+}

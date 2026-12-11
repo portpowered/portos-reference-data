@@ -1,48 +1,37 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
+  "additionalProperties": false,
   "required": [
-    "id",
+    "name",
     "endpointId",
-    "pluginId"
+    "pluginId",
+    "pluginRouteId",
+    "authLinkId"
   ],
   "properties": {
     "id": {
       "type": "string",
-      "description": "The route ID"
+      "description": "Existing route to replace. Omit on create; the server assigns the resource ID."
+    },
+    "name": {
+      "$ref": "/docs/references/schemas/TypeValue.json"
     },
     "endpointId": {
       "type": "string",
-      "description": "The endpoint ID"
+      "description": "Endpoint to associate with the route. The caller must be allowed to write it."
     },
     "pluginId": {
       "type": "string",
-      "description": "The plugin ID"
+      "description": "Plugin receiving this route's messages. The caller must be allowed to use it."
     },
-    "interfaces": {
-      "type": "array",
-      "items": {
-        "$ref": "/docs/references/schemas/ApplicationInterface.json"
-      },
-      "description": "List of interfaces to support"
+    "pluginRouteId": {
+      "type": "string",
+      "description": "Plugin-native routing identity, distinct from the server-assigned route resource ID."
     },
-    "metadata": {
-      "type": "object",
-      "description": "Additional metadata about the route",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The name of the route"
-        },
-        "manufacturer": {
-          "type": "string",
-          "description": "The manufacturer of the device"
-        },
-        "model": {
-          "type": "string",
-          "description": "The model of the device"
-        }
-      }
+    "authLinkId": {
+      "type": "string",
+      "description": "Existing authentication link for this route, or __none__ for an accountless plugin."
     }
   }
 }

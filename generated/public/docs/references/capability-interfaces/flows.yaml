@@ -6,9 +6,10 @@ description: >-
   acknowledgement events to understand the progress of a run.
 messages:
   - name: complete
-    description: null
+    description: Reports that a flow has finished, with its completion status, result and duration.
     directionality: out
     schema:
+      description: Reports that a flow has finished, with its completion status, result and duration.
       type: object
       properties:
         flowId:
@@ -41,9 +42,10 @@ messages:
         - duration
       additionalProperties: false
   - name: initiate
-    description: null
+    description: Start a flow, optionally with parameters, a priority and a timeout.
     directionality: in
     schema:
+      description: Start a flow, optionally with parameters, a priority and a timeout.
       type: object
       properties:
         flowId:
@@ -82,9 +84,10 @@ messages:
         - parameters
       additionalProperties: false
   - name: message-ack
-    description: null
+    description: Reports that a flow message was acknowledged.
     directionality: out
     schema:
+      description: Reports that a flow message was acknowledged.
       type: object
       properties:
         flowId:
@@ -122,9 +125,10 @@ messages:
         - timestamp
       additionalProperties: false
   - name: message-unack
-    description: null
+    description: Reports that a flow message was not acknowledged, with the reason.
     directionality: out
     schema:
+      description: Reports that a flow message was not acknowledged, with the reason.
       type: object
       properties:
         flowId:
@@ -163,9 +167,14 @@ messages:
         - timestamp
       additionalProperties: false
   - name: node-complete
-    description: null
+    description: >-
+      Reports that a node in a flow has finished, with its status, result and the nodes that run
+      next.
     directionality: out
     schema:
+      description: >-
+        Reports that a node in a flow has finished, with its status, result and the nodes that run
+        next.
       type: object
       properties:
         flowId:
@@ -208,9 +217,10 @@ messages:
         - duration
       additionalProperties: false
   - name: pause
-    description: null
+    description: Pause a running flow, optionally creating a checkpoint first.
     directionality: in
     schema:
+      description: Pause a running flow, optionally creating a checkpoint first.
       type: object
       properties:
         flowId:
@@ -238,9 +248,10 @@ messages:
         - reason
       additionalProperties: false
   - name: resume
-    description: null
+    description: Resume a paused flow, optionally from a checkpoint.
     directionality: in
     schema:
+      description: Resume a paused flow, optionally from a checkpoint.
       type: object
       properties:
         flowId:
@@ -258,9 +269,10 @@ messages:
         - flowId
       additionalProperties: false
   - name: terminate
-    description: null
+    description: Stop a running flow, optionally gracefully and with cleanup.
     directionality: in
     schema:
+      description: Stop a running flow, optionally gracefully and with cleanup.
       type: object
       properties:
         flowId:

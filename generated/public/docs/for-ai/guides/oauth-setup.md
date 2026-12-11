@@ -1,6 +1,34 @@
 # Set up an OAuth client for Port OS
 
-Connect your application with OAuth, ask the user to approve access, and manage its tokens. First [register your client](/docs/for-ai/guides/oauth-client-registration.md). Follow the steps below in order. Use the same REST or MCP resource through the whole connection.
+This guide explains how to register an OAuth client for Port OS so that you can make API calls.
+
+Port OS supports three variants of client registration:
+
+1. [manual registration](#manual-registration)
+2. [dynamic client registration](/docs/for-ai/guides/oauth-client-registration.md#dynamic-client-registration)
+3. [client information metadata documents](/docs/for-ai/guides/oauth-client-registration.md#client-information-metadata-documents)
+
+After you've registered an OAuth client, you can then setup authorization via Port OS's supported authorization methods.
+
+1. [Website based auth via authorization code and PKCE](/docs/for-ai/guides/oauth-website-auth.md)
+2. [Device based auth via code based linking](/docs/for-ai/guides/oauth-device-auth.md)
+
+## manual registration
+
+to register a new oauth client go to the [oauth client registration page](https://portoperatingsystem.com/oauth-clients/)
+
+you will need to configure the registration with the following:
+
+1. permitted scopes
+2. authorized callbacks
+
+### Manual registration details
+
+On the OAuth client page, choose Create client ID, enter a client name and pick an application type. A Web Application is a confidential client: it receives a client secret, shown once, and also lists its authorized JavaScript origins. A Desktop Application or CLI is a public client that uses PKCE and has no secret.
+
+Authorized callbacks are the exact redirect URIs Port OS may send the user back to. Remote callbacks use HTTPS. HTTP is allowed only for localhost or loopback addresses, and local and remote callbacks cannot be mixed in one client. A callback cannot contain a fragment or user information. A Desktop Application or CLI starts with http://localhost.
+
+Permitted scopes are the most this client can ever ask a user to approve. At authorization a request can name a subset, and the user can uncheck any of it. A client registered by hand can hold any published scope, including the flow, secret, principal and access-control scopes that dynamic registration and metadata documents cannot request. Grant only what the application needs. A client created on the page uses the authorization code grant; a client for the device flow is created through the [create OAuth client operation](/docs/for-ai/operations/upsertOAuthClient.md).
 
 ## Discover the OAuth server and choose REST or MCP
 
@@ -35,116 +63,71 @@ For MCP, assign `resource` from the protected-resource metadata's `resource` fie
 
 Canonical component: [Discover the OAuth server and choose REST or MCP](/docs/for-ai/guides/oauth-discovery.md).
 
-## Obtain user consent and validate the OAuth callback
+## Register an OAuth client with DCR or CIMD
 
-Use the endpoints and resource from [discovery](/docs/for-ai/guides/oauth-discovery.md) and the client ID and exact callback from [registration](/docs/for-ai/guides/oauth-client-registration.md). These steps are identical for DCR and CIMD, REST and MCP; the chosen resource is the transport-specific input.
+Start with [discovery](/docs/for-ai/guides/oauth-discovery.md). DCR and CIMD identify a client; they do not sign in a user or grant device access. Both use the same PKCE consent and callback flow and the same token lifecycle as [website based auth](/docs/for-ai/guides/oauth-website-auth.md). Neither can use the device flow. Register by hand when you need a confidential client or the device flow.
 
-`resource` is optional. Omitting it selects the canonical REST audience (the authorization-server issuer). For MCP, supply its discovered `/mcp` resource explicitly. Token exchange and refresh can omit `resource` and inherit the audience bound to the authorization code or refresh token. Explicit mismatches are rejected as `invalid_target`.
+### Dynamic client registration
 
-1. Start the callback handler the client controls. For a loopback callback, bind its listener locally before opening authorization.
-2. Generate a cryptographically random PKCE verifier of 43–128 permitted characters. Compute code_challenge = BASE64URL(SHA256(verifier)), without padding. Generate a separate random state and retain both in this authorization attempt.
-3. Open the discovered authorization_endpoint with the following query parameters. Percent-encode parameter values; do not append raw callback URLs or scopes into an unescaped query.
+Prefer CIMD where a client supports it. Port OS keeps DCR for clients that already use it.
 
-```text
-client_id=<registered ID or supported CIMD metadata URL>
-redirect_uri=<exact registered callback>
-response_type=code
-scope=<requested subset of the client's accepted scopes>
-resource=<chosen canonical REST or MCP resource>
-state=<random client state>
-code_challenge=<S256 challenge>
-code_challenge_method=S256
+POST application/json to the discovered registration_endpoint (https://auth.portoperatingsystem.com/oauth/register). Send one JSON document of at most 16 KiB:
+
+```json
+{
+  "client_name": "My device assistant",
+  "redirect_uris": ["https://your-client.example/oauth/callback"],
+  "token_endpoint_auth_method": "none",
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "scope": "endpoint:read message:send"
+}
 ```
 
-For REST, use the `resource = authorizationServer.issuer` value retained from discovery. Construct the URL rather than writing an alias into a template. This JavaScript fragment assumes `clientId`, `redirectUri` and `acceptedScope` come from your registration response and callback configuration:
+The same request with curl:
 
-```javascript
-const base64url = bytes => btoa(String.fromCharCode(...bytes))
-  .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
-const state = base64url(crypto.getRandomValues(new Uint8Array(32)));
-const challenge = base64url(new Uint8Array(await crypto.subtle.digest(
-  'SHA-256', new TextEncoder().encode(verifier))));
-const authorizationURL = new URL(authorizationServer.authorization_endpoint);
-authorizationURL.search = new URLSearchParams({
-  client_id: clientId, redirect_uri: redirectUri, response_type: 'code',
-  scope: acceptedScope, resource, state,
-  code_challenge: challenge, code_challenge_method: 'S256',
-}).toString();
-// Retain verifier, state and authorizationServer.issuer privately until callback validation.
-// Open authorizationURL.href in the user's browser; wait for their consent.
+```bash
+curl -X POST https://auth.portoperatingsystem.com/oauth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_name": "My device assistant",
+    "redirect_uris": ["https://your-client.example/oauth/callback"],
+    "token_endpoint_auth_method": "none",
+    "grant_types": ["authorization_code", "refresh_token"],
+    "response_types": ["code"],
+    "scope": "endpoint:read message:send"
+  }'
 ```
 
-The user signs in on Port OS and reviews the requested permissions. Pause for the user; an agent must not approve its own grant, request passwords or manufacture a production sign-in identity. Local functional tests substitute an existing signed fixture identity at this boundary without changing production sign-in.
+Provide one to eight exact redirect_uris. Remote callbacks require HTTPS. Local clients may use exact HTTP callbacks on localhost or literal loopback IPs, such as http://127.0.0.1:8765/callback. All callbacks in a registration must be local or all must be remote; these sets cannot be mixed. No fragments or user information are permitted. Start the local callback listener before authorization. The website's OAuth client page enforces this same callback-set policy.
 
-After approval, the consent page navigates to a one-time Port OS continuation.
-That endpoint returns HTTP 302 Found with the exact registered callback in
-Location, carrying code, original state and iss. Denial uses the same 302 handoff
-with access_denied instead of a code. The authenticated consent fetch returns
-200 JSON only for the intermediate continuation; it must be followed by document
-navigation, not another fetch. Continuations expire after two minutes and are
-single-use. They require no login token and cannot be used to approve consent.
+token_endpoint_auth_method must be none: dynamic registration creates public clients that rely on PKCE and never receive a client_secret. Any other value, including leaving it out, is refused with invalid_client_metadata. Grant types are authorization_code, optionally with refresh_token (both by default), and response_types is code. client_name is limited to 200 characters; a registration without one is named "Unverified OAuth client". software_statement is rejected with unapproved_software_statement.
 
-Reject a callback whose state or issuer does not match this attempt. Treat an
-error callback as a denied or failed authorization, not a code. Codes and pending
-consent expire after ten minutes and are single-use. Do not paste codes,
-continuation references or credentials into shared chat or logs. Continue with
-[code exchange and token lifecycle](/docs/for-ai/guides/oauth-token-lifecycle.md).
+Success is 201 with client_id, client_id_issued_at and accepted metadata. Supported DCR scopes are endpoint:read, endpoint:write, message:read, message:send, group:read, group:manage, subscription:read and subscription:write. A registration without scope gets all of them, so the client can request any at authorization, where the user's consent decides what the token gets. Request only the task's necessary scopes and check the returned scope. By default, scopes outside this list, such as flow, secret, principal and access-control scopes, are available only to clients you register by hand.
 
-For hosted-client acceptance, preserve the browser network log and approve a
-fresh request. Verify the document request to /oauth/authorization-response
-returns 302, the next GET reaches the registered client callback, and the client
-posts its code and original PKCE verifier to the discovered token endpoint.
-Repeat with Deny and verify access_denied without a code. Backend functional and
-website browser tests cover these boundaries against an isolated callback;
-compatibility with a specific hosted client still requires that live trace.
+The registration fingerprint is SHA-256 of compact canonical JSON with sorted object keys and sorted redirect_uris, grant_types and response_types arrays, plus client_name, token_endpoint_auth_method and the normalized requested scope. The scope is split on spaces, deduplicated and sorted, so scope order does not matter. Defaults are applied before hashing. Array ordering does not create another client. A matching registration returns the original client ID, issue time, scopes and descriptive metadata, and never overwrites the existing client. A different scope is a different fingerprint, so it gets a new client ID; an existing client's scopes are never widened. Descriptive metadata such as software_id does not change the fingerprint. Fingerprinting is deduplication, not proof of callback ownership or vendor identity.
 
-Canonical component: [Obtain user consent and validate the OAuth callback](/docs/for-ai/guides/oauth-consent-and-callback.md).
+Default quotas are 1,000 new registrations per rolling day and 10,000 retained registrations. Reuse does not consume new-registration quota. A quota failure returns 429 with Retry-After. An operator can disable new registrations (503) without retiring existing grants. Read the [registration operation](/docs/for-ai/operations/registerDynamicOAuthClient.md) for exact request, response and error schemas.
 
-## Exchange, refresh and revoke scoped OAuth tokens
+### Client information metadata documents
 
-Complete [callback validation](/docs/for-ai/guides/oauth-consent-and-callback.md) first. For a public DCR/CIMD client, POST application/x-www-form-urlencoded to the discovered token_endpoint with:
+A client uses the HTTPS URL of its metadata document as its client_id instead of posting a registration request. This is the client ID metadata document (CIMD) that the authorization server metadata advertises as client_id_metadata_document_supported. Any public HTTPS URL is accepted. It has no query, fragment or user information, and it cannot name localhost, a loopback or private address.
 
-```text
-grant_type=authorization_code
-client_id=<client ID used for authorization>
-code=<validated callback code>
-redirect_uri=<the same exact callback>
-code_verifier=<this attempt's original verifier>
-resource=<the same canonical resource used for authorization>
+Publish a JSON document at that URL:
+
+```json
+{
+  "client_id": "https://your-client.example/oauth/client.json",
+  "client_name": "My device assistant",
+  "redirect_uris": ["https://your-client.example/oauth/callback"],
+  "token_endpoint_auth_method": "none"
+}
 ```
 
-Continue with the same discovery values and verifier from the consent example. `code` below must be from a callback whose `state` and `iss` you validated; abort on any callback `error`:
+The document must answer with HTTP 200, stay under 64 KiB, repeat the same URL as client_id, and include client_name and at least one redirect URI. Every redirect URI must be an exact HTTPS callback. token_endpoint_auth_method is none (the default, a public PKCE client) or private_key_jwt, which also needs token_endpoint_auth_signing_alg of RS256 or ES256 and an HTTPS, non-loopback jwks_uri. Other methods are refused.
 
-```javascript
-const tokenResponse = await fetch(authorizationServer.token_endpoint, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-  body: new URLSearchParams({
-    grant_type: 'authorization_code', client_id: clientId, code,
-    redirect_uri: redirectUri, code_verifier: verifier, resource,
-  }),
-});
-if (!tokenResponse.ok) throw new Error('OAuth code exchange failed');
-const tokens = await tokenResponse.json(); // Store securely; do not print tokens.
-```
+Port OS retrieves and validates the document on every authorization attempt; redirects from the metadata fetch are refused. A CIMD client must send the resource parameter at authorization and at refresh ([website based auth](/docs/for-ai/guides/oauth-website-auth.md)). Its grant types are authorization_code and refresh_token. It can request endpoint:read, endpoint:write, message:send, group:read, group:manage, subscription:read and subscription:write; message:read is not granted to CIMD clients. Do not pretend another client's metadata URL belongs to you.
 
-Save access_token, refresh_token and returned scope in the connector's secure credential store. Public clients have no client secret. Use Authorization: Bearer <access_token> with REST requests or the MCP HTTP connection, according to that token's resource. A refresh token is never an API credential. [Scopes bound access; resource policies still apply](/docs/for-ai/guides/authorization-rules.md).
+client_name, software_id, software_version and client_uri remain unverified claims. No trusted software-statement issuer is configured. A registration called Muse or Grok does not establish a verified vendor integration or gain additional permissions. Clients you register by hand keep their separately configured client authentication method.
 
-### Confidential clients
-
-A client is confidential unless its token_endpoint_auth_method is none. A confidential client must authenticate on code exchange and on refresh, even when it uses PKCE:
-
-- client_secret_post: add client_secret=<secret> to the form body.
-- client_secret_basic: send Authorization: Basic with the client ID and secret, and leave them out of the form body.
-- private_key_jwt: send client_assertion and client_assertion_type.
-
-Use exactly one method. Missing or wrong credentials return invalid_client: 400 for form credentials, or 401 with WWW-Authenticate: Basic for Basic. Basic and form credentials together return 400 invalid_request. A client without the requested grant returns 400 unauthorized_client. Public clients (none) send no secret and rely on PKCE.
-
-Refresh with grant_type=refresh_token, client_id and refresh_token at token_endpoint; a confidential client also authenticates as above. The resource parameter is optional for code exchange and refresh: omission inherits the existing grant audience; if supplied, it must match the original resource. Scope may stay the same or narrow; it cannot expand. Credentials rotate: store the newly returned refresh token atomically and stop using the previous one. A revoked or reused refresh token must not be retried in a loop. Reauthorize when the grant no longer permits the intended operation.
-
-Revoke by POSTing application/x-www-form-urlencoded token=<refresh_token>&client_id=<client_id> to revocation_endpoint. Revoked grants stop authorizing both access and refresh requests. Removing a local configuration file alone is not server-side revocation.
-
-Read [the token operation](/docs/for-ai/operations/generateToken.md), [revocation operation](/docs/for-ai/operations/revokeOAuthGrant.md), and [connection recovery](/docs/for-ai/guides/troubleshooting.md) for schemas and failures. Verify account access using [first setup](/docs/for-ai/guides/first-setup.md), then perform only the customer's intended task. Dispatch acceptance is distinct from observed device state.
-
-Canonical component: [Exchange, refresh and revoke scoped OAuth tokens](/docs/for-ai/guides/oauth-token-lifecycle.md).
+Canonical component: [Register an OAuth client with DCR or CIMD](/docs/for-ai/guides/oauth-client-registration.md).

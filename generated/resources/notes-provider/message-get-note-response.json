@@ -1,0 +1,40 @@
+{
+  "description": "A note and its plain-text body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "body"
+  ],
+  "properties": {
+    "note": {
+      "description": "Identifying information for a note.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noteId"
+      ],
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "snippet": {
+          "type": "string"
+        }
+      },
+      "title": "NoteSummary"
+    },
+    "body": {
+      "type": "string"
+    }
+  },
+  "title": "NotesProviderInterfaceGetNoteResponseMessage"
+}

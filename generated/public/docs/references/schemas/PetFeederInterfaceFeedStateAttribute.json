@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/pet-feeder",
+  "x-name": "feed-state",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Whether the feeder is dispensing food now.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "Feeding status.",
+      "enum": [
+        "STANDBY",
+        "FEEDING",
+        "FED"
+      ],
+      "x-enum-varnames": [
+        "Standby",
+        "Feeding",
+        "Fed"
+      ],
+      "x-enumDescriptions": {
+        "STANDBY": "The feeder is not dispensing.",
+        "FEEDING": "The feeder is dispensing food now.",
+        "FED": "The feeder finished its last feeding."
+      }
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

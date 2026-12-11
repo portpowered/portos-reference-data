@@ -1,4 +1,7 @@
-description: Request to remove members from a group route
+description: >-
+  Remove members from a provider group route. Reply with
+  control-route-groups-provider/group-routes-changed after reading back every
+  affected route and confirming any routes that retired.
 type: object
 additionalProperties: false
 required:
@@ -7,9 +10,16 @@ required:
 properties:
   groupRouteId:
     type: string
-    description: The ID of the group route to remove members from
+    minLength: 1
+    description: >-
+      Provider-native pluginRouteId of the group within the authenticated
+      provider account.
   memberPluginRouteIds:
     type: array
+    uniqueItems: true
     items:
       type: string
-    description: List of plugin route IDs to remove as members from the group route
+      minLength: 1
+    description: >-
+      Provider-native member route IDs to remove within the same provider
+      account.

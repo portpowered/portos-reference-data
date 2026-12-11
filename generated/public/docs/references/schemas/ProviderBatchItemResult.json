@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One outcome entry correlated to the request's itemId. Missing entries remain unresolved.",
+  "additionalProperties": false,
+  "required": [
+    "itemId",
+    "status"
+  ],
+  "properties": {
+    "itemId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "status": {
+      "$ref": "/docs/references/schemas/ProviderBatchItemStatus.json"
+    },
+    "reply": {
+      "$ref": "/docs/references/schemas/ProviderBatchReply.json"
+    },
+    "error": {
+      "$ref": "/docs/references/schemas/PluginDispatchError.json"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "/docs/references/schemas/ProviderBatchAdmissionConstraint.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ProviderBatchReplyConstraint.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ProviderBatchRejectionConstraint.json"
+    }
+  ]
+}

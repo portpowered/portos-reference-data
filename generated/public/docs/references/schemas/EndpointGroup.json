@@ -48,7 +48,7 @@
     },
     "etag": {
       "type": "string",
-      "description": "Opaque strong entity tag of this group version, for example `\"12\"`. It changes on any committed write to the group, its group routes or its relationships. Send it as `If-Match` (or as the operation `etag` in `/endpoint-groups-manage`) when mutating the group.\n",
+      "description": "Opaque strong entity tag of this group version, for example `\"12\"`. It changes once per transaction when meaningful customer intent, provider contributions, membership, interfaces, names, association or enablement changes. Identical rediscovery leaves it unchanged. Send it as `If-Match` (or as the operation `etag` in `/endpoint-groups-manage`) when mutating the group.\n",
       "example": "\"12\""
     },
     "redirectedFrom": {
@@ -79,6 +79,16 @@
         "$ref": "/docs/references/schemas/GroupRouteAttributeState.json"
       },
       "description": "The group's state: every attribute value stored for its group routes, one entry per group route and attribute, tagged with the group route and provider. Populated only when the read is called with `expand=interfaces.attributes`."
+    },
+    "groupRoutes": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointGroupRoute.json"
+      },
+      "description": "Native provider contributions, populated only under expand=groupRoutes."
+    },
+    "portosRoute": {
+      "$ref": "/docs/references/schemas/EndpointGroupPortosRoute.json"
     }
   }
 }

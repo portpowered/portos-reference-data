@@ -21,8 +21,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: detection-state
-    description: null
+    description: Whether the sensor detects motion.
     schema:
+      description: Whether the sensor detects motion.
       type: object
       properties:
         value:

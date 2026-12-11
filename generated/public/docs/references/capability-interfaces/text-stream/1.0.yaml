@@ -6,9 +6,12 @@ description: >-
   available.
 messages:
   - name: text-stream
-    description: null
+    description: A chunk of streamed text, with its stream ID and sequence, and whether it is the final chunk.
     directionality: out
     schema:
+      description: >-
+        A chunk of streamed text, with its stream ID and sequence, and whether it is the final
+        chunk.
       type: object
       properties:
         streamId:

@@ -5,7 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Request to add members to a group route",
+  "description": "Add members to a provider group route. Reply with control-route-groups-provider/group-routes-changed after reading back every affected route, including other groups changed by exclusive membership.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,14 +15,17 @@
   "properties": {
     "groupRouteId": {
       "type": "string",
-      "description": "The ID of the group route to add members to"
+      "minLength": 1,
+      "description": "Provider-native pluginRouteId of the group within the authenticated provider account."
     },
     "memberPluginRouteIds": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
-      "description": "List of plugin route IDs to add as members to the group route"
+      "description": "Provider-native member route IDs to add within the same provider account."
     }
   }
 }

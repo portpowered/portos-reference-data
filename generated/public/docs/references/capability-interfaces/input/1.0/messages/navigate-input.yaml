@@ -1,3 +1,4 @@
+description: Move to the next or previous input in the device's input list.
 type: object
 required:
   - direction

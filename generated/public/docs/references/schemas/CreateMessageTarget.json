@@ -1,22 +1,65 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "description": "The endpoint, system, plugin or group a message is addressed to.",
+  "description": "Exactly one explicit endpoint, group, plugin or system id, or an endpoint query. Resolution is authorized and frozen once at creation; at most 100 recipients.",
   "type": "object",
-  "required": [
-    "type",
-    "id"
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "type",
+        "id"
+      ],
+      "not": {
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "required": [
+        "query"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "required": [
+              "routeId"
+            ]
+          }
+        ]
+      }
+    }
   ],
   "properties": {
     "type": {
-      "$ref": "/docs/references/schemas/CreateMessageTargetType.json"
+      "x-go-type-skip-optional-pointer": true,
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/CreateMessageTargetType.json"
+        }
+      ]
     },
     "id": {
       "type": "string",
-      "description": "The ID of the target"
+      "x-go-type-skip-optional-pointer": true,
+      "description": "Full target identifier."
     },
     "routeId": {
       "type": "string",
-      "description": "Optional full route or group-route ID belonging to this target. Selects one advertised provider route and preserves that provider for follow-up transport or volume commands."
+      "description": "Optional full route or group-route ID belonging to the explicit target."
+    },
+    "query": {
+      "$ref": "/docs/references/schemas/Query.json"
     }
   }
 }

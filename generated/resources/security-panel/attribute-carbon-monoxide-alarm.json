@@ -1,0 +1,17 @@
+{
+  "description": "Whether the panel's carbon monoxide alarm is active.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "ALARM"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One A2UI v1.0 server-to-client message: `version` and exactly one of `createSurface`, `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "createSurface": {
+      "$ref": "/docs/references/schemas/GenerativeUiCreateSurface.json"
+    },
+    "updateComponents": {
+      "$ref": "/docs/references/schemas/GenerativeUiUpdateComponents.json"
+    },
+    "updateDataModel": {
+      "$ref": "/docs/references/schemas/GenerativeUiUpdateDataModel.json"
+    }
+  },
+  "additionalProperties": false
+}

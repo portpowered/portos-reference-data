@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-player",
+  "x-name": "current-content",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Currently selected media metadata. Report only metadata supplied by the media provider; omission means unknown, not an empty playback session.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "$ref": "/docs/references/schemas/MediaCurrentContent.json"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

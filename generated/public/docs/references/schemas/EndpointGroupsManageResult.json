@@ -1,11 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Result of one committed operation, correlated by `requestId`. `CREATE_GROUP`, `SET_NAME`, `ADD_MEMBERS` and `REMOVE_MEMBERS` return `group` with its new etag; `DELETE_GROUP` returns `deletedGroupId`; `MERGE_INTO` returns `target` with its new etag and `redirects`.\n",
+  "description": "One operation outcome correlated by requestId. Applied results use final committed group etags; MOVE_MEMBER returns source and target. NOT_APPLIED reports attempted provider dispatches from a failed customer batch without group, source or target etags. Dispatch errors remain attached to their entries. Operations that reached no provider are omitted from failed batch results.",
   "additionalProperties": false,
   "required": [
     "requestId",
-    "operation"
+    "operation",
+    "status",
+    "providerDispatches"
   ],
   "properties": {
     "requestId": {
@@ -30,6 +32,19 @@
         "$ref": "/docs/references/schemas/EndpointGroupRedirect.json"
       },
       "description": "Redirects written by `MERGE_INTO`."
+    },
+    "status": {
+      "$ref": "/docs/references/schemas/EndpointGroupsManageResultStatus.json"
+    },
+    "providerDispatches": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointGroupProviderDispatch.json"
+      },
+      "description": "This operation's provider messages; an empty array is explicit."
+    },
+    "source": {
+      "$ref": "/docs/references/schemas/EndpointGroupEtagReference.json"
     }
   }
 }

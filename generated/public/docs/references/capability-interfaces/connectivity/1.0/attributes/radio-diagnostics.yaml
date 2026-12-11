@@ -1,3 +1,6 @@
+description: >-
+  Signal measurements from the device's radios, such as signal strength (RSSI)
+  and signal-to-noise ratio.
 type: object
 properties:
   values:

@@ -1,3 +1,4 @@
+description: Whether motion detection is turned on for the camera.
 type: object
 properties:
   value:

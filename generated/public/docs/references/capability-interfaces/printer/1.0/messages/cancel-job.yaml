@@ -1,0 +1,13 @@
+description: Cancel a print job that has not finished. Pages already printed stay printed.
+type: object
+properties:
+  jobId:
+    type: string
+    description: The printer's id for a print job, as print-document returned it.
+    minLength: 1
+    maxLength: 128
+    example: '42'
+required:
+  - jobId
+additionalProperties: false
+title: PrinterInterfaceCancelJobMessage

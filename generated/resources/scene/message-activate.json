@@ -1,4 +1,15 @@
 {
+  "description": "Recall a scene on the group or endpoint that offers it. Names the scene to recall.",
   "type": "object",
+  "properties": {
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the scene to activate, as listed in the available-scenes attribute"
+    }
+  },
+  "required": [
+    "sceneId"
+  ],
   "additionalProperties": false
 }

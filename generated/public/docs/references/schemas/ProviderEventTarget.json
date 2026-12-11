@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "x-go-type": "MessageTarget",
+  "description": "Provider routing identity resolved by gateway admission, without private dispatch data.",
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "$ref": "/docs/references/schemas/MessageTargetType.json"
+    },
+    "id": {
+      "type": "string",
+      "description": "Provider route identity resolved by gateway admission."
+    }
+  }
+}

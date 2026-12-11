@@ -17,8 +17,82 @@
 - [MCP reference](/docs/reference/mcp/): every MCP tool, what it does and the scope it needs.
 - [Resources](/docs/resources/): public repositories, packages, skills and endpoints for building against Port OS.
 
+## Device database
+
+- [Browse all devices](/shop-devices/)
+- [Smart lights and bulbs](/shop-devices/lights/)
+- [Smart plugs and switches](/shop-devices/plugs/)
+- [Smart cameras and doorbells](/shop-devices/cameras/)
+- [Smart door locks](/shop-devices/locks/)
+- [Smart thermostats](/shop-devices/thermostats/)
+- [Smart TVs and streaming devices](/shop-devices/tvs/)
+- [Robot vacuums](/shop-devices/vacuums/)
+- [Smart home sensors](/shop-devices/sensors/)
+- [Smart home apps and integrations](/shop-devices/applications/)
+- [Data sources and methodology](/shop-devices/about/)
+
 ## Blog
 
 - [All posts](/blog/): articles on connecting AI assistants to devices; the guides above stay canonical.
-- [Agentic API development: top 10 best practices](/blog/agentic-api-development-best-practices/): If you want AI to use your API, it has to be easy for them. In this list we go through 10 best practices for making agents work well across authentication, discoverability, documentation, and more.
-- [How the Port OS MCP integration optimizes UX for Agents](/blog/how-the-port-os-mcp-integration-works/): Exposing agents directly to Port OS APIs can work, but leads to poor accuracy and confusion. We detail the skills, API changes, and custom integrations that we build for agents to work well with Port OS.
+- [Best smart home API in 2026: 10 platforms compared](/blog/best-smart-home-api/): Compare 10 smart home APIs, including Seam, SmartThings, Home Assistant and Port OS, on access methods, sign-up, devices, API features and cost.
+- [Agentic IoT: How AI agents run a smart home with MCP](/blog/agentic-iot-smart-home-mcp/): What agentic IoT means, why raw device APIs fail AI agents, and how Port OS connects ChatGPT, Claude and Grok to real devices with MCP.
+- [Alexa alternatives in 2026: What replaces Alexa](/blog/alexa-alternatives/): Own Echo devices or done with Alexa? We compare Alexa competitors: Google Gemini, Siri AI, Home Assistant, Homey and ChatGPT on an Echo Show 8.
+- [Best Claude connectors for your smart home (2026)](/blog/best-claude-connectors-smart-home/): Five ways to give Claude control of your home: Port OS, Homey, Home Assistant, Google Home MCP and ha-mcp. Compare price, setup, devices and Claude plans.
+- [Best smart home ecosystem in 2026: Which to pick](/blog/best-smart-home-ecosystem/): Compare Alexa, Google Home, Apple Home, SmartThings, Home Assistant and Homey on devices, Matter, hubs, price and AI, and see where Port OS fits on top.
+- [Best voice assistant in 2026: Alexa+, Gemini and more](/blog/best-voice-assistant/): Which voice assistant should you buy in 2026? We compare Alexa+, Gemini for Home, Siri AI, Home Assistant Voice and Port OS Echo on price, AI and MCP.
+- [Can ChatGPT control my HomeKit devices? What works instead](/blog/can-chatgpt-control-homekit/): No, ChatGPT can't control HomeKit directly. Here is what works on an iPhone: link brands like Philips Hue or Sonos to Port OS and keep Apple Home and Siri.
+- [ChatGPT connectors for your smart home: What works](/blog/chatgpt-connectors-smart-home/): Can ChatGPT control your smart home? See which plans can add a custom MCP server, which home apps work, and how to set up Port OS.
+- [ChatGPT vs Alexa vs Gemini for your smart home (2026)](/blog/chatgpt-vs-alexa-vs-gemini/): ChatGPT vs Alexa vs Gemini: which assistant runs a smart home best? Compare price, devices, voice, MCP support and Home Assistant, with a verdict per job.
+- [Claude vs ChatGPT vs Grok voice: Which is best?](/blog/claude-vs-chatgpt-vs-grok-voice/): Claude vs ChatGPT vs Grok voice mode compared: plans, limits, tools in voice, and which can control your smart home by voice, including on a speaker.
+- [Gemini alternatives for your smart home: 6 options](/blog/gemini-alternatives/): Unhappy with Gemini on your Nest speakers or phone? Compare Alexa+, Siri, Home Assistant, Homey and ChatGPT or Claude through Port OS for your home.
+- [Google Home alternatives: 6 options that keep your Nest](/blog/google-home-alternatives/): Unhappy with Gemini for Home? Compare Alexa+, Apple Home, Home Assistant, SmartThings, Homey and Port OS on hardware, Nest support, AI and price.
+- [Home Assistant alternatives: 9 options, sorted by upkeep](/blog/home-assistant-alternatives/): Home Assistant alternatives sorted by how much hub or server you run: Hubitat, Homey, Google Home, SmartThings, openHAB, Gladys, Port OS and more.
+- [Siri alternatives in 2026: What to use for your home](/blog/siri-alternatives/): Leaving Siri for your smart home? Compare Google Home with Gemini, Alexa+, Home Assistant, Homey and ChatGPT or Claude through Port OS for iPhone homes.
+- [Smart home REST API: One free API for all your devices](/smart-home-api/): One free cloud REST API for your existing smart devices. See request examples, supported brands, API features, setup steps and limits.
+- [Smart home CLI: Control your devices from the terminal](/smart-home-cli/): Port OS has a free smart home CLI. Control Philips Hue, Sonos, Alexa, Ring and more from your terminal, scripts or an AI agent's shell.
+- [Alexa+ vs ChatGPT vs Claude vs Grok on Alexa devices (2026)](/blog/alexa-plus-vs-chatgpt-smart-home/): Alexa vs ChatGPT for smart home control: we asked ChatGPT, Claude and Grok the same question about our Alexa devices and compare them with Alexa+.
+- [Ring + ChatGPT: Ask ChatGPT who is at your front door](/blog/ask-chatgpt-who-is-at-the-door-ring/): Connect Ring to ChatGPT or Claude with Port OS to get a doorbell snapshot, open a live view and check battery. Setup steps, privacy limits and known gaps.
+- [Can Gemini control your Alexa devices, Roborock or Hue?](/blog/can-gemini-control-alexa-and-roborock/): Gemini and Alexa, Roborock or Hue: what Gemini controls through Google Home, whether the Gemini app takes custom MCP servers, and the Gemini CLI path.
+- [How to control Philips Hue with ChatGPT: Scenes and rooms](/blog/chatgpt-philips-hue/): Yes, ChatGPT can control Philips Hue lights. Link your Hue Bridge to Port OS, add the connector, then set scenes, dim rooms and change colour from chat.
+- [How to control a Roborock vacuum with ChatGPT](/blog/chatgpt-roborock/): Connect a Roborock vacuum to ChatGPT with Port OS. Start cleaning, send it home, and use the in-chat vacuum widget and room map. Setup steps and limits.
+- [How to control Sonos with ChatGPT: Playback and volume](/blog/chatgpt-sonos/): ChatGPT can pause, skip and set volume on Sonos speakers and groups. Link Sonos to Port OS, add the connector, and compare it with Sonos voice control.
+- [How to control Philips Hue lights with Claude](/blog/claude-philips-hue/): Claude can control Philips Hue through Port OS. Link your Hue Bridge, add the connector in Claude Desktop, and ask which lights are on by room.
+- [How to control a Roborock vacuum with Claude](/blog/claude-roborock/): Connect your Roborock vacuum to Claude with Port OS. Clean one room, check battery and status, and send the robot home from Claude Desktop or Claude Code.
+- [Claude + Alexa: How to control your Echo devices from Claude](/blog/connect-claude-to-alexa/): Alexa+ uses Claude through Amazon Bedrock, but you cannot pick Claude on an Echo. Here is how to play music and turn off lights on Alexa from the Claude app.
+- [How to connect Spotify to Claude: Official app vs Port OS](/blog/connect-spotify-to-claude/): Connect Spotify to Claude with Spotify's official connector, or add queue, volume and Connect device control through Port OS. Steps, limits and a comparison.
+- [How to control your Alexa devices with ChatGPT](/blog/control-alexa-devices-with-chatgpt/): Control your Alexa devices with ChatGPT: link Amazon to Port OS, add the connector in ChatGPT, then ask for lights, Echo volume and thermostat reads from chat.
+- [How to control a Nest thermostat with ChatGPT](/blog/control-nest-thermostat-with-chatgpt/): Control a Google Nest thermostat with ChatGPT or Claude through Port OS: the US$5 Device Access fee, setup steps, what works and how it compares with Gemini.
+- [How to control SmartThings devices with ChatGPT or Claude](/blog/control-smartthings-with-chatgpt/): Connect Samsung SmartThings to ChatGPT or Claude with Port OS. Register your own OAuth app, link your location, and ask about lights, sensors and appliances.
+- [How to control your Android TV or Google TV with ChatGPT](/blog/control-tv-with-chatgpt/): Use ChatGPT as a Google TV or Android TV remote with Port OS. Install the TV app, pair it, then pause, change volume, play YouTube and request a screen image.
+- [Find your iPhone with ChatGPT or Claude (and make it ring)](/blog/find-my-iphone-with-chatgpt/): Ask ChatGPT or Claude where your iPhone is and make it ring. Connect your Apple account to Port OS, with the sign-in, two-factor and privacy details explained.
+- [Grok + Alexa: Control your Alexa devices from Grok](/blog/grok-alexa/): Use Grok with Alexa: link Amazon to Port OS, add a custom connector on grok.com, then control Echo volume, lights and thermostats from a Grok chat.
+- [Grok + Roborock: Start your robot vacuum from Grok](/blog/grok-roborock/): Connect a Roborock robot vacuum to Grok with Port OS. Add the Grok connector, then start, clean a room or send the vacuum home with one short command.
+- [Make Alexa announce anything from ChatGPT or Claude](/blog/make-alexa-announce-from-chatgpt/): Send an announcement to an Echo from your computer: ask ChatGPT or Claude to make Alexa speak a message through Port OS. Setup, limits and Alexa app options.
+- [Roborock voice control: Alexa vs Google Home vs ChatGPT](/blog/roborock-voice-and-ai-control/): Roborock Alexa, Google Home and Roborock AI options compared: what each voice route can do, where it stops, and how ChatGPT, Claude or Grok fit through Port OS.
+- [How to control Smart Life (Tuya) devices with ChatGPT](/blog/smart-life-tuya-chatgpt/): ChatGPT can control Smart Life and Tuya plugs, lights, sensors and blinds through Port OS. Link with your User Code and a QR scan, then add the connector.
+- [How to run ChatGPT on an Amazon Echo instead of Alexa](/blog/chatgpt-on-alexa/): Can you run ChatGPT on an Amazon Echo? Yes. Set up portos-echo to talk to ChatGPT in place of Alexa, then reach your Alexa devices from ChatGPT with Port OS.
+- [How to put ChatGPT on an Amazon Echo Show, step by step](/blog/how-to-put-chatgpt-on-an-echo-show/): ChatGPT Echo setup guide: put ChatGPT on an Amazon Echo Show 8 (2nd gen) with Port OS Echo. Unlock, build, install and sign in, then talk to ChatGPT.
+- [MCP, CLI or REST: How AI agents should reach your service](/blog/mcp-vs-cli-vs-rest-ai-agents/): Should AI agents reach your service through MCP, a CLI or a REST API? Compare setup, streaming and events, and see why Port OS ships all three.
+- [AI in the smart home: What it can do for you today](/blog/ai-smart-home/): What AI can and cannot do in a smart home in 2026: why agents are slow at turning off a light, and the long-running jobs where they already help.
+- [How to build a voice agent for a physical device, end to end](/blog/build-voice-agent-for-device-control/): How to build a voice agent on a real device: pipelines, echo cancellation, sessions, timeouts, arbitration between devices and ducking, with the latency costs.
+- [How to start home automation: A beginner's guide](/blog/first-smart-home/): How to start home automation as a beginner: pick one problem, choose one app, start with smart lights, then add speakers, a vacuum, cameras and AI.
+- [Gemini vs Google Assistant for smart home: Which is better?](/blog/gemini-vs-google-assistant-smart-home/): Gemini understands more, but Google Assistant is often faster at simple device commands. A side-by-side table, prices, and which to use for each smart home job.
+- [How Alexa works, and why AI assistants got slower](/blog/how-alexa-works/): How Alexa turns speech into a device command, and how each generation since 2014 traded speed for understanding: slot filling, LLM tool calls and Alexa+.
+- [Why is Alexa so bad? An engineer's explanation](/blog/why-is-alexa-so-bad/): Alexa+ runs on large language models, so why does it still get simple requests wrong? An engineer explains how it is built, and how to make Alexa work better.
+- [Grok vs ChatGPT vs Claude vs Muse: Smart home test (2026)](/blog/grok-smart-home/): We connected Grok, ChatGPT, Claude and Meta Muse to one home through Port OS and timed each one turning off lights, starting a vacuum and playing YouTube.
+- [What are Grok connectors? How to add a custom one (2026)](/blog/what-are-grok-connectors/): Grok connectors let Grok use your apps through MCP. Learn what they are, which ones are built in, and how to add a custom one, with a smart home as the example.
+- [Why AI still struggles to turn off a light](/blog/why-ai-is-slow-at-turning-off-lights/): AI models keep getting smarter, yet turning off a light still takes a follow-up question or 10 seconds. We compare voice assistant designs to show why.
+- [How to connect Spotify to ChatGPT (and control playback)](/blog/connect-spotify-to-chatgpt/): Connect Spotify to ChatGPT with the official Spotify app, or add playback control on Connect devices through Port OS. Steps, limits and a comparison.
+- [Control all your smart devices on one webpage or in ChatGPT](/blog/control-different-smart-home-brands/): Use Port OS to control Alexa, Hue, Tuya, Spotify, SmartThings and more brands on one webpage, or ask ChatGPT or Claude. Real screenshots and setup steps.
+- [How to control smart home devices from a PC or Mac browser](/blog/control-smart-home-from-browser/): Control your smart devices from a PC, Mac or tablet browser with the free Port OS dashboard. See which brands work, the setup steps and the alternatives.
+- [How to control your smart home with ChatGPT or Claude](/blog/control-smart-home-with-chatgpt-and-claude/): Connect ChatGPT or Claude to your lights, speakers and other smart devices for free with Port OS. See setup steps, example requests, permissions and limits.
+- [Google Nest API: Control your thermostat from code](/blog/google-nest-api/): Yes, there is a Google Nest API: the Smart Device Management API via Device Access. See the US$5 setup, the steps, and how Port OS wraps it behind one REST API.
+- [MCP for IoT device control: Where it fits with protocols](/blog/mcp-for-iot-device-control/): How the Model Context Protocol relates to MQTT, Matter and vendor APIs when an AI agent controls devices, for households and for industrial fleets.
+- [Port OS vs Google Home MCP: Which one fits your home?](/blog/port-os-vs-google-home-mcp/): Compare Google's Home MCP server with Port OS for AI control of your devices: who can use each today, setup, supported devices and limits.
+- [Ring doorbell API: Does Amazon Ring have a public API?](/blog/ring-api/): Amazon Ring has no open public API for home users. See the Ring Partner API, unofficial libraries, and how to reach your Ring doorbell from code or AI.
+- [Vendor smart home APIs or one REST API? Hue and SmartThings](/blog/smart-home-rest-api/): Compare calling each vendor's API with using one REST API for linked devices. See auth, a list-and-command example, limits and when to go direct.
+- [Sonos API and MCP: Control Sonos from code or ChatGPT](/blog/sonos-api/): Sonos has an official cloud Control API and unofficial local libraries. Compare the endpoints, then control Sonos from ChatGPT or Claude over MCP.
+- [Port OS vs Home Assistant: Hosted vs self-hosted (2026)](/blog/port-os-vs-home-assistant-mcp/): Port OS vs Home Assistant MCP: compare setup, hosting, device coverage, Matter, automations, voice and price, and see how to run both side by side.
+- [Best smart home MCP servers in 2026: 11 compared](/blog/smart-home-mcp-servers-compared/): We compare 11 smart home MCP servers for ChatGPT and Claude on devices, brands, AI apps, sign-in, cost and what each one can control.
+- [Agentic API development: Top 10 best practices](/blog/agentic-api-development-best-practices/): If you want AI agents to use your API, it has to be easy for them. Here are 10 best practices, from authentication to discoverability and documentation.
+- [How the Port OS MCP integration works](/blog/how-the-port-os-mcp-integration-works/): AI agents with raw device tools often fail at "turn off the lights". Here are the skills, resources, tool definitions and evals we built to fix that.

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/pet-feeder",
+  "x-name": "call-repetitions",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "How many times the feeder plays its recorded voice prompt when it feeds. 0 means the prompt is off.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "integer",
+      "description": "Voice prompt plays per feeding (0-10).",
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

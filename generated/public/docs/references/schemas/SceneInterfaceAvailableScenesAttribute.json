@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/scene",
+  "x-name": "available-scenes",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The scenes that can be activated on this group or endpoint",
+  "type": "object",
+  "properties": {
+    "scenes": {
+      "type": "array",
+      "description": "Every scene the provider offers here, in provider order",
+      "items": {
+        "$ref": "/docs/references/schemas/SceneInfo.json"
+      }
+    }
+  },
+  "required": [
+    "scenes"
+  ],
+  "additionalProperties": false
+}

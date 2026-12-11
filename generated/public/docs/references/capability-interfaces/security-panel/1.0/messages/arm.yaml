@@ -1,2 +1,5 @@
+description: >-
+  Arms the security panel. Send an empty object; unknown fields are rejected.
+  Read the arm-state attribute for the resulting mode.
 type: object
 additionalProperties: false

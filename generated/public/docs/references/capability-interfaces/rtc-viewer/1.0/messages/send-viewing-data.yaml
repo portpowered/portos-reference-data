@@ -1,0 +1,24 @@
+description: >-
+  Sends text on a data channel that view-session-for-answer opened, as one
+  message. Dropped when the view or the channel is not open.
+type: object
+required:
+  - viewId
+  - channel
+  - data
+properties:
+  viewId:
+    type: string
+    minLength: 1
+    maxLength: 64
+  channel:
+    type: string
+    minLength: 1
+    maxLength: 64
+    description: The label of one of the view's dataChannels.
+  data:
+    type: string
+    minLength: 1
+    maxLength: 16384
+    description: The text to send.
+additionalProperties: false

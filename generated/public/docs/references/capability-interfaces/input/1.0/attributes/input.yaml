@@ -1,3 +1,4 @@
+description: The input the device is using now, by name and index.
 type: object
 properties:
   value:

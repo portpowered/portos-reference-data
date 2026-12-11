@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/speech-to-speech",
+  "x-name": "convert-speech",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Convert the voice in input audio to another voice, keeping the words and delivery. Inputs carry base64 data (url inputs are rejected); inputAudio is at most 60 seconds.",
+  "type": "object",
+  "required": [
+    "model",
+    "inputAudio"
+  ],
+  "properties": {
+    "model": {
+      "type": "string",
+      "description": "Model identifier from the model catalog (query-models). An unknown model is rejected."
+    },
+    "inputAudio": {
+      "$ref": "/docs/references/schemas/MediaContent.json"
+    },
+    "speakerReference": {
+      "$ref": "/docs/references/schemas/MediaContent.json"
+    },
+    "voice": {
+      "type": "string",
+      "description": "A preset target voice from the model catalog entry, used when no speakerReference is given"
+    },
+    "responseFormat": {
+      "$ref": "/docs/references/schemas/BinaryResponseFormat.json"
+    }
+  },
+  "additionalProperties": false
+}

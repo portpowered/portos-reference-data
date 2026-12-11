@@ -6,9 +6,10 @@ description: >-
   integrations.
 messages:
   - name: text
-    description: null
+    description: Send text to the device or service.
     directionality: in
     schema:
+      description: Send text to the device or service.
       type: object
       properties:
         text:

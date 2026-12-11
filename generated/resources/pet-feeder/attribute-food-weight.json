@@ -1,0 +1,16 @@
+{
+  "description": "The weight of food remaining in the feeder, in grams.",
+  "type": "object",
+  "properties": {
+    "grams": {
+      "type": "integer",
+      "description": "Remaining food in grams.",
+      "minimum": 0,
+      "maximum": 100000
+    }
+  },
+  "required": [
+    "grams"
+  ],
+  "additionalProperties": false
+}

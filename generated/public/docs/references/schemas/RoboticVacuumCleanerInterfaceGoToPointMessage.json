@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner",
+  "x-name": "go-to-point",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Drive the robot to a map point by its own path planning, without cleaning. Returns once travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote control.",
+  "type": "object",
+  "properties": {
+    "point": {
+      "$ref": "/docs/references/schemas/SpatialPoint.json"
+    },
+    "relativeToGroupRouteId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Provider group route whose frame the point uses: the same relativeToGroupRouteId value the robot's spatial pose reports (for example <duid>/map:0). A different frame is rejected"
+    }
+  },
+  "required": [
+    "point",
+    "relativeToGroupRouteId"
+  ],
+  "additionalProperties": false
+}

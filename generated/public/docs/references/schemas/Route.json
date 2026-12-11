@@ -3,6 +3,7 @@
   "type": "object",
   "required": [
     "id",
+    "etag",
     "associatedPluginId",
     "associatedPluginRouteId",
     "externalId",
@@ -12,6 +13,10 @@
     "ontologicalTypes"
   ],
   "properties": {
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong version of the writable route document. Send in If-Match when replacing or deleting. Provider observations do not advance it."
+    },
     "pluginProfileId": {
       "type": "string",
       "minLength": 1,
@@ -19,7 +24,7 @@
     },
     "id": {
       "type": "string",
-      "description": "The persisted Port OS route identifier. Synchronized routes can receive a backend-generated, owner-scoped value here even when the discovery payload supplied an explicit route `id`; do not use this field as the stable plugin-owned route identity unless the synchronizing implementation explicitly documents preservation. Provider discovery and synchronization input use ProviderDiscoveredRoute, whose optional advisory ID does not carry this persisted-identity rule.\n",
+      "description": "The server-assigned, owner-scoped Port OS route identifier. Use this ID when replacing or deleting a stored route. Provider input uses the separate ProviderDiscoveredRoute schema; its id may identify an existing authorized route only. Use associatedPluginRouteId to match the stable plugin-native identity across reports.\n",
       "pattern": "^port1/[^/]+/[^/]+/routes/[^/]+$"
     },
     "associatedPluginId": {
@@ -100,6 +105,17 @@
           "$ref": "/docs/references/schemas/TypeValue.json"
         }
       ]
+    },
+    "macAddresses": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$",
+        "description": "One unicast MAC address, lowercase and colon-separated, for example c4:38:75:cb:b2:d4."
+      },
+      "description": "Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them."
     }
   }
 }

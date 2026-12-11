@@ -1,3 +1,4 @@
+description: Move forward or backward through the channel list by a number of channels.
 type: object
 required:
   - channelCount

@@ -1,0 +1,6 @@
+description: >-
+  Read the active audio queue for the addressed playback route. Returns
+  queue-contents. Does not activate a device or transfer playback; a different
+  active target is an error.
+type: object
+additionalProperties: false

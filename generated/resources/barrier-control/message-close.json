@@ -1,4 +1,5 @@
 {
+  "description": "Close the barrier.",
   "type": "object",
   "additionalProperties": false
 }

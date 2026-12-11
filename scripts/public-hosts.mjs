@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { catalogReferenceHosts } from './catalog-reference-hosts.mjs';
 
 // Public output must not name hosts that customers cannot use. An internal Cloud Run host
 // (`*.run.app`), a retired domain (`portpowered.com`) or a stray TLD (`*.lol`) in an example is
@@ -11,20 +12,70 @@ import path from 'node:path';
 //    loopback addresses.
 //  - Standards that descriptions and schemas link to.
 //  - Third-party providers whose public documentation, endpoints or tool downloads (github.com for the
-//    SmartThings CLI releases) a capability or guide names.
+//    SmartThings CLI releases, docs.x.ai for the Grok connector docs) a capability or guide names.
 const productionSuffixes = ['portoperatingsystem.com'];
 const placeholderSuffixes = ['example.com', 'example.org', 'example.net', 'example', 'test', 'invalid', 'localhost'];
 const loopback = new Set(['127.0.0.1', '0.0.0.0', '::1', '[::1]']);
-const standards = new Set(['json-schema.org', 'datatracker.ietf.org', 'www.rfc-editor.org', 'spec.openapis.org']);
+// a2ui.org: the A2UI specification and component reference the generative-ui interface carries verbatim.
+const standards = new Set(['json-schema.org', 'datatracker.ietf.org', 'www.rfc-editor.org', 'spec.openapis.org', 'www.apache.org', 'creativecommons.org', 'a2ui.org']);
 const providers = new Set([
   'developer.spotify.com',
   'console.cloud.google.com',
   'console.nest.google.com',
   'developer.smartthings.com',
   'github.com',
+  // Android TV setup guide: the app download bucket and Google's adb platform tools.
+  'storage.googleapis.com',
+  'developer.android.com',
   'api.sonos.com',
   'apigw.iotbing.com',
   'www.amazon.com',
+  'docs.x.ai',
+  // Official connector setup destination: https://docs.x.ai/grok/connectors
+  'grok.com',
+  // Manufacturer evidence links in the public smart home device catalog.
+  'aqara.com',
+  'www.aqara.com',
+  'static.tp-link.com',
+  'www.tp-link.com',
+  'www.kasasmart.com',
+  'www.tapo.com',
+  'ring.com',
+  'digprjsurvey.amazon.com',
+  'developer.amazon.com',
+  'sustainability.aboutamazon.com',
+  'moeshouse.com',
+  'store.google.com',
+  'support.google.com',
+  'support.roborock.com',
+  'us.roborock.com',
+  'www.dreametech.com',
+  'dreametech.zendesk.com',
+  'www.philips-hue.com',
+  // Original SwitchBot Bot model, hub setup, battery and dated US storefront evidence.
+  // Exact link destinations only; this grants no crawling or image reuse permission.
+  'support.switch-bot.com',
+  'us.switch-bot.com',
+  // Exact public catalog publishers, source documentation and upstream notice links.
+  'www.home-assistant.io',
+  'www.zigbee2mqtt.io',
+  'partners.smartthings.com',
+  'www.smartthings.com',
+  'account.samsung.com',
+  'on.dcl.csa-iot.org',
+  'mattercatalog.com',
+  'safiery.com',
+  // Exact source and terms references from the reviewed 2026-11-06 source audit.
+  // Link preservation grants no crawling or image reuse permission.
+  'home.google.com',
+  'policies.google.com',
+  'help.tado.com',
+  'support.tado.com',
+  'www.tado.com',
+  'www.link2home.com',
+  // File-specific own-work family photographs and original downloads, reviewed separately.
+  'commons.wikimedia.org',
+  'upload.wikimedia.org',
 ]);
 
 const urlHost = /\b[a-z][a-z0-9+.-]*:\/\/(?:[^\s/?#@"'<>()\\]*@)?(\[[0-9a-f:]+\]|[a-z0-9._-]+)/gi;
@@ -35,6 +86,7 @@ export function isAllowedHost(host) {
   return loopback.has(name)
     || standards.has(name)
     || providers.has(name)
+    || catalogReferenceHosts.has(name)
     || [...productionSuffixes, ...placeholderSuffixes].some(suffix => suffixOf(name, suffix));
 }
 

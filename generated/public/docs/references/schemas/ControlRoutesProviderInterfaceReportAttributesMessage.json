@@ -5,7 +5,8 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Request to report attributes of a control route sent from port OS to the control routes provider",
+  "x-state-changing": false,
+  "description": "Request to report attributes of a control route sent from Port OS to the control routes provider",
   "type": "object",
   "properties": {
     "items": {

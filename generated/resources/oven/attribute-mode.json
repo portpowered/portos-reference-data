@@ -1,0 +1,14 @@
+{
+  "description": "The cooking mode the oven is in. Mode names are the provider's own, for example Bake or Broil.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

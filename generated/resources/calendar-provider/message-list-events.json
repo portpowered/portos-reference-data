@@ -1,5 +1,27 @@
 {
   "description": "Request to list events from a calendar provider",
   "type": "object",
-  "additionalProperties": false
+  "additionalProperties": false,
+  "properties": {
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "First local calendar date to include. Supply both dates together."
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Last local calendar date to include."
+    },
+    "timeZone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "IANA time zone used to interpret the date range."
+    },
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Calendar identifier returned by list-calendars."
+    }
+  }
 }

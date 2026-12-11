@@ -1,3 +1,4 @@
+description: The color temperature of the light, in degrees Kelvin.
 type: object
 properties:
   value:

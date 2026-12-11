@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.",
+  "required": [
+    "messageRequest"
+  ],
+  "properties": {
+    "messageRequest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The message request that attached the subscriber. Its holder opens GET /message-requests/{id}/hold and keeps it open while it plays; closing the hold detaches the subscriber."
+    }
+  },
+  "additionalProperties": false
+}

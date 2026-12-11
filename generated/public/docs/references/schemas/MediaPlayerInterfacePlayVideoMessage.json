@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MediaPlayerInterfacePlayVideoMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-player",
+  "x-name": "play-video",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires a supportedVideoMimeTypes entry for the video's mimeType.",
+  "type": "object",
+  "properties": {
+    "video": {
+      "$ref": "/docs/references/schemas/PlayableVideo.json"
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "description": "Repeat the video until it is paused or stopped. False plays it once."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Optional name shown as now-playing name, so a state read can tell which video plays."
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "additionalProperties": false
+}

@@ -3,7 +3,10 @@
   "type": "object",
   "description": "Evaluate whether or not a request is allowed to be performed.",
   "required": [
-    "requests"
+    "operation",
+    "requesterContext",
+    "resourceContext",
+    "entities"
   ],
   "properties": {
     "requesterContext": {

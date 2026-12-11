@@ -1,0 +1,107 @@
+{
+  "description": "Print a document, such as an image, and answer with the new job. Never retried: after a timeout without a job it may already be printing, so ask the person before printing again.",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "object",
+      "description": "A document to print: base64 `data` with `mimeType`, or an unexpired `url` this Port OS host issued, such as `image.url` from generate-image. See supportedDocumentTypes for accepted types.",
+      "oneOf": [
+        {
+          "required": [
+            "data",
+            "mimeType"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "data"
+                ]
+              },
+              {
+                "required": [
+                  "mimeType"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "data": {
+          "type": "string",
+          "format": "byte",
+          "minLength": 4,
+          "maxLength": 13981016,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+          "description": "Base64 encoded document, at most 10 MiB decoded. Send with `mimeType`, and never with `url`.",
+          "example": "iVBORw0KGgo="
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "application/pdf"
+          ],
+          "description": "The MIME type of `data`. Omit it with `url`; the hosted media states its own type.",
+          "example": "image/png"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "description": "A Port OS image URL, valid until its `expiresAt`, such as `image.url` from `image-generation/generate-image`. The image behind it must be at most 10 MiB. Send it without `data` and `mimeType`.",
+          "example": "https://portos.example/media/image/5d0b0f5e-2c0e-4e6b-8f43-7a36f0e0a1aa.1780000000.png.0123abcd"
+        }
+      },
+      "additionalProperties": false,
+      "title": "PrintableDocument"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The job name shown in the printer queue. The default is the device's own."
+    },
+    "copies": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99,
+      "description": "Number of copies. The default is 1."
+    },
+    "sides": {
+      "type": "string",
+      "enum": [
+        "ONE_SIDED",
+        "TWO_SIDED_LONG_EDGE",
+        "TWO_SIDED_SHORT_EDGE"
+      ],
+      "description": "One or two sided. Values outside the route's supportedSides are refused. The default is the printer's."
+    },
+    "colorMode": {
+      "type": "string",
+      "enum": [
+        "COLOR",
+        "MONOCHROME"
+      ],
+      "description": "Color or monochrome. Values outside the route's supportedColorModes are refused. The default is the printer's."
+    },
+    "media": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+_[a-z0-9.-]+_[0-9.]+x[0-9.]+(mm|in)$",
+      "maxLength": 64,
+      "description": "Paper size as a PWG 5101.1 media name, such as iso_a4_210x297mm. Values outside the route's supportedMedia are refused. The default is the printer's."
+    }
+  },
+  "required": [
+    "document"
+  ],
+  "additionalProperties": false,
+  "title": "PrinterInterfacePrintDocumentMessage"
+}

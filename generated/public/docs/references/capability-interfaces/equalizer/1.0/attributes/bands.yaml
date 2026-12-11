@@ -1,3 +1,4 @@
+description: The current gain of each equalizer band.
 type: object
 properties:
   values:

@@ -1,10 +1,19 @@
+description: >-
+  The oven's current temperature, in the scale the device reports (Celsius or
+  Fahrenheit).
 type: object
 properties:
   value:
     type: number
-    description: Temperature in degrees Celsius
+    description: Temperature in the reported scale
     minimum: 0
-    maximum: 600
+    maximum: 1112
+  scale:
+    type: string
+    enum:
+      - CELSIUS
+      - FAHRENHEIT
 required:
   - value
+  - scale
 additionalProperties: false

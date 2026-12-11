@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NotesProviderInterfaceGetNoteResponseMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/notes-provider",
+  "x-name": "get-note-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "A note and its plain-text body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "body"
+  ],
+  "properties": {
+    "note": {
+      "$ref": "/docs/references/schemas/NoteSummary.json"
+    },
+    "body": {
+      "type": "string"
+    }
+  }
+}

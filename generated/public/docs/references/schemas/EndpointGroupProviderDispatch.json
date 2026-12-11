@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One provider message for this operation. SUCCEEDED requires a valid read-back reply establishing the requested condition. Provider identities are present only with the same native-route or account read visibility required by the public query projection. An authorized write can still return a redacted dispatch outcome; its namespace, name, status, reason and error code remain. Errors for hidden metadata use a generic message and omit details.",
+  "additionalProperties": false,
+  "required": [
+    "namespace",
+    "name",
+    "status"
+  ],
+  "properties": {
+    "pluginId": {
+      "type": "string",
+      "description": "The admitted provider plugin ID, omitted when provider metadata is not readable."
+    },
+    "authLinkId": {
+      "type": "string",
+      "description": "The provider account authorization link ID; omitted without metadata read visibility, empty for a readable account without a link."
+    },
+    "groupRouteId": {
+      "type": "string",
+      "description": "The provider-native group route ID within this plugin and account, omitted without native-route read visibility."
+    },
+    "namespace": {
+      "type": "string",
+      "description": "The message capability namespace."
+    },
+    "name": {
+      "type": "string",
+      "description": "The canonical message name."
+    },
+    "status": {
+      "$ref": "/docs/references/schemas/EndpointGroupProviderDispatchStatus.json"
+    },
+    "reason": {
+      "$ref": "/docs/references/schemas/EndpointGroupProviderDispatchReason.json"
+    },
+    "error": {
+      "$ref": "/docs/references/schemas/Error.json"
+    },
+    "impliedRemovals": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointGroupImpliedRemoval.json"
+      },
+      "description": "Authorized native memberships displaced by an explicit move."
+    }
+  }
+}

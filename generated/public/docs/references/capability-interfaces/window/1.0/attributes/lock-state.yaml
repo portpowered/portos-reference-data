@@ -1,3 +1,4 @@
+description: Whether the window's lock is engaged.
 type: object
 properties:
   value:

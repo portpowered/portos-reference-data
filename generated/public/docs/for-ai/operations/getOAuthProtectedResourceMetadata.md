@@ -38,35 +38,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              resource:
-                type: string
-                description: The protected resource identifier
-                example: https://api.portoperatingsystem.com/mcp
-              authorization_servers:
-                type: array
-                items:
-                  type: string
-                description: Authorization servers that can issue tokens for this resource
-                example:
-                  - https://auth.portoperatingsystem.com
-              scopes_supported:
-                type: array
-                items:
-                  type: string
-                description: Scopes supported by this resource
-                example:
-                  - mcp:read
-                  - mcp:write
-                  - mcp:admin
-              bearer_methods_supported:
-                type: array
-                items:
-                  type: string
-                description: Methods supported for presenting bearer tokens
-                example:
-                  - header
+            $ref: /docs/references/schemas/OAuthProtectedResourceMetadata.json
           example:
             key: value
   x-portos-delegated: false
@@ -75,6 +47,6 @@ get:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [OAuthProtectedResourceMetadata.json](/docs/references/schemas/OAuthProtectedResourceMetadata.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item"
+  ],
+  "properties": {
+    "item": {
+      "$ref": "/docs/references/schemas/UpsertEndpointGroupItem.json"
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "BEST_EFFORT"
+    }
+  }
+}

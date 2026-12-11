@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "The results of an audio search: matching artists, albums, tracks, playlists, shows and episodes.",
   "type": "object",
   "properties": {
     "artists": {

@@ -76,6 +76,9 @@ get:
   responses:
     '200':
       description: Inspect an authorized subscription
+      headers:
+        ETag:
+          $ref: /docs/references/headers/ETag.json
       content:
         application/json:
           schema:
@@ -92,6 +95,7 @@ get:
             name:
               type: PLAIN
               value: Front door camera
+            etag: '"1"'
             status: ACTIVE
     '400':
       description: Invalid request; stable code identifies the validation failure.
@@ -152,6 +156,7 @@ get:
 
 ## Linked components
 
+- [ETag.json](/docs/references/headers/ETag.json)
 - [Error.json](/docs/references/schemas/Error.json)
 - [Subscription.json](/docs/references/schemas/Subscription.json)
 

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "report"
+  ],
+  "properties": {
+    "requestId": {
+      "$ref": "/docs/references/schemas/BatchOperationRequestId.json"
+    },
+    "report": {
+      "$ref": "/docs/references/schemas/SynchronizationRequest.json"
+    }
+  },
+  "description": "One caller-correlated provider discovery report applied atomically."
+}

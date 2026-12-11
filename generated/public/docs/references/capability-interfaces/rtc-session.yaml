@@ -6,9 +6,10 @@ description: >-
   disconnection events and close the session when the connection is no longer needed.
 messages:
   - name: answer-generated-for-session
-    description: null
+    description: The answer generated for a real-time communication session, which completes the connection.
     directionality: out
     schema:
+      description: The answer generated for a real-time communication session, which completes the connection.
       type: object
       required:
         - answer
@@ -43,11 +44,66 @@ messages:
               description: The content of the answer
               title: RtcAnswerValue
           title: RtcAnswer
+        sessionExpiresAt:
+          type: string
+          format: date-time
+          description: When the session ends at the latest. Present for SHARED subscribers.
       additionalProperties: false
-  - name: disconnect-session
-    description: null
+  - name: complete-session-with-answer
+    description: >-
+      Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP answer.
+      The media starts flowing once the viewer connects.
     directionality: in
     schema:
+      description: >-
+        Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP
+        answer. The media starts flowing once the viewer connects.
+      type: object
+      required:
+        - sessionId
+        - answer
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: The sessionId initiate-session-for-answer used.
+        answer:
+          type: object
+          description: An RTC session answer
+          properties:
+            format:
+              type: string
+              enum:
+                - SDP
+            value:
+              type: object
+              properties:
+                sdp:
+                  type: string
+                  description: The SDP answer session contents
+                streamToken:
+                  type: string
+                  description: Provider token for the established stream
+                streamExtensionToken:
+                  type: string
+                  description: Provider token used to extend the established stream
+                expiresAt:
+                  type: string
+                  description: Provider-reported stream expiration
+                streamUrl:
+                  type: string
+                  description: Provider stream URL when the answer is not SDP
+              additionalProperties: false
+              description: The content of the answer
+              title: RtcAnswerValue
+          title: RtcAnswer
+      additionalProperties: false
+  - name: disconnect-session
+    description: Disconnect a real-time communication session by its session ID.
+    directionality: in
+    schema:
+      description: Disconnect a real-time communication session by its session ID.
       type: object
       required:
         - sessionId
@@ -55,18 +111,67 @@ messages:
         sessionId:
           type: string
       additionalProperties: false
-  - name: initiate-session-with-offer
+  - name: initiate-session-for-answer
     description: >-
-      The initiate session with offer message is used to initiate an RTC session between the client
-      and an endpoint.  The offer is expected to be a standard RTC SDP (standard description
-      protocol) offer. The offer must contain all ICE candidates for the session to be established.
+      Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's answer
+      with
+
+      complete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.
     directionality: in
     schema:
       description: >-
-        The initiate session with offer message is used to initiate an RTC session between the
-        client and an endpoint.  The offer is expected to be a standard RTC SDP (standard
-        description protocol) offer. The offer must contain all ICE candidates for the session to be
-        established.
+        Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's
+        answer with
+
+        complete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.
+      type: object
+      required:
+        - sessionId
+        - sessionDomain
+        - sessionMode
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: >-
+            The caller's id for this attachment; complete-session-with-answer and disconnect-session
+            name it.
+        sessionDomain:
+          type: string
+          description: The logical RTC session domain requested by the caller.
+        sessionMode:
+          type: string
+          description: 'Only SHARED: the subscriber joins the endpoint''s shared session.'
+          enum:
+            - SHARED
+        sessionDuration:
+          type: integer
+          description: Attachment length in seconds. Defaults to the shared session's remaining lifetime.
+          minimum: 1
+          maximum: 3600
+        streams:
+          type: array
+          minItems: 1
+          maxItems: 8
+          uniqueItems: true
+          description: >-
+            Ids from the route's supportedStreams that the subscriber receives. Omitted means every
+            stream the endpoint sends.
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+      additionalProperties: false
+  - name: initiate-session-with-offer
+    description: |-
+      Initiates an RTC session between a client and an endpoint with a standard RTC SDP offer.
+      The offer must contain all ICE candidates for the session to be established.
+    directionality: in
+    schema:
+      description: |-
+        Initiates an RTC session between a client and an endpoint with a standard RTC SDP offer.
+        The offer must contain all ICE candidates for the session to be established.
       type: object
       required:
         - sessionId
@@ -117,12 +222,21 @@ messages:
               propertyName: type
               mapping:
                 ROBOROCK_PIN: ./RtcSessionRoborockPinAuthorization.yaml
+        sessionMode:
+          type: string
+          description: >-
+            SINGLE_PEER (default) connects the caller to the endpoint. SHARED joins its shared
+            session (the route must list SHARED in sessionModes); keep the request's hold open while
+            attached.
+          enum:
+            - SINGLE_PEER
+            - SHARED
+          default: SINGLE_PEER
         sessionDuration:
           type: integer
           description: >-
-            The duration of the session in seconds. If not provided, the default is 60 seconds. If
-            provided, the session will be terminated after the duration has elapsed. To reestablish
-            the session, the client must initiate a new session with a new offer.
+            Session length in seconds, after which the session ends. Defaults to 60 for SINGLE_PEER,
+            or the shared session's remaining lifetime for SHARED.
           minimum: 1
           maximum: 3600
           default: 60
@@ -131,10 +245,87 @@ messages:
         autoAnswer:
           type: boolean
       additionalProperties: false
-  - name: session-disconnected
-    description: null
+  - name: offer-generated-for-session
+    description: >-
+      The endpoint's offer for a subscriber that answers: a full SDP offer with every ICE candidate,
+      and the lease the viewer holds while it plays.
     directionality: out
     schema:
+      description: >-
+        The endpoint's offer for a subscriber that answers: a full SDP offer with every ICE
+        candidate, and the lease the viewer holds while it plays.
+      type: object
+      required:
+        - sessionId
+        - offer
+        - sessionLease
+        - answerDeadline
+      properties:
+        sessionId:
+          type: string
+        offer:
+          type: object
+          description: An RTC session offer
+          properties:
+            format:
+              type: string
+              enum:
+                - SDP
+            value:
+              type: string
+              description: The SDP offer session contents
+          title: RtcOffer
+        sessionLease:
+          type: object
+          description: >-
+            What keeps a shared session subscriber attached: the message request whose hold the
+            viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers
+            have none.
+          required:
+            - messageRequest
+          properties:
+            messageRequest:
+              type: string
+              minLength: 1
+              maxLength: 128
+              description: >-
+                The message request that attached the subscriber. Its holder opens GET
+                /message-requests/{id}/hold and keeps it open while it plays; closing the hold
+                detaches the subscriber.
+          additionalProperties: false
+          title: RtcSessionLease
+        answerDeadline:
+          type: string
+          format: date-time
+          description: >-
+            The answer must arrive by this time; afterwards the subscriber is closed and
+            complete-session-with-answer fails with not found.
+        sessionExpiresAt:
+          type: string
+          format: date-time
+          description: When the attachment ends at the latest.
+      additionalProperties: false
+  - name: session-answer-accepted
+    description: The endpoint applied the viewer's answer; the viewer connects next.
+    directionality: out
+    schema:
+      description: The endpoint applied the viewer's answer; the viewer connects next.
+      type: object
+      required:
+        - sessionId
+      properties:
+        sessionId:
+          type: string
+        sessionExpiresAt:
+          type: string
+          format: date-time
+          description: When the attachment ends at the latest.
+      additionalProperties: false
+  - name: session-disconnected
+    description: Reports that a real-time communication session has disconnected.
+    directionality: out
+    schema:
+      description: Reports that a real-time communication session has disconnected.
       type: object
       additionalProperties: false
 attributes: []
@@ -145,9 +336,8 @@ configuration:
       type: array
       maxItems: 8
       description: >-
-        Optional public STUN configuration passed to the browser's standard RTCIceServer interface.
-        Omitted or empty means no ICE servers. Gathering starts only when a caller deliberately
-        initiates a session. TURN and credentials are excluded.
+        Optional public STUN servers for the browser's RTCIceServer interface. Omitted or empty
+        means none. TURN and credentials are excluded.
       items:
         type: object
         description: >-
@@ -278,6 +468,40 @@ configuration:
       enum:
         - FULL_OFFER
         - TRICKLE
+    sessionModes:
+      type: array
+      minItems: 1
+      maxItems: 2
+      uniqueItems: true
+      description: >-
+        Session modes the endpoint accepts in initiate-session-with-offer. Omitted means SINGLE_PEER
+        only. SHARED attaches the caller as one subscriber of a live session that several callers
+        share.
+      items:
+        type: string
+        enum:
+          - SINGLE_PEER
+          - SHARED
+    offerModes:
+      type: array
+      minItems: 1
+      maxItems: 2
+      uniqueItems: true
+      description: >-
+        Who makes the offer: CALLER_OFFER (initiate-session-with-offer) or ENDPOINT_OFFER
+        (initiate-session-for-answer, SHARED only). Omitted means CALLER_OFFER only.
+      items:
+        type: string
+        enum:
+          - CALLER_OFFER
+          - ENDPOINT_OFFER
+    maxSharedSubscribers:
+      type: integer
+      minimum: 1
+      maximum: 16
+      description: >-
+        Most subscribers a SHARED session holds at once. Present only when sessionModes lists
+        SHARED.
     messageAuthorizationRequirements:
       type: array
       description: Per-message authorization requirements for RTC session messages.

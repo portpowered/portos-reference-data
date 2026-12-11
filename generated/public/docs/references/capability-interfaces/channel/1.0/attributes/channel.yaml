@@ -1,3 +1,4 @@
+description: The channel the device is tuned to, with its number, call sign and URI.
 type: object
 properties:
   number:

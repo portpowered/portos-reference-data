@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/oven",
+  "x-name": "temperature",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The oven's current temperature, in the scale the device reports (Celsius or Fahrenheit).",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Temperature in the reported scale",
+      "minimum": 0,
+      "maximum": 1112
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "CELSIUS",
+        "FAHRENHEIT"
+      ]
+    }
+  },
+  "required": [
+    "value",
+    "scale"
+  ],
+  "additionalProperties": false
+}

@@ -1,4 +1,5 @@
 {
+  "description": "Reports that a flow message was acknowledged.",
   "type": "object",
   "properties": {
     "flowId": {

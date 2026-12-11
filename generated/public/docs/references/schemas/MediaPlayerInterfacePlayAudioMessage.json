@@ -6,11 +6,17 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Play a base64 encoded audio object on the endpoint. Requires audio output support; RTSP or SDP alone does not establish playback support.",
+  "description": "Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url of audio the host already holds. Requires audio output support.",
   "type": "object",
   "properties": {
     "audio": {
       "$ref": "/docs/references/schemas/PlayableAudio.json"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Optional name an endpoint may show as now-playing name; endpoints without a display ignore it."
     }
   },
   "required": [

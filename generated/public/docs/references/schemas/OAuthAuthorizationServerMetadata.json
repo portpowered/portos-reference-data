@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "issuer",
+    "authorization_endpoint",
+    "token_endpoint",
+    "revocation_endpoint",
+    "device_authorization_endpoint",
+    "dpop_signing_alg_values_supported",
+    "scopes_supported"
+  ],
+  "properties": {
+    "issuer": {
+      "type": "string",
+      "format": "uri"
+    },
+    "authorization_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "token_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "registration_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "Advertised when new anonymous registration is enabled; omitted when disabled."
+    },
+    "revocation_endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "device_authorization_endpoint": {
+      "type": "string",
+      "format": "uri",
+      "description": "The RFC 8628 device authorization endpoint."
+    },
+    "dpop_signing_alg_values_supported": {
+      "type": "array",
+      "description": "JWS algorithms a DPoP proof may be signed with (RFC 9449 section 5.1).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jwks_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "scopes_supported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "code_challenge_methods_supported": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "S256"
+        ]
+      }
+    },
+    "token_endpoint_auth_methods_supported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "client_id_metadata_document_supported": {
+      "type": "boolean"
+    },
+    "authorization_response_iss_parameter_supported": {
+      "type": "boolean"
+    }
+  }
+}

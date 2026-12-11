@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "Report refreshed credentials for an authorization, including the new access token, refresh token and expiry time.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

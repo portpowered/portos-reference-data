@@ -1,3 +1,4 @@
+description: Whether the panel's water alarm is active.
 type: object
 properties:
   value:

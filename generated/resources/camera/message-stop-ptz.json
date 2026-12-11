@@ -1,0 +1,25 @@
+{
+  "description": "Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position message saying where the camera stopped.",
+  "type": "object",
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "ID of the caller's active RTC session on this endpoint."
+    },
+    "axis": {
+      "type": "string",
+      "enum": [
+        "PAN",
+        "TILT"
+      ],
+      "description": "The axis to stop. Without it both axes stop."
+    }
+  },
+  "required": [
+    "sessionId"
+  ],
+  "additionalProperties": false,
+  "title": "CameraInterfaceStopPtzMessage"
+}

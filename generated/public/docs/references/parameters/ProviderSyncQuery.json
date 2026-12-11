@@ -1,0 +1,9 @@
+{
+  "name": "providerSync",
+  "in": "query",
+  "required": false,
+  "description": "Provider synchronization policy for group deletion; defaults to BEST_EFFORT.",
+  "schema": {
+    "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+  }
+}

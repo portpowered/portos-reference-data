@@ -1,4 +1,5 @@
 {
+  "description": "Skip to the next item.",
   "type": "object",
   "additionalProperties": false
 }

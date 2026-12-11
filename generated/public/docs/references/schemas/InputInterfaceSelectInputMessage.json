@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Switch the device to an input. Provide the input name or its index.",
   "type": "object",
   "properties": {
     "input": {

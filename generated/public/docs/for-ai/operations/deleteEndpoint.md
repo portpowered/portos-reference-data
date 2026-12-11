@@ -1,16 +1,16 @@
 # deleteEndpoint
 
-DELETE `/endpoints`
+DELETE `/endpoints/{id}`
 
 Delete Endpoint
 
-Deletes an endpoint.
+Deletes an existing endpoint and its owned associations atomically. Receipts are retained for 24 hours.
 
 ## Authorization
 
 ```yaml
-path: /endpoints
-runtimePath: /endpoints
+path: /endpoints/{id}
+runtimePath: /endpoints/{id}
 method: DELETE
 operationId: deleteEndpoint
 security:
@@ -24,38 +24,102 @@ resourcePermissionRequired: true
 ## Complete operation contract
 
 ```yaml
-path: /endpoints
+path: /endpoints/{id}
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: URL-encoded complete endpoint identifier.
+    schema:
+      type: string
 delete:
   operationId: deleteEndpoint
+  summary: Delete Endpoint
   tags:
     - Endpoints
-  description: Deletes an endpoint.
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: /docs/references/schemas/DeleteEndpointRequest.json
-        example:
-          id: port1/principals/example/endpoints/light-1
-  responses:
-    '200':
-      description: Endpoint deleted successfully
-    '400':
-      description: Invalid request payload
-    '500':
-      description: Internal server error
-  x-portos-delegated: true
-  x-portos-resource-permission: true
+  description: >-
+    Deletes an existing endpoint and its owned associations atomically. Receipts are retained for 24
+    hours.
   security:
     - oauth2:
         - endpoint:write
     - bearerAuth: []
-  summary: Delete Endpoint
+  x-portos-delegated: true
+  x-portos-resource-permission: true
+  parameters:
+    - $ref: /docs/references/parameters/IdempotencyKey.json
+    - $ref: /docs/references/parameters/IfMatch.json
+  responses:
+    '200':
+      description: Endpoint deleted.
+    '400':
+      description: Invalid or missing Idempotency-Key, or a request body was supplied.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: IDEMPOTENCY_KEY_REQUIRED
+            family: BAD_REQUEST
+            message: Send an Idempotency-Key for this write and reuse it when retrying the same request.
+    '404':
+      description: Endpoint not found.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: NOT_FOUND
+            family: NOT_FOUND
+            message: The resource does not exist. Read the collection and use an existing resource ID.
+    '409':
+      description: Idempotency key in flight.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: IDEMPOTENCY_KEY_IN_FLIGHT
+            family: CONFLICT
+            message: The first request is still running. Retry the same key and payload after it finishes.
+    '412':
+      description: Stale If-Match.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: PRECONDITION_FAILED
+            family: PRECONDITION_FAILED
+            message: The resource has changed. Read it again and send its current etag in If-Match.
+    '422':
+      description: Idempotency key payload conflict.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: IDEMPOTENCY_KEY_REUSED
+            family: UNPROCESSABLE_ENTITY
+            message: This key was used for a different payload. Use a new key for the new logical request.
+    '428':
+      description: Missing If-Match.
+      content:
+        application/json:
+          schema:
+            $ref: /docs/references/schemas/Error.json
+          example:
+            code: PRECONDITION_REQUIRED
+            family: PRECONDITION_REQUIRED
+            message: >-
+              Read the resource and send its current etag in If-Match before replacing or deleting
+              it.
 ```
 
 ## Linked components
 
-- [DeleteEndpointRequest.json](/docs/references/schemas/DeleteEndpointRequest.json)
+- [IdempotencyKey.json](/docs/references/parameters/IdempotencyKey.json)
+- [IfMatch.json](/docs/references/parameters/IfMatch.json)
+- [Error.json](/docs/references/schemas/Error.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

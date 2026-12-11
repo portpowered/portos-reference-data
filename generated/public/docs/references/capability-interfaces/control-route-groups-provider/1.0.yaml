@@ -6,32 +6,192 @@ description: >-
   or delete a group your integration no longer needs.
 messages:
   - name: create-group
-    description: 'Request to delete a group based on its group ID. '
+    description: >-
+      Create a provider group using the plugin's default group profile. Reply with
+      group-routes-changed after reading back every affected group route.
     directionality: in
     schema:
-      description: 'Request to delete a group based on its group ID. '
+      description: >-
+        Create a provider group using the plugin's default group profile. Reply with
+        group-routes-changed after reading back every affected group route.
       type: object
+      required:
+        - name
+        - memberPluginRouteIds
       properties:
-        pluginGroupRouteId:
-          type: string
-          description: The plugin group route ID to delete.
-        memberRouteIds:
+        name:
+          type: object
+          description: A route name value
+          required:
+            - type
+            - value
+          properties:
+            type:
+              type: string
+              description: The type identifier of the name value, defined as plain when not defined
+            value:
+              type: string
+              description: The raw value of a plain name or localizable asset reference
+          title: RouteName
+        memberPluginRouteIds:
           type: array
+          uniqueItems: true
           items:
             type: string
-          description: The IDs of the routes that should exist in the group.
+            minLength: 1
+          description: >-
+            Provider-native member route IDs within the authenticated provider account. An explicit
+            empty array requests an empty group when the provider supports it.
       additionalProperties: false
   - name: delete-group
-    description: 'Request to delete a group based on its group ID. '
+    description: >-
+      Delete a provider group. Reply with group-routes-changed after reading back the affected
+      routes; a group already absent counts as success.
     directionality: in
     schema:
-      description: 'Request to delete a group based on its group ID. '
+      description: >-
+        Delete a provider group. Reply with group-routes-changed after reading back the affected
+        routes; a group already absent counts as success.
       type: object
+      required:
+        - groupRouteId
       properties:
-        pluginGroupRouteId:
+        groupRouteId:
           type: string
-          description: The plugin group route ID to delete.
+          minLength: 1
+          description: >-
+            Provider-native pluginRouteId of the group within the authenticated provider account, as
+            reported in discovery. This is not a Port OS group-route ID.
       additionalProperties: false
+  - name: group-routes-changed
+    description: >-
+      Provider read-back after a group create, delete, membership change or rename: the full state
+      of every affected surviving group route, and the retired route IDs.
+    directionality: out
+    schema:
+      description: >-
+        Provider read-back after a group create, delete, membership change or rename: the full state
+        of every affected surviving group route, and the retired route IDs.
+      type: object
+      additionalProperties: false
+      required:
+        - groupRoutes
+        - retiredPluginRouteIds
+      properties:
+        groupRoutes:
+          type: array
+          items:
+            type: object
+            description: >-
+              A provider-reported group route (for example a vacuum map or room, a lighting room or
+              a speaker group) as carried by discovery.
+            required:
+              - pluginRouteId
+              - name
+              - pluginProfileId
+              - ontologicalTypes
+              - interfaces
+              - memberPluginRouteIds
+            properties:
+              pluginProfileId:
+                type: string
+                minLength: 1
+                description: Stable group-route profile ID selected from the registered V2 plugin declaration.
+              ontologicalTypes:
+                type: array
+                items:
+                  type: string
+                description: >-
+                  Actual classifications of the native group route, constrained by its selected
+                  plugin profile for V2 discovery.
+              pluginRouteId:
+                type: string
+                minLength: 1
+                description: >
+                  Plugin-owned stable identifier of the group route. Must be unique across routes
+                  and group routes within one plugin and auth link.
+              name:
+                type: string
+                description: The name of the associated group route
+              interfaces:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - name
+                  properties:
+                    name:
+                      type: string
+                      description: The name of the interface
+                    version:
+                      type: string
+                      description: the version of the interface
+                    messages:
+                      type: array
+                      nullable: true
+                      description: >-
+                        Supported inbound message subset for the declared interface version. An
+                        omitted or empty list declares no supported messages; null also declares
+                        none. A supplied array contains distinct canonical names for implemented
+                        messages.
+                      items:
+                        type: object
+                        required:
+                          - name
+                        properties:
+                          name:
+                            type: string
+                            description: The name of the command
+                        title: ApplicationInterfaceMessage
+                    attributes:
+                      type: array
+                      items:
+                        type: object
+                        required:
+                          - name
+                        properties:
+                          name:
+                            type: string
+                            description: The name of the attribute
+                          value:
+                            description: >-
+                              the value of the attribute, this is an opaque resource object, so it
+                              can be any type of struct.
+                            type: object
+                            additionalProperties: true
+                        title: ApplicationInterfaceAttribute
+                      description: >-
+                        Supported attribute subset. An omitted or empty list declares no supported
+                        attributes.
+                    configuration:
+                      type: object
+                      additionalProperties: true
+                      description: The configuration of the interface
+                  title: RouteInterface
+              memberPluginRouteIds:
+                type: array
+                uniqueItems: true
+                items:
+                  type: string
+                description: Full current native membership; an empty array explicitly reports an empty route.
+              pluginCustomMetadata:
+                type: object
+                additionalProperties: true
+                description: >-
+                  Private plugin metadata returned to the plugin on dispatch, never exposed as
+                  application data. A SPATIAL route can carry its geometry attribute here.
+            additionalProperties: false
+            title: GroupRoute
+          description: Full current provider state of every affected surviving group route.
+        retiredPluginRouteIds:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+          description: >-
+            Provider-native pluginRouteIds of affected group routes confirmed absent after the
+            mutation, including a delete whose target was already absent.
 attributes: []
 configuration: null
 authorization:

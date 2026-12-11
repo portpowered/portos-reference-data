@@ -1,8 +1,7 @@
 description: >-
-  Retrieve an endpoint-scoped PIN operation result by its original correlation
-  token. Enforce caller and endpoint ownership. Return pin-operation-result,
-  preserving the original operation correlation token in its payload and using
-  this query's correlation token in the response header.
+  Retrieve the result of a PIN operation by its original correlation token.
+  Replies with pin-operation-result; only the owning caller and endpoint can
+  read it.
 type: object
 properties:
   correlationToken:

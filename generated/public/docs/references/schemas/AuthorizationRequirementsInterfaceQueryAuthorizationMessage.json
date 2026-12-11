@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
   "description": "Read configuration status without retrieving any saved value.",
   "type": "object",
   "required": [

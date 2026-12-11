@@ -1,4 +1,5 @@
 {
+  "description": "Set the water heater's mode.",
   "type": "object",
   "properties": {
     "mode": {

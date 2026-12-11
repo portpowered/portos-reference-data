@@ -1,0 +1,32 @@
+{
+  "description": "The expressions this device's face can show. The host refuses an expression this list omits.",
+  "type": "object",
+  "required": [
+    "supportedExpressions"
+  ],
+  "properties": {
+    "supportedExpressions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The expression values show-expression accepts on this device.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NEUTRAL",
+          "HAPPY",
+          "SAD",
+          "ANGRY",
+          "SURPRISED",
+          "LAUGHING",
+          "LOVE",
+          "CONFUSED",
+          "SLEEPY",
+          "WINK",
+          "THINKING"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

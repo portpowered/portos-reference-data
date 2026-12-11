@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/assistant-session",
+  "x-name": "session-id",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The id of the active session. Not reported while no session is active.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

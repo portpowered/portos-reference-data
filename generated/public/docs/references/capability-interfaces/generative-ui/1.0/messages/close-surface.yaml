@@ -1,0 +1,15 @@
+externalDocs:
+  description: A2UI specification
+  url: https://a2ui.org/
+description: Remove the surface and return the device to its home screen.
+type: object
+required:
+  - surfaceId
+properties:
+  surfaceId:
+    type: string
+    minLength: 1
+    maxLength: 128
+    pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]*$
+    description: The surface to close.
+additionalProperties: false

@@ -1,4 +1,5 @@
 {
+  "description": "Lock the lock.",
   "type": "object",
   "additionalProperties": false
 }

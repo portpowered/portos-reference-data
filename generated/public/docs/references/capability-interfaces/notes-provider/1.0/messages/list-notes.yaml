@@ -1,0 +1,13 @@
+description: List note summaries.
+type: object
+additionalProperties: false
+properties:
+  cursor:
+    type: string
+    minLength: 1
+    description: Opaque next-page cursor.
+  folderId:
+    type: string
+    minLength: 1
+    description: Select a folder returned by list-note-folders.
+title: NotesProviderInterfaceListNotesMessage

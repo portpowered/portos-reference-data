@@ -1,4 +1,5 @@
 {
+  "description": "Search for content on the device and open it, optionally starting playback automatically.",
   "type": "object",
   "properties": {
     "search": {

@@ -7,13 +7,23 @@
     {
       "type": "object",
       "required": [
-        "id"
+        "id",
+        "etag"
       ],
       "properties": {
+        "etag": {
+          "type": "string",
+          "description": "Strong version of simulator name, device type and configuration. Observed state does not advance this version."
+        },
+        "state": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Current observed simulated-device state. Updated by the simulator provider, independently of the writable configuration version."
+        },
         "id": {
           "type": "string",
           "description": "The unique identifier for the simulator",
-          "pattern": "^port1\\.simulator\\..*"
+          "pattern": "^port1/[^/]+/[^/]+/endpoint-simulators/[^/]+$"
         },
         "associatedEndpointId": {
           "type": "string",

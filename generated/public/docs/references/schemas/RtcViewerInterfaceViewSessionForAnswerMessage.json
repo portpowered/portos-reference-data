@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-viewer",
+  "x-name": "view-session-for-answer",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Asks the viewer for a full SDP offer that receives video and audio, answered with viewing-offer-generated. Send the\npeer's answer with complete-viewing-with-answer. Needs ENDPOINT_OFFER in offerModes.",
+  "type": "object",
+  "required": [
+    "viewId"
+  ],
+  "properties": {
+    "viewId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The caller's id for this view; complete-viewing-with-answer, send-viewing-data and stop-viewing name it."
+    },
+    "dataChannels": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Data channels the offer opens, each negotiated out of band (ordered, negotiated with this id).",
+      "items": {
+        "$ref": "/docs/references/schemas/RtcNegotiatedDataChannel.json"
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Shown over the video for a few seconds when it starts."
+    },
+    "maxDuration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Longest the view plays, in seconds."
+    }
+  },
+  "additionalProperties": false
+}

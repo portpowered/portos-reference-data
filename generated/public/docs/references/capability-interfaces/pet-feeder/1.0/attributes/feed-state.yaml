@@ -1,0 +1,13 @@
+description: Whether the feeder is dispensing food now.
+type: object
+properties:
+  value:
+    type: string
+    description: Feeding status.
+    enum:
+      - STANDBY
+      - FEEDING
+      - FED
+required:
+  - value
+additionalProperties: false

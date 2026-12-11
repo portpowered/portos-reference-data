@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/water-leak-sensor",
+  "x-name": "water-leak-sensor",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "description": "Configuration for a water-leak sensor. Readings require an explicit provider observation.",
+  "type": "object",
+  "additionalProperties": false
+}

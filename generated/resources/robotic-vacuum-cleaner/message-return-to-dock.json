@@ -1,4 +1,5 @@
 {
+  "description": "Send the vacuum back to its dock.",
   "type": "object",
   "additionalProperties": false
 }

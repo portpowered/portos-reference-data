@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/authorization-requirements",
+  "x-name": "authorization-requirements",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "description": "Saved encrypted endpoint authorization, set once in endpoint settings and used automatically by agents. Never ask for a PIN or pattern in chat.",
+  "type": "object",
+  "required": [
+    "requirements"
+  ],
+  "properties": {
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointAuthorizationRequirement.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

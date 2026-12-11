@@ -31,15 +31,10 @@ properties:
     maxItems: 1000
     items:
       type: object
-      description: >
-        Provider input before host synchronization assigns persisted route
-        identity and ownership. Canonical provider facts reuse Route property
-        definitions. The Go projection reuses the Route wire adapter; validation
-        uses this input schema, not persisted Route. Host identity fields may be
-        omitted or empty and never establish authenticated publisher or
-        installation authority. Nonempty id and associatedEndpointId may select
-        an existing authorized route during scoped rediscovery; newly created
-        routes and endpoints receive host-assigned IDs.
+      description: >-
+        Provider input before host synchronization assigns route identity and
+        ownership. Host identity fields may be omitted; a nonempty id or
+        associatedEndpointId selects an existing route.
       required:
         - associatedPluginRouteId
         - interfaces
@@ -56,7 +51,9 @@ properties:
           minLength: 1
         externalId:
           type: string
-          description: The external ID of the route given by the reporting system
+          description: >-
+            Provider report routing identity, separate from writable customer
+            intent.
         pluginProfileId:
           type: string
           minLength: 1
@@ -127,36 +124,56 @@ properties:
           description: >-
             A set of custom metadata that the plugin uses and attaches to the
             route, this is meant specifically for the plugin to use.
+        macAddresses:
+          type: array
+          maxItems: 8
+          uniqueItems: true
+          items:
+            type: string
+            pattern: ^([0-9a-f]{2}:){5}[0-9a-f]{2}$
+            description: >-
+              One unicast MAC address, lowercase and colon-separated, for
+              example c4:38:75:cb:b2:d4.
+          description: >-
+            Unicast hardware addresses of the device, lowercase and
+            colon-separated. A new route joins the owner's endpoint whose routes
+            report one of them.
         id:
           type: string
           description: >-
-            Advisory value, including empty. Together with associatedEndpointId
-            it may select an existing route within the authenticated scope. New
-            persisted IDs are assigned by the host and validated by the separate
-            persisted Route schema.
+            Existing route ID only. Omit for a new route; an unknown ID returns
+            404. Persisted IDs are assigned by the host.
         associatedPluginId:
           type: string
-          description: The ID of the associated plugin
+          description: >-
+            Provider report routing identity, separate from writable customer
+            intent.
         associatedAuthLinkId:
           type: string
-          description: The ID of the associated auth link
+          description: >-
+            Provider report routing identity, separate from writable customer
+            intent.
         associatedEndpointId:
           type: string
-          description: The ID of the associated endpoint
+          description: >-
+            Provider report routing identity, separate from writable customer
+            intent.
       additionalProperties: false
       title: ProviderDiscoveredRoute
   groupRoutes:
     type: array
     items:
       type: object
-      description: >
+      description: >-
         A provider-reported group route (for example a vacuum map or room, a
-        lighting room or a speaker group) as carried by discovery. It is shared
-        by the route-discovery report message and
-        `SynchronizationRequest.groupRoutes` so both decode to the same model.
+        lighting room or a speaker group) as carried by discovery.
       required:
         - pluginRouteId
         - name
+        - pluginProfileId
+        - ontologicalTypes
+        - interfaces
+        - memberPluginRouteIds
       properties:
         pluginProfileId:
           type: string
@@ -240,25 +257,34 @@ properties:
           uniqueItems: true
           items:
             type: string
-          description: List of plugin route IDs that are members of this group route
+          description: >-
+            Full current native membership; an empty array explicitly reports an
+            empty route.
         pluginCustomMetadata:
           type: object
           additionalProperties: true
-          description: >
-            Private plugin metadata (native map, segment or cloud room
-            addressing) returned to the plugin on dispatch; never exposed as
-            application data.
+          description: >-
+            Private plugin metadata returned to the plugin on dispatch, never
+            exposed as application data. A SPATIAL route can carry its geometry
+            attribute here.
       additionalProperties: false
       title: GroupRoute
   relationships:
     type: array
+    description: >-
+      Provider relationships excluding output-only MEMBER_OF edges. Report
+      native group membership in groupRoutes[].memberPluginRouteIds; use group
+      management APIs for customer intent.
     items:
       type: object
       description: >
         A provider-reported relationship between typed port resources. Identity
         is `externalId` within the reporting plugin and auth link; resubmitting
         the same `externalId` updates the relationship. Omission from a later
-        synchronization is not a deletion instruction.
+        synchronization is not a deletion instruction. MEMBER_OF is an
+        output-only membership projection and is rejected as provider input,
+        including native route-to-group-route membership edges. Supply native
+        members in GroupRoute.memberPluginRouteIds instead.
       additionalProperties: false
       required:
         - externalId
@@ -272,19 +298,14 @@ properties:
           description: Plugin-owned stable identifier of the relationship.
         type:
           type: string
-          description: >
-            Typed relationship between port resources. `IS_PART_OF`: a resource
-            is contained in a parent resource (acyclic). `CAN_CONTROL`: an
-            endpoint or route can act on another resource with the listed
-            interface messages; it never grants authorization. `LOCATED_IN`: an
-            endpoint route is currently observed inside a group route; it is an
-            observation, not membership. `MEMBER_OF`: an endpoint belongs to a
-            group.
+          description: >-
+            Writable provider relationship kind. MEMBER_OF is an output-only
+            projection maintained by group resolution; native membership is
+            reported through GroupRoute.memberPluginRouteIds.
           enum:
             - IS_PART_OF
             - CAN_CONTROL
             - LOCATED_IN
-            - MEMBER_OF
         source:
           type: object
           description: >

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-session",
+  "x-name": "initiate-session-for-answer",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's answer with\ncomplete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.",
+  "type": "object",
+  "required": [
+    "sessionId",
+    "sessionDomain",
+    "sessionMode"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The caller's id for this attachment; complete-session-with-answer and disconnect-session name it."
+    },
+    "sessionDomain": {
+      "type": "string",
+      "description": "The logical RTC session domain requested by the caller."
+    },
+    "sessionMode": {
+      "type": "string",
+      "description": "Only SHARED: the subscriber joins the endpoint's shared session.",
+      "enum": [
+        "SHARED"
+      ],
+      "x-enum-varnames": [
+        "RtcSessionForAnswerModeShared"
+      ]
+    },
+    "sessionDuration": {
+      "type": "integer",
+      "description": "Attachment length in seconds. Defaults to the shared session's remaining lifetime.",
+      "minimum": 1,
+      "maximum": 3600
+    },
+    "streams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "description": "Ids from the route's supportedStreams that the subscriber receives. Omitted means every stream the endpoint sends.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    }
+  },
+  "additionalProperties": false
+}

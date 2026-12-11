@@ -39,34 +39,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              keys:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    kty:
-                      type: string
-                      description: Key type
-                      example: RSA
-                    alg:
-                      type: string
-                      description: Algorithm
-                      example: RS256
-                    kid:
-                      type: string
-                      description: Key ID
-                    use:
-                      type: string
-                      description: Public key use
-                      example: sig
-                    'n':
-                      type: string
-                      description: RSA modulus (Base64url encoded)
-                    e:
-                      type: string
-                      description: RSA exponent (Base64url encoded)
+            $ref: /docs/references/schemas/JsonWebKeySet.json
           example:
             key: value
   x-portos-delegated: false
@@ -75,6 +48,6 @@ get:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [JsonWebKeySet.json](/docs/references/schemas/JsonWebKeySet.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

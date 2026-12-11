@@ -1,17 +1,38 @@
 {
-  "description": "Request to delete a group based on its group ID. ",
+  "description": "Create a provider group using the plugin's default group profile. Reply with group-routes-changed after reading back every affected group route.",
   "type": "object",
+  "required": [
+    "name",
+    "memberPluginRouteIds"
+  ],
   "properties": {
-    "pluginGroupRouteId": {
-      "type": "string",
-      "description": "The plugin group route ID to delete."
-    },
-    "memberRouteIds": {
-      "type": "array",
-      "items": {
-        "type": "string"
+    "name": {
+      "type": "object",
+      "description": "A route name value",
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The type identifier of the name value, defined as plain when not defined"
+        },
+        "value": {
+          "type": "string",
+          "description": "The raw value of a plain name or localizable asset reference"
+        }
       },
-      "description": "The IDs of the routes that should exist in the group."
+      "title": "RouteName"
+    },
+    "memberPluginRouteIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Provider-native member route IDs within the authenticated provider account. An explicit empty array requests an empty group when the provider supports it."
     }
   },
   "additionalProperties": false

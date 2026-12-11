@@ -4,6 +4,15 @@
   "x-go-type": "Message",
   "oneOf": [
     {
+      "$ref": "/docs/references/schemas/AssistantSessionInterfaceEndSessionResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/AssistantSessionInterfaceSessionEndedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/AssistantSessionInterfaceStartSessionResponseMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/AuthorizationInterfaceAuthorizationEstablishedMessageEnvelope.json"
     },
     {
@@ -13,19 +22,31 @@
       "$ref": "/docs/references/schemas/AuthorizationRequirementsInterfaceAuthorizationStatusMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/CalendarProviderInterfaceListCalendarsResponseMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/CalendarProviderInterfaceListEventsResponseMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/CameraInterfaceEventImageResponseMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/CameraInterfacePtzPositionMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/ContactsProviderInterfaceListContactsResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/ControlRoutesProviderInterfaceAcknowledgedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/ControlRoutesProviderInterfaceAttributeReportMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ControlRoutesProviderInterfaceBatchDispatchResultsMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/ControlRoutesProviderInterfaceDeferredResponseMessageEnvelope.json"
@@ -82,10 +103,22 @@
       "$ref": "/docs/references/schemas/FlowsInterfaceNodeCompleteMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceGetComponentsResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceGetSurfaceResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ImageGenerationInterfaceImageGeneratedMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceAudioMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceAudioStreamMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaPlayerInterfacePlaybackResultMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaPlaylistInterfacePlaylistContentsMessageEnvelope.json"
@@ -97,16 +130,43 @@
       "$ref": "/docs/references/schemas/MediaPlaylistInterfacePlaylistsMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/MediaQueueInterfaceQueueContentsMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/MediaSearchInterfaceAudioMediaResultsMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaSearchInterfaceMediaDetailsMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/ModelCatalogInterfaceModelsListedMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/MotionSensorInterfaceMotionDetectedMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/MusicGenerationInterfaceMusicGeneratedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceGetNoteResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceListNoteFoldersResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceListNotesResponseMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/NotificationInterfaceNotificationMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfaceCancelJobResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfaceGetJobResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfacePrintDocumentResponseMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RecordingsInterfaceDeleteRecordingResponseMessageEnvelope.json"
@@ -130,19 +190,46 @@
       "$ref": "/docs/references/schemas/RemindersProviderInterfaceUpdateReminderResponseMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/RemoteControlInterfaceMoveResponseMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/RouteDiscoveryInterfaceRouteDiscoveryReportMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RtcSessionInterfaceAnswerGeneratedForSessionMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/RtcSessionInterfaceOfferGeneratedForSessionMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcSessionInterfaceSessionAnswerAcceptedMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/RtcSessionInterfaceSessionDisconnectedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewingAnswerAcceptedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewingAnswerGeneratedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewingEndedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewingOfferGeneratedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RtspSessionInterfaceStartSessionResponseMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RtspSessionInterfaceStopSessionResponseMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SceneInterfaceSceneCreatedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SceneInterfaceSceneDeletedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/SecurityPinInterfacePinOperationResultMessageEnvelope.json"
@@ -155,6 +242,9 @@
     },
     {
       "$ref": "/docs/references/schemas/SpeechAudioGenerationInterfaceAudioGeneratedMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SpeechToSpeechInterfaceSpeechConvertedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/TextStreamInterfaceTextStreamMessageEnvelope.json"

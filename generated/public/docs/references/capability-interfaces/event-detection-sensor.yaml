@@ -21,8 +21,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: human-presence-detection-state
-    description: null
+    description: Whether the device detects a person, and the methods (audio or video) used to detect them.
     schema:
+      description: Whether the device detects a person, and the methods (audio or video) used to detect them.
       type: object
       properties:
         value:

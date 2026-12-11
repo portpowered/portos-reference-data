@@ -1,3 +1,4 @@
+description: Ask the authorization to exchange a refresh token for a new access token.
 type: object
 additionalProperties: false
 properties:

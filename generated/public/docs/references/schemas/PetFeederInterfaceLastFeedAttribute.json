@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/pet-feeder",
+  "x-name": "last-feed",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The amount of food the feeder reported dispensing at its last feeding.",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": "integer",
+      "description": "Amount dispensed, in unit. 0 means the last feeding dispensed nothing.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of amount. PORTIONS are the feeder's own measured servings.",
+      "enum": [
+        "PORTIONS",
+        "CUPS",
+        "GRAMS",
+        "POUNDS",
+        "OUNCES"
+      ],
+      "x-enum-varnames": [
+        "Portions",
+        "Cups",
+        "Grams",
+        "Pounds",
+        "Ounces"
+      ]
+    }
+  },
+  "required": [
+    "amount",
+    "unit"
+  ],
+  "additionalProperties": false
+}

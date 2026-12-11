@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One model offered for one capability interface, with its supported configuration and prompting guidance. Only the section matching the interface is present.",
+  "required": [
+    "capabilityInterface",
+    "model",
+    "displayName",
+    "promptingInstructions",
+    "provenance"
+  ],
+  "properties": {
+    "capabilityInterface": {
+      "type": "string",
+      "description": "Canonical name of the capability interface the model serves, for example port1/systems/zero/capability-interfaces/speech-audio-generation."
+    },
+    "model": {
+      "type": "string",
+      "description": "The model identifier to pass as `model` in the interface generation message."
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Human readable model name."
+    },
+    "promptingInstructions": {
+      "type": "string",
+      "description": "Free text on how to prompt the model, for example whether lyrics go in the prompt or in a separate field and which emotion or sound tags the model understands."
+    },
+    "maxPromptCharacters": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Longest accepted text or prompt in characters, when the vendor documents one."
+    },
+    "provenance": {
+      "$ref": "/docs/references/schemas/ModelProvenance.json"
+    },
+    "speech": {
+      "$ref": "/docs/references/schemas/ModelSpeechConfiguration.json"
+    },
+    "speechToSpeech": {
+      "$ref": "/docs/references/schemas/ModelSpeechToSpeechConfiguration.json"
+    },
+    "image": {
+      "$ref": "/docs/references/schemas/ModelImageConfiguration.json"
+    },
+    "music": {
+      "$ref": "/docs/references/schemas/ModelMusicConfiguration.json"
+    }
+  },
+  "additionalProperties": false
+}

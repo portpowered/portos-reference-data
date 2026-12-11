@@ -1,0 +1,46 @@
+{
+  "description": "State of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect, for endpoints that reply to those commands.",
+  "type": "object",
+  "properties": {
+    "playbackState": {
+      "type": "string",
+      "description": "The current playback state",
+      "enum": [
+        "PLAYING",
+        "PAUSED",
+        "STOPPED",
+        "LOADING",
+        "ERROR"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "The now-playing name, such as the slideshow title."
+    },
+    "queuePosition": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The 1-based position of the current item in the queue, such as the image on screen."
+    },
+    "queueLength": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many items the queue holds, such as the images in the slideshow."
+    },
+    "secondsPerImage": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60,
+      "description": "How long each image of a slideshow shows."
+    },
+    "loop": {
+      "type": "boolean",
+      "description": "Whether the slideshow or video starts over after its last item."
+    }
+  },
+  "required": [
+    "playbackState"
+  ],
+  "additionalProperties": false,
+  "title": "MediaPlayerInterfacePlaybackResultMessage"
+}

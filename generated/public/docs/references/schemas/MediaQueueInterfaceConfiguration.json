@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-queue",
+  "x-name": "media-queue",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "description": "Active audio queue controls on one playback route. Saved playlists use media-playlist. Advertise only implemented messages; a read may return a provider-limited window.",
+  "type": "object",
+  "properties": {
+    "supportedMediaResources": {
+      "type": "array",
+      "description": "Exact media identities accepted by this route's queue controls.",
+      "items": {
+        "$ref": "/docs/references/schemas/SupportedMediaResource.json"
+      }
+    },
+    "maxItemsPerPlay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Maximum ordered items accepted by play-queue in one request."
+    },
+    "requiresQueueVersion": {
+      "type": "boolean",
+      "description": "Whether add-to-queue requires queueVersion copied from a fresh get-queue result to reject concurrent edits."
+    }
+  },
+  "additionalProperties": false
+}

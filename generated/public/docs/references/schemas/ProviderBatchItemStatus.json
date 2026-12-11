@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "ACKNOWLEDGED accepts delivery only; PENDING awaits a reply; REPLIED carries it; REJECTED carries a definite failure. Missing or pending items are uncertain until timeout.",
+  "enum": [
+    "ACKNOWLEDGED",
+    "PENDING",
+    "REPLIED",
+    "REJECTED"
+  ],
+  "x-enum-varnames": [
+    "ProviderBatchAcknowledged",
+    "ProviderBatchPending",
+    "ProviderBatchReplied",
+    "ProviderBatchRejected"
+  ]
+}

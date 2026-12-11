@@ -1,3 +1,4 @@
+description: Whether the barrier is open, closed, opening, closing or stopped.
 type: object
 properties:
   value:

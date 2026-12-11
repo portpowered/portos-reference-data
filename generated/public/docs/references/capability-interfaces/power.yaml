@@ -18,21 +18,24 @@ messages:
       additionalProperties: false
       title: PowerInterfaceRebootMessage
   - name: turn-off
-    description: null
+    description: Turn the device off.
     directionality: in
     schema:
+      description: Turn the device off.
       type: object
       additionalProperties: false
   - name: turn-on
-    description: null
+    description: Turn the device on.
     directionality: in
     schema:
+      description: Turn the device on.
       type: object
       additionalProperties: false
 attributes:
   - name: power
-    description: null
+    description: Whether the device is on or off.
     schema:
+      description: Whether the device is on or off.
       type: object
       properties:
         value:

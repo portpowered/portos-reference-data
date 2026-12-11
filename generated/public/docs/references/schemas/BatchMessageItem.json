@@ -1,14 +1,38 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "A batch message dispatch item",
-  "properties": {
-    "message": {
-      "description": "The payload of the message to dispatch to the control route provider.",
-      "type": "object"
-    }
-  },
+  "additionalProperties": false,
+  "description": "One independently correlated provider operation. Credentials belong to the outer trusted transport envelope only.",
   "required": [
-    "message"
-  ]
+    "itemId",
+    "target",
+    "header",
+    "body"
+  ],
+  "properties": {
+    "itemId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "target": {
+      "$ref": "/docs/references/schemas/ProviderBatchTarget.json"
+    },
+    "header": {
+      "$ref": "/docs/references/schemas/ProviderBatchHeader.json"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "endpoint": {
+      "$ref": "/docs/references/schemas/ProviderBatchEndpoint.json"
+    },
+    "correlationToken": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  }
 }

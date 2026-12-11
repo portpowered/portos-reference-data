@@ -3,8 +3,8 @@
   "type": "object",
   "required": [
     "id",
-    "token",
-    "expires_at"
+    "expires_at",
+    "etag"
   ],
   "description": "Response when a token is created. The raw JWT (token) is returned only once; store it securely. Use id for list/delete and in the DELETE URL.\n",
   "properties": {
@@ -14,12 +14,40 @@
     },
     "token": {
       "type": "string",
-      "description": "The raw JWT. Returned only once at creation; cannot be retrieved again."
+      "description": "Raw bearer returned on create and its authorized idempotent replay only. Never returned by reads or replacements."
     },
     "expires_at": {
       "type": "string",
       "format": "date-time",
       "description": "When the token expires (ISO 8601)."
+    },
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong resource version."
+    },
+    "subject": {
+      "type": "string",
+      "description": "Principal path that is the subject of the token."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the token was created (ISO 8601)."
+    },
+    "client_id": {
+      "type": "string",
+      "description": "OAuth client ID for the token (e.g. custom-access-token client)."
+    },
+    "scope": {
+      "type": "string",
+      "description": "Space-separated scopes, if any."
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable label, if set."
+    },
+    "purpose": {
+      "$ref": "/docs/references/schemas/TokenPurpose.json"
     }
   }
 }

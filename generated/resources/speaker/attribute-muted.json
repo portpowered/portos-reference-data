@@ -1,0 +1,13 @@
+{
+  "description": "Whether the speaker is muted.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

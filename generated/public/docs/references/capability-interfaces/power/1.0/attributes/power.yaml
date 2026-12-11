@@ -1,3 +1,4 @@
+description: Whether the device is on or off.
 type: object
 properties:
   value:

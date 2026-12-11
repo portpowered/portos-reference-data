@@ -1,0 +1,42 @@
+description: >-
+  The print job after the cancel request; it reads CANCELED once the printer has
+  stopped it.
+type: object
+properties:
+  job:
+    type: object
+    description: A print job and how far it has got.
+    properties:
+      jobId:
+        type: string
+        description: The printer's id for a print job, as print-document returned it.
+        minLength: 1
+        maxLength: 128
+        example: '42'
+      state:
+        type: string
+        enum:
+          - PENDING
+          - HELD
+          - PROCESSING
+          - STOPPED
+          - CANCELED
+          - ABORTED
+          - COMPLETED
+        description: >-
+          PENDING is queued, HELD awaits release, PROCESSING is printing,
+          STOPPED waits for the printer (printer-state gives why), CANCELED was
+          cancelled, ABORTED failed, COMPLETED printed.
+      pagesCompleted:
+        type: integer
+        minimum: 0
+        description: Pages printed so far, when the printer reports it.
+    required:
+      - jobId
+      - state
+    additionalProperties: false
+    title: PrintJob
+required:
+  - job
+additionalProperties: false
+title: PrinterInterfaceCancelJobResponseMessage

@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: relative-humidity
-    description: null
+    description: The relative humidity the sensor measures.
     schema:
+      description: The relative humidity the sensor measures.
       type: object
       properties:
         value:

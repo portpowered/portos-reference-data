@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Requires a definite per-item error for REJECTED and excludes a reply. The other items retain their independently reported outcomes.",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "REJECTED"
+      ],
+      "x-enum-varnames": [
+        "ProviderBatchRejectionReported"
+      ]
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "not": {
+    "required": [
+      "reply"
+    ]
+  }
+}

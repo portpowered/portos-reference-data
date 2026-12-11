@@ -5,7 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep the current non-off value. Values outside the configured supported lists are rejected with 422 before dispatch.",
+  "description": "Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep their current non-off value.",
   "type": "object",
   "properties": {
     "mode": {

@@ -1,2 +1,3 @@
+description: Turn the device on.
 type: object
 additionalProperties: false

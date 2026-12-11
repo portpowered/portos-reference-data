@@ -1,1 +1,59 @@
-null
+{
+  "description": "Media search requests content matching a search and returns audio media results. Use it to find an item before asking a player to play it.",
+  "type": "object",
+  "properties": {
+    "supportedSearchTypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TRACK",
+          "ALBUM",
+          "ARTIST",
+          "PLAYLIST",
+          "GENRE",
+          "YEAR",
+          "SHOW",
+          "EPISODE"
+        ]
+      },
+      "description": "List of supported search types, in upper case. The search-media type field takes the same kind in lower case (TRACK means send track)."
+    },
+    "maxResults": {
+      "type": "integer",
+      "description": "Maximum number of search results to return",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "supportedProviders": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "SPOTIFY",
+          "YOUTUBE",
+          "APPLE_MUSIC",
+          "LOCAL",
+          "ALL"
+        ]
+      },
+      "description": "List of supported media providers"
+    },
+    "searchTimeoutMs": {
+      "type": "integer",
+      "description": "Timeout for search operations in milliseconds",
+      "minimum": 1000,
+      "maximum": 30000,
+      "default": 10000
+    }
+  },
+  "required": [
+    "supportedSearchTypes",
+    "maxResults",
+    "supportedProviders",
+    "searchTimeoutMs"
+  ],
+  "additionalProperties": false,
+  "title": "MediaSearchCapabilityInterfaceConfiguration"
+}

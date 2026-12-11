@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the app is playing it; confirm with a fresh read of the media-player state.",
   "type": "object",
   "properties": {
     "mediaId": {

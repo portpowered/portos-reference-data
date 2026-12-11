@@ -1,4 +1,5 @@
 {
+  "description": "Set the fan's mode.",
   "type": "object",
   "properties": {
     "mode": {

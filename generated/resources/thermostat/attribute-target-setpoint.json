@@ -1,0 +1,21 @@
+{
+  "description": "The temperature the thermostat is set to hold, with its scale.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "CELSIUS",
+        "FAHRENHEIT"
+      ]
+    }
+  },
+  "required": [
+    "value",
+    "scale"
+  ],
+  "additionalProperties": false
+}

@@ -6,7 +6,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
-  "description": "The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat",
+  "description": "The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat.",
   "type": "object",
   "required": [
     "audio"

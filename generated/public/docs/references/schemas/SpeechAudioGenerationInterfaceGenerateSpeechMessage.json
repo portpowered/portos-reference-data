@@ -5,18 +5,28 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.",
   "type": "object",
   "required": [
+    "model",
     "text"
   ],
   "properties": {
+    "model": {
+      "type": "string",
+      "description": "Model identifier from the model catalog (query-models). An unknown model is rejected."
+    },
     "text": {
       "type": "string",
       "description": "The text content to synthesize into speech audio"
     },
-    "speakerEmbeddingUrl": {
+    "voice": {
       "type": "string",
-      "description": "URL or base64 data URI of the speaker embedding for voice characteristics"
+      "description": "Voice from the model catalog entry. Omit for the vendor default voice."
+    },
+    "styleInstructions": {
+      "type": "string",
+      "description": "Delivery direction separate from the spoken text, for models whose catalog entry supports it"
     },
     "responseFormat": {
       "$ref": "/docs/references/schemas/BinaryResponseFormat.json"

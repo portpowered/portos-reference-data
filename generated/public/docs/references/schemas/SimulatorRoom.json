@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "A room of a simulator. A vacuum's room becomes an endpoint group the robot can clean with clean-room, shown on its house map when it has a polygon. A lighting hub's room is an endpoint group of its member lights that offers scene activate, create-scene and delete-scene.",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Room name, unique within the simulator ignoring case"
+    },
+    "polygon": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 64,
+      "description": "Outline of the room as [x, y] points in metres, in the simulator's single map frame (x increases right, y increases up). The ring is closed for you. Omit it to leave the room off the map.",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        }
+      }
+    },
+    "memberSimulatorIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "description": "IDs of the LIGHT or COLORED_LIGHT simulators of the same owner in the room. Required for a LIGHTING_HUB room and not allowed on a VACUUM room.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    }
+  }
+}

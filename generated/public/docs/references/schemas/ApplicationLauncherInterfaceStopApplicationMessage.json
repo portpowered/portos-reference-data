@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Close an application that is running on the device.",
   "type": "object",
   "properties": {
     "catalogVendorId": {

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrinterInterfacePrintDocumentMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/printer",
+  "x-name": "print-document",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Print a document, such as an image, and answer with the new job. Never retried: after a timeout without a job it may already be printing, so ask the person before printing again.",
+  "type": "object",
+  "properties": {
+    "document": {
+      "$ref": "/docs/references/schemas/PrintableDocument.json"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The job name shown in the printer queue. The default is the device's own."
+    },
+    "copies": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99,
+      "description": "Number of copies. The default is 1."
+    },
+    "sides": {
+      "type": "string",
+      "enum": [
+        "ONE_SIDED",
+        "TWO_SIDED_LONG_EDGE",
+        "TWO_SIDED_SHORT_EDGE"
+      ],
+      "x-configured-subset": "supportedSides",
+      "description": "One or two sided. Values outside the route's supportedSides are refused. The default is the printer's."
+    },
+    "colorMode": {
+      "type": "string",
+      "enum": [
+        "COLOR",
+        "MONOCHROME"
+      ],
+      "x-configured-subset": "supportedColorModes",
+      "description": "Color or monochrome. Values outside the route's supportedColorModes are refused. The default is the printer's."
+    },
+    "media": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+_[a-z0-9.-]+_[0-9.]+x[0-9.]+(mm|in)$",
+      "maxLength": 64,
+      "x-configured-subset": "supportedMedia",
+      "description": "Paper size as a PWG 5101.1 media name, such as iso_a4_210x297mm. Values outside the route's supportedMedia are refused. The default is the printer's."
+    }
+  },
+  "required": [
+    "document"
+  ],
+  "additionalProperties": false
+}

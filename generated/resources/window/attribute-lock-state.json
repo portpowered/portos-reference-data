@@ -1,0 +1,17 @@
+{
+  "description": "Whether the window's lock is engaged.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "LOCKED",
+        "UNLOCKED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

@@ -14,96 +14,82 @@ To request the complete rendered catalog, fetch `/api/?full=1` with an HTML-comp
 | [GET /.well-known/oauth-authorization-server](/docs/for-ai/operations/getOAuthAuthorizationServerMetadata.md) | Public | — | — |
 | [GET /.well-known/oauth-protected-resource](/docs/for-ai/operations/getOAuthProtectedResourceMetadata.md) | Public | — | — |
 | [GET /.well-known/oauth-protected-resource/mcp](/docs/for-ai/operations/getMCPOAuthProtectedResourceMetadata.md) | Public | — | — |
-| [DELETE /{namespace}/{principalType}/{principalId}](/docs/for-ai/operations/deletePrincipal.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required) | — |
-| [DELETE /{namespace}/{principalType}/{principalId}/access-control-rules/{ruleId}](/docs/for-ai/operations/deleteAccessControlRule.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:ruleId (required), query:reason, header:If-Match | — |
-| [POST /{namespace}/{principalType}/{principalId}/auth-links/{authLinkId}/update-draft](/docs/for-ai/operations/updateAuthLinkDraft.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:authLinkId (required), header:If-Match (required) | oauthClient, providerConfiguration, regionalizationId |
+| [GET /.well-known/oauth-protected-resource/mcp/typed](/docs/for-ai/operations/getTypedMCPOAuthProtectedResourceMetadata.md) | Public | — | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/access-control-rules/{ruleId}](/docs/for-ai/operations/deleteAccessControlRule.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:ruleId (required), query:reason, header:Idempotency-Key (required), header:If-Match (required) | — |
 | [GET /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}](/docs/for-ai/operations/getEndpointGroup.md) | group:read | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), query:expand, query:forceDeviceAttributeQuery | — |
-| [DELETE /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}](/docs/for-ai/operations/deleteEndpointGroup.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), header:If-Match (required) | — |
-| [POST /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/add-members](/docs/for-ai/operations/addEndpointGroupMembers.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), header:If-Match (required) | memberEndpointIds |
-| [POST /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/remove-members](/docs/for-ai/operations/removeEndpointGroupMembers.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), header:If-Match (required) | memberEndpointIds |
-| [POST /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}/set-name](/docs/for-ai/operations/setEndpointGroupName.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), header:If-Match (required) | name |
-| [DELETE /{namespace}/{principalType}/{principalId}/group-routes/{groupId}](/docs/for-ai/operations/deleteGroupRoute.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/endpoint-groups/{groupId}](/docs/for-ai/operations/deleteEndpointGroup.md) | group:manage | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required), header:If-Match (required), header:Idempotency-Key (required), query:providerSync | — |
+| [GET /{namespace}/{principalType}/{principalId}/group-routes/{groupId}](/docs/for-ai/operations/getEndpointGroupRoute.md) | group:read | path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/group-routes/{groupId}](/docs/for-ai/operations/deleteGroupRoute.md) | group:manage | header:If-Match (required), header:Idempotency-Key (required), path:namespace (required), path:principalType (required), path:principalId (required), path:groupId (required) | — |
+| [GET /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}](/docs/for-ai/operations/getOAuthClient.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), query:expand | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}](/docs/for-ai/operations/deleteOAuthClient.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets](/docs/for-ai/operations/listOAuthClientSecrets.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), query:nextToken, query:maxResults | — |
+| [POST /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets](/docs/for-ai/operations/upsertOAuthClientSecret.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), header:Idempotency-Key (required) | — |
+| [GET /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}](/docs/for-ai/operations/getOAuthClientSecret.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), path:secretId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}](/docs/for-ai/operations/deleteOAuthClientSecret.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:clientId (required), path:secretId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /{namespace}/{principalType}/{principalId}/plugins/{pluginId}](/docs/for-ai/operations/getPlugin.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:pluginId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/plugins/{pluginId}](/docs/for-ai/operations/deletePlugin.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:pluginId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/secrets/{secretId}](/docs/for-ai/operations/deleteSecret.md) | OAuth (no scope) | path:namespace (required), path:principalType (required), path:principalId (required), path:secretId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
 | [GET /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}](/docs/for-ai/operations/getSubscription.md) | subscription:read | path:namespace (required), path:principalType (required), path:principalId (required), path:subscriptionId (required), query:expand | — |
-| [PATCH /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}](/docs/for-ai/operations/patchSubscription.md) | subscription:write | path:namespace (required), path:principalType (required), path:principalId (required), path:subscriptionId (required) | name |
-| [DELETE /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}](/docs/for-ai/operations/deleteSubscription.md) | subscription:write | path:namespace (required), path:principalType (required), path:principalId (required), path:subscriptionId (required) | — |
-| [DELETE /{namespace}/{principalType}/{principalId}/tokens/{tokenId}](/docs/for-ai/operations/invalidateToken.md) | OAuth (no scope) | path:tokenId (required), path:namespace (required), path:principalType (required), path:principalId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId}](/docs/for-ai/operations/deleteSubscription.md) | subscription:write | header:Idempotency-Key (required), header:If-Match (required), path:namespace (required), path:principalType (required), path:principalId (required), path:subscriptionId (required) | — |
+| [GET /{namespace}/{principalType}/{principalId}/tokens/{tokenId}](/docs/for-ai/operations/getToken.md) | OAuth (no scope) | path:tokenId (required), path:namespace (required), path:principalType (required), path:principalId (required) | — |
+| [DELETE /{namespace}/{principalType}/{principalId}/tokens/{tokenId}](/docs/for-ai/operations/deleteToken.md) | OAuth (no scope) | path:tokenId (required), path:namespace (required), path:principalType (required), path:principalId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /access-control-rule-audit-entries](/docs/for-ai/operations/getAccessControlRuleAudit.md) | OAuth (no scope) | query:ruleId, query:actorPrincipal, query:resource, query:operation, query:since, query:until, query:nextToken, query:maxResults | — |
 | [GET /access-control-rules](/docs/for-ai/operations/getAccessControlRules.md) | OAuth (no scope) | query:owner, query:id, query:operation, query:resource, query:identity, query:nextToken, query:maxResults, query:expand | — |
-| [POST /access-control-rules](/docs/for-ai/operations/upsertAccessControlRule.md) | OAuth (no scope) | header:If-Match | conditions, effect, id, identity, operation, reason, resource |
-| [GET /access-control-rules/audit](/docs/for-ai/operations/getAccessControlRuleAudit.md) | OAuth (no scope) | query:ruleId, query:actorPrincipal, query:resource, query:operation, query:since, query:until, query:nextToken, query:maxResults | — |
+| [POST /access-control-rules](/docs/for-ai/operations/upsertAccessControlRule.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | conditions, effect, id, identity, operation, reason, resource |
 | [POST /access-control-rules/evaluate](/docs/for-ai/operations/evaluateAccessControlRule.md) | OAuth (no scope) | — | entities, operation, operationContext, requesterContext, resourceContext |
-| [POST /auth-link-drafts](/docs/for-ai/operations/createAuthLinkDraft.md) | OAuth (no scope) | header:Idempotency-Key (required) | authorizationVariantId, oauthClient, pluginId, providerConfiguration, regionalizationId |
-| [GET /auth-links](/docs/for-ai/operations/enumerateAuthLinks.md) | OAuth (no scope) | query:status, query:pluginId, query:expand, query:nextToken, query:maxResults | — |
-| [POST /auth-links](/docs/for-ai/operations/upsertAuthLink.md) | OAuth (no scope) | — | authLink |
-| [DELETE /auth-links](/docs/for-ai/operations/deleteAuthLink.md) | OAuth (no scope) | — | id |
-| [POST /auth-links/establish](/docs/for-ai/operations/establishAuthLink.md) | See session/security contract | — | apiKey, applePushNotificationDeviceToken, authLinkId, authorizationVariantId, endpointUrl, oauthTokens, personalAccessToken, pluginId, regionalizationId, usernamePassword |
-| [GET /auth-links/oauth-client-credentials](/docs/for-ai/operations/enumerateAuthLinkClientCredentials.md) | OAuth (no scope) | query:pluginId (required), query:maxResults, query:nextToken | — |
-| [POST /auth-links/refresh](/docs/for-ai/operations/refreshAuthLinkToken.md) | See session/security contract | — | authLinkId |
-| [POST /auth/callback](/docs/for-ai/operations/handleOAuthCallback.md) | Public | — | code, id_token, state, user |
-| [POST /auth/device-authorization](/docs/for-ai/operations/deviceAuthorize.md) | See session/security contract | — | client_id, scope |
-| [POST /auth/raise](/docs/for-ai/operations/raiseAnonymousPrincipal.md) | Public | — | anonymous_refresh_token, subject_token, subject_token_type |
+| [GET /auth-link-client-credentials](/docs/for-ai/operations/listAuthLinkClientCredentials.md) | OAuth (no scope) | query:pluginId (required), query:maxResults, query:nextToken | — |
+| [POST /auth-link-drafts](/docs/for-ai/operations/upsertAuthLinkDraft.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | authorizationVariantId, id, oauthClient, pluginId, providerConfiguration, regionalizationId |
+| [GET /auth-links](/docs/for-ai/operations/listAuthLinks.md) | OAuth (no scope) | query:status, query:pluginId, query:expand, query:nextToken, query:maxResults | — |
+| [POST /auth-links](/docs/for-ai/operations/upsertAuthLink.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | authLink, credentials |
+| [GET /auth-links/{id}](/docs/for-ai/operations/getAuthLink.md) | OAuth (no scope) | path:id (required) | — |
+| [DELETE /auth-links/{id}](/docs/for-ai/operations/deleteAuthLink.md) | OAuth (no scope) | path:id (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [POST /auth/device-authorization](/docs/for-ai/operations/deviceAuthorize.md) | See session/security contract | — | client_id, resource, scope |
 | [POST /auth/revoke](/docs/for-ai/operations/revokeOAuthGrant.md) | Public | — | client_id, token |
 | [POST /auth/token](/docs/for-ai/operations/generateToken.md) | Public | — | audience, client_assertion, client_assertion_type, client_id, client_secret, code, code_verifier, device_code, grant_type, redirect_uri, refresh_token, requested_token_type, resource, scope, subject_token, subject_token_type |
-| [POST /discovery](/docs/for-ai/operations/synchronizeRoutes.md) | See session/security contract | — | authLinkIdentity, groupRoutes, pluginIdentity, relationships, routes |
-| [GET /endpoint-groups](/docs/for-ai/operations/enumerateEndpointGroups.md) | group:read | query:enablement, query:owner, query:nextToken, query:maxResults, query:expand, query:forceDeviceAttributeQuery | — |
-| [POST /endpoint-groups](/docs/for-ai/operations/createEndpointGroup.md) | group:manage | — | item |
-| [POST /endpoint-groups-manage](/docs/for-ai/operations/endpointGroupsManage.md) | group:manage | header:Idempotency-Key (required) | operations, validateOnly |
-| [POST /endpoint-query](/docs/for-ai/operations/endpointQuery.md) | endpoint:read; groupId: group:read | — | expand, forceDeviceQuery, paginationContext, query |
-| [GET /endpoint-simulators](/docs/for-ai/operations/enumerateSimulators.md) | See session/security contract | query:owner, query:maxResults, query:nextToken, query:expand | — |
-| [POST /endpoint-simulators](/docs/for-ai/operations/upsertSimulator.md) | See session/security contract | — | configuration, device_type, id, name, state |
-| [DELETE /endpoint-simulators](/docs/for-ai/operations/deleteSimulator.md) | See session/security contract | — | id |
-| [GET /endpoints](/docs/for-ai/operations/enumerateEndpoints.md) | endpoint:read | query:enablement, query:owner, query:id, query:type, query:serialNumber, query:nextToken, query:maxResults, query:expand, query:forceDeviceAttributeQuery | — |
-| [POST /endpoints](/docs/for-ai/operations/upsertEndpoint.md) | endpoint:write | — | id, name, type |
-| [PATCH /endpoints](/docs/for-ai/operations/modifyEndpoint.md) | endpoint:write | — | enablement, id, mergeInto, name, type |
-| [DELETE /endpoints](/docs/for-ai/operations/deleteEndpoint.md) | endpoint:write | — | id |
-| [GET /event-dead-letters](/docs/for-ai/operations/enumerateEventDeadLetters.md) | See session/security contract | query:nextToken, query:maxResults, query:query, query:expand | — |
-| [GET /event-dead-letters/{id}](/docs/for-ai/operations/getEventDeadLetter.md) | See session/security contract | path:id (required), query:expand | — |
-| [DELETE /event-dead-letters/{id}](/docs/for-ai/operations/deleteEventDeadLetter.md) | See session/security contract | path:id (required) | — |
-| [POST /event-dead-letters/{id}/redrives](/docs/for-ai/operations/redriveEventDeadLetter.md) | See session/security contract | path:id (required) | — |
-| [POST /events](/docs/for-ai/operations/createSyntheticEvent.md) | See session/security contract | — | body, endpoint, header, requestId |
-| [GET /events/receipts/{receiptId}](/docs/for-ai/operations/getEventReceipt.md) | See session/security contract | path:receiptId (required), query:expand | — |
-| [GET /group-routes](/docs/for-ai/operations/enumerateGroupRoutes.md) | group:read | query:owner, query:nextToken, query:maxResults, query:expand | — |
-| [POST /integration-requests](/docs/for-ai/operations/requestFutureIntegration.md) | Public | — | consent, email, manufacturer, pluginId |
-| [POST /messages](/docs/for-ai/operations/sendMessage.md) | message:send | — | message, responseType, target |
-| [POST /messages-gateway](/docs/for-ai/operations/pushToMessageGateway.md) | OAuth (no scope) | — | auth-token, body, context, correlationToken, endpoint, header, ownerId, secrets, target, type |
-| [GET /metrics](/docs/for-ai/operations/getMetrics.md) | Public | — | — |
-| [GET /oauth-clients](/docs/for-ai/operations/enumerateOAuthClients.md) | OAuth (no scope) | query:nextToken, query:maxResults, query:expand | — |
-| [POST /oauth-clients](/docs/for-ai/operations/createOAuthClient.md) | OAuth (no scope) | — | allowedOrigins, clientName, clientUri, clientUriLocalized, contacts, grantTypes, jwks, jwksUri, logoUri, logoUriLocalized, policyUri, policyUriLocalized, redirectUris, responseTypes, scope, scopes, softwareId, softwareVersion, tokenEndpointAuthMethod, tokenEndpointAuthSigningAlg, tosUri, tosUriLocalized |
+| [GET /endpoint-groups](/docs/for-ai/operations/listEndpointGroups.md) | group:read | query:enablement, query:owner, query:id, query:nextToken, query:maxResults, query:expand, query:forceDeviceAttributeQuery | — |
+| [POST /endpoint-groups](/docs/for-ai/operations/upsertEndpointGroup.md) | group:manage | header:Idempotency-Key (required), header:If-Match | item, providerSync |
+| [POST /endpoint-groups-manage](/docs/for-ai/operations/upsertEndpointGroupsBatch.md) | group:manage | header:Idempotency-Key | operations, validateOnly |
+| [POST /endpoint-query](/docs/for-ai/operations/endpointQuery.md) | endpoint:read; groupId: group:read | — | expand, forceDeviceQuery, includeChildEndpoints, paginationContext, query |
+| [GET /endpoint-simulators](/docs/for-ai/operations/listSimulators.md) | See session/security contract | query:owner, query:maxResults, query:nextToken, query:expand | — |
+| [POST /endpoint-simulators](/docs/for-ai/operations/upsertSimulator.md) | See session/security contract | header:Idempotency-Key (required), header:If-Match | configuration, device_type, id, name |
+| [GET /endpoint-simulators/{id}](/docs/for-ai/operations/getSimulator.md) | See session/security contract | path:id (required) | — |
+| [DELETE /endpoint-simulators/{id}](/docs/for-ai/operations/deleteSimulator.md) | See session/security contract | path:id (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /endpoints](/docs/for-ai/operations/listEndpoints.md) | endpoint:read | query:enablement, query:owner, query:id, query:type, query:serialNumber, query:nextToken, query:maxResults, query:expand, query:includeChildEndpoints, query:forceDeviceAttributeQuery | — |
+| [POST /endpoints](/docs/for-ai/operations/upsertEndpoint.md) | endpoint:write | header:Idempotency-Key (required), header:If-Match | enablement, id, name, type |
+| [POST /endpoints-manage](/docs/for-ai/operations/upsertEndpointsBatch.md) | endpoint:write | header:Idempotency-Key (required) | operations |
+| [GET /endpoints/{id}](/docs/for-ai/operations/getEndpoint.md) | endpoint:read | path:id (required) | — |
+| [DELETE /endpoints/{id}](/docs/for-ai/operations/deleteEndpoint.md) | endpoint:write | path:id (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /group-routes](/docs/for-ai/operations/listGroupRoutes.md) | group:read | query:owner, query:nextToken, query:maxResults, query:expand | — |
+| [POST /message-requests](/docs/for-ai/operations/upsertMessageRequest.md) | message:send | header:Idempotency-Key (required) | message, responseType, target |
+| [GET /message-requests/{id}](/docs/for-ai/operations/getMessageRequest.md) | message:send | path:id (required), header:If-None-Match, header:Prefer | — |
+| [GET /message-requests/{id}/hold](/docs/for-ai/operations/getMessageRequestHold.md) | message:send | path:id (required) | — |
+| [POST /messages](/docs/for-ai/operations/sendMessage.md) | message:send | header:Idempotency-Key (required) | context, header, payload, target |
+| [GET /oauth-clients](/docs/for-ai/operations/listOAuthClients.md) | OAuth (no scope) | query:owner, query:nextToken, query:maxResults, query:expand | — |
+| [POST /oauth-clients](/docs/for-ai/operations/upsertOAuthClient.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | allowedOrigins, clientName, clientSecret, clientUri, contacts, grantTypes, id, jwks, jwksUri, logoUri, policyUri, redirectUris, requiresPkce, responseTypes, scopes, softwareId, softwareVersion, tokenEndpointAuthMethod, tokenEndpointAuthSigningAlg, tosUri |
 | [GET /oauth/authorization-request](/docs/for-ai/operations/getPendingOAuthConsent.md) | See session/security contract | query:request_id (required) | — |
+| [GET /oauth/authorization-request/client](/docs/for-ai/operations/getOAuthAuthorizationClient.md) | Public | query:request_id (required) | — |
 | [GET /oauth/authorization-response](/docs/for-ai/operations/deliverOAuthAuthorizationResponse.md) | Public | query:request_id (required) | — |
 | [GET /oauth/authorize](/docs/for-ai/operations/beginOAuthAuthorization.md) | Public | query:client_id (required), query:redirect_uri (required), query:response_type (required), query:scope (required), query:state (required), query:resource, query:code_challenge (required), query:code_challenge_method (required) | — |
 | [POST /oauth/authorize](/docs/for-ai/operations/completeOAuthConsent.md) | See session/security contract | — | approved, request_id, scope |
 | [POST /oauth/register](/docs/for-ai/operations/registerDynamicOAuthClient.md) | Public | — | client_name, client_uri, grant_types, redirect_uris, response_types, scope, software_id, software_statement, software_version, token_endpoint_auth_method |
-| [GET /ping](/docs/for-ai/operations/ping.md) | Public | — | — |
-| [POST /plugin-auth-code-exchange](/docs/for-ai/operations/pluginAuthCodeExchange.md) | OAuth (no scope) | — | authLinkId, authorizationVariantId, pluginAuthenticationData, pluginId, principalId, regionalizationId |
-| [POST /plugin-auth-code-link](/docs/for-ai/operations/pluginAuthCodeLink.md) | OAuth (no scope) | — | authorizationVariantId, pluginId, principalId, regionalizationId |
-| [POST /plugin-auth-multifactor-exchange](/docs/for-ai/operations/pluginAuthMultifactorExchange.md) | OAuth (no scope) | — | authorizationVariantId, pluginAuthenticationData, pluginId, principalId, regionalizationId |
-| [POST /plugin-oauth-authorization-completions](/docs/for-ai/operations/completePluginOAuthAuthorization.md) | OAuth (no scope) | header:Idempotency-Key (required) | authLinkId, code, pluginId, redirectUri, state |
-| [POST /plugin-oauth-authorizations](/docs/for-ai/operations/beginPluginOAuthAuthorization.md) | OAuth (no scope) | header:Idempotency-Key (required) | authLinkId, pluginId, redirectUri |
-| [GET /plugins](/docs/for-ai/operations/enumeratePlugins.md) | OAuth (no scope) | query:expand, query:id, query:nextToken, query:maxResults | — |
-| [POST /plugins](/docs/for-ai/operations/upsertPluginRequest.md) | OAuth (no scope) | — | applePushNotificationSecret, plugin, secretReferenceId |
-| [DELETE /plugins](/docs/for-ai/operations/deletePlugin.md) | OAuth (no scope) | — | id |
-| [POST /plugins/establish](/docs/for-ai/operations/establishPlugin.md) | See session/security contract | — | plugin |
-| [GET /port1/{principalType}/{principalId}/oauth-clients/{clientId}](/docs/for-ai/operations/getOAuthClient.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required), query:expand | — |
-| [PUT /port1/{principalType}/{principalId}/oauth-clients/{clientId}](/docs/for-ai/operations/updateOAuthClient.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required) | allowedOrigins, clientName, clientUri, clientUriLocalized, contacts, grantTypes, jwks, jwksUri, logoUri, logoUriLocalized, policyUri, policyUriLocalized, redirectUris, responseTypes, scope, scopes, softwareId, softwareVersion, tokenEndpointAuthMethod, tokenEndpointAuthSigningAlg, tosUri, tosUriLocalized |
-| [DELETE /port1/{principalType}/{principalId}/oauth-clients/{clientId}](/docs/for-ai/operations/deleteOAuthClient.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required) | — |
-| [GET /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets](/docs/for-ai/operations/listOAuthClientSecrets.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required) | — |
-| [POST /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets](/docs/for-ai/operations/generateOAuthClientSecret.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required) | — |
-| [DELETE /port1/{principalType}/{principalId}/oauth-clients/{clientId}/secrets/{secretId}](/docs/for-ai/operations/revokeOAuthClientSecret.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:clientId (required), path:secretId (required) | — |
-| [DELETE /port1/{principalType}/{principalId}/secrets/{secretId}](/docs/for-ai/operations/deleteSecret.md) | OAuth (no scope) | path:principalType (required), path:principalId (required), path:secretId (required) | — |
-| [GET /principals](/docs/for-ai/operations/enumeratePrincipals.md) | OAuth (no scope) | query:owner, query:id, query:expand, query:nextToken, query:maxResults | — |
-| [POST /principals](/docs/for-ai/operations/upsertPrincipal.md) | OAuth (no scope) | — | item |
-| [GET /ready](/docs/for-ai/operations/getReadiness.md) | Public | — | — |
-| [GET /relationships](/docs/for-ai/operations/enumerateRelationships.md) | group:read | query:owner, query:groupId, query:routeId, query:endpointId, query:vertexId, query:parentId, query:type, query:nextToken, query:maxResults, query:expand | — |
+| [POST /plugin-auth-code-exchanges](/docs/for-ai/operations/upsertPluginAuthCodeExchange.md) | endpoint:write | header:Idempotency-Key (required) | authLinkId, authorizationVariantId, pluginAuthenticationData, pluginId, principalId, regionalizationId |
+| [GET /plugins](/docs/for-ai/operations/listPlugins.md) | OAuth (no scope) | query:expand, query:id, query:nextToken, query:maxResults | — |
+| [POST /plugins](/docs/for-ai/operations/upsertPlugin.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | applePushNotificationSecret, connection, manifestDocument, plugin, secretReferenceId |
+| [GET /principals](/docs/for-ai/operations/listPrincipals.md) | OAuth (no scope) | query:owner, query:id, query:expand, query:nextToken, query:maxResults | — |
+| [POST /principals](/docs/for-ai/operations/upsertPrincipal.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | item |
+| [GET /principals/{principalId}](/docs/for-ai/operations/getPrincipal.md) | OAuth (no scope) | path:principalId (required) | — |
+| [DELETE /principals/{principalId}](/docs/for-ai/operations/deletePrincipal.md) | OAuth (no scope) | path:principalId (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /relationships](/docs/for-ai/operations/listRelationships.md) | group:read | query:owner, query:groupId, query:routeId, query:endpointId, query:vertexId, query:parentId, query:type, query:nextToken, query:maxResults, query:expand | — |
+| [GET /relay-credentials](/docs/for-ai/operations/getRelayCredentials.md) | OAuth (no scope) | — | — |
+| [GET /relay-tunnel](/docs/for-ai/operations/getRelayTunnel.md) | OAuth (no scope) | — | — |
 | [GET /routes](/docs/for-ai/operations/getRoutes.md) | endpoint:read | query:owner, query:expand, query:nextToken, query:maxResults | — |
-| [POST /routes](/docs/for-ai/operations/upsertRoute.md) | endpoint:write | — | endpointId, id, interfaces, metadata, pluginId |
-| [DELETE /routes](/docs/for-ai/operations/deleteRoute.md) | endpoint:write | — | id |
-| [GET /secrets](/docs/for-ai/operations/enumerateSecrets.md) | OAuth (no scope) | query:id, query:owner, query:nextToken, query:maxResults, query:expand | — |
-| [POST /secrets](/docs/for-ai/operations/upsertSecret.md) | OAuth (no scope) | — | secret |
-| [GET /subscriptions](/docs/for-ai/operations/enumerateSubscriptions.md) | subscription:read | query:id, query:owner, query:expand, query:nextToken, query:maxResults | — |
-| [POST /subscriptions](/docs/for-ai/operations/upsertSubscription.md) | subscription:write | — | subscription |
-| [GET /tokens](/docs/for-ai/operations/enumerateTokens.md) | OAuth (no scope) | query:nextToken, query:maxResults, query:expand | — |
-| [POST /tokens](/docs/for-ai/operations/createToken.md) | OAuth (no scope) | — | expires_in, label, purpose, scope, subject |
-| [POST /tuya/qrcode](/docs/for-ai/operations/generateTuyaQrCode.md) | Public | — | accessCode, authenticationUrl, clientId, schema |
-| [POST /tuya/validatetoken](/docs/for-ai/operations/validateTuyaLoginCode.md) | Public | — | authenticationUrl, clientId, loginCode, userCode |
-| [POST /webhooks/google-cloud-scheduler](/docs/for-ai/operations/handleGoogleCloudSchedulerWebhook.md) | See session/security contract | — | flow_id, node_id |
-| [POST /webhooks/smartthings](/docs/for-ai/operations/handleSmartThingsWebhook.md) | OAuth (no scope) | — | — |
+| [POST /routes](/docs/for-ai/operations/upsertRoute.md) | endpoint:write | header:Idempotency-Key (required), header:If-Match | authLinkId, endpointId, id, name, pluginId, pluginRouteId |
+| [POST /routes-manage](/docs/for-ai/operations/upsertRoutesBatch.md) | See session/security contract | header:Idempotency-Key (required) | operations |
+| [GET /routes/{id}](/docs/for-ai/operations/getRoute.md) | endpoint:read | path:id (required) | — |
+| [DELETE /routes/{id}](/docs/for-ai/operations/deleteRoute.md) | endpoint:write | path:id (required), header:Idempotency-Key (required), header:If-Match (required) | — |
+| [GET /secrets](/docs/for-ai/operations/listSecrets.md) | OAuth (no scope) | query:id, query:owner, query:nextToken, query:maxResults, query:expand | — |
+| [POST /secrets](/docs/for-ai/operations/upsertSecret.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | secret |
+| [GET /subscriptions](/docs/for-ai/operations/listSubscriptions.md) | subscription:read | query:id, query:owner, query:expand, query:nextToken, query:maxResults | — |
+| [POST /subscriptions](/docs/for-ai/operations/upsertSubscription.md) | subscription:write | header:Idempotency-Key (required), header:If-Match | subscription |
+| [GET /tokens](/docs/for-ai/operations/listTokens.md) | OAuth (no scope) | query:nextToken, query:maxResults, query:expand | — |
+| [POST /tokens](/docs/for-ai/operations/upsertToken.md) | OAuth (no scope) | header:Idempotency-Key (required), header:If-Match | expires_in, id, label, purpose, scope, subject |

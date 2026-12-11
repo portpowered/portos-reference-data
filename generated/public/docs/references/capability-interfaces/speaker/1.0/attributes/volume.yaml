@@ -1,3 +1,4 @@
+description: The speaker volume.
 type: object
 properties:
   value:

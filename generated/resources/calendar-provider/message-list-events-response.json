@@ -22,6 +22,32 @@
           },
           "allDay": {
             "type": "boolean"
+          },
+          "calendarId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Local start date of an all-day event."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Exclusive local end date of an all-day event."
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [

@@ -1,4 +1,5 @@
 {
+  "description": "Raise or lower the percentage by an amount relative to its current value.",
   "type": "object",
   "required": [
     "percentageDelta"

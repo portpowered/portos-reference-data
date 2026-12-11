@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Complete writable principal document. Omit id to create; send an existing id with If-Match to replace. An omitted name becomes empty.",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Existing server-assigned principal identifier, for replacement only."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable principal name."
+    }
+  }
+}

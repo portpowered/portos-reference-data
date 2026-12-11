@@ -40,7 +40,10 @@
     "sampledAt": {
       "type": "string",
       "format": "date-time",
-      "description": "Device or provider reported sample time in UTC. Omitted when the source did not report a sample time; fetching the value does not make an unknown or old sample fresh."
+      "description": "Device or provider reported sample time in UTC. Omitted when the source did not report a sample time; fetching the value does not make an unknown or old sample fresh. Compare with `freshness`, which says whether the sample is recent enough to treat as current."
+    },
+    "freshness": {
+      "$ref": "/docs/references/schemas/AttributeFreshness.json"
     }
   }
 }

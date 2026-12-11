@@ -2,12 +2,16 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "required": [
-    "id"
+    "name",
+    "type",
+    "enablement"
   ],
+  "additionalProperties": false,
   "properties": {
     "id": {
       "type": "string",
-      "description": "The endpoint ID"
+      "minLength": 1,
+      "description": "Existing endpoint to replace. Omit on create; the server assigns the ID."
     },
     "name": {
       "$ref": "/docs/references/schemas/TypeValue.json"
@@ -15,6 +19,10 @@
     "type": {
       "type": "string",
       "description": "The endpoint type"
+    },
+    "enablement": {
+      "$ref": "/docs/references/schemas/Enablement.json"
     }
-  }
+  },
+  "description": "Complete writable endpoint document. Omit id on create; replace an existing id using If-Match."
 }

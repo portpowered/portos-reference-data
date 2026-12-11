@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-session",
+  "x-name": "complete-session-with-answer",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP answer. The media starts flowing once the viewer connects.",
+  "type": "object",
+  "required": [
+    "sessionId",
+    "answer"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "The sessionId initiate-session-for-answer used."
+    },
+    "answer": {
+      "$ref": "/docs/references/schemas/RtcAnswer.json"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,6 +1,7 @@
 description: >-
-  Observed area of the group route in the coordinate system of its reference
-  frame
+  Observed area of the group route as a MultiPolygon in its reference frame;
+  later rings of a polygon are holes. Cached from the last map read; observedAt
+  says when.
 type: object
 required:
   - shape
@@ -68,10 +69,14 @@ properties:
         MultiPolygon: SpatialMultiPolygon.yaml
   relativeToGroupId:
     type: string
-    description: Canonical endpoint group whose frame the coordinates use
+    description: >-
+      Reserved: the host does not fill it today, so it is omitted. Use
+      relativeToGroupRouteId to compare a pose's frame with this geometry.
   relativeToGroupRouteId:
     type: string
-    description: Provider group route whose coordinate system the coordinates use
+    description: >-
+      Provider group route whose coordinate system the coordinates use. A pose
+      with the same value shares this frame.
   observedAt:
     type: string
     format: date-time

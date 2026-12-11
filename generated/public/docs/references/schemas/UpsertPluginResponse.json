@@ -1,14 +1,9 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "type": "object",
-  "required": [
-    "id"
-  ],
-  "properties": {
-    "id": {
-      "type": "string",
-      "description": "The created plugin ID",
-      "pattern": "^port1/[^/]+/[^/]+/plugins/[^/]+$"
+  "allOf": [
+    {
+      "$ref": "/docs/references/schemas/Plugin.json"
     }
-  }
+  ],
+  "description": "Canonical stored plugin, including its server-assigned id, current strong etag and admitted public declaration. Credentials and executable handlers are never returned."
 }

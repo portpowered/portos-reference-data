@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Restricts a connection registration to the canonical HTTP transport; the enclosing request defines its complete writable fields.",
+  "properties": {
+    "type": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/PluginType.json"
+        }
+      ],
+      "const": "HTTP"
+    }
+  }
+}

@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
   "description": "Inspect an exact media resource or traverse an album/show. Use get-playlist for playlist contents.",
   "type": "object",
   "properties": {

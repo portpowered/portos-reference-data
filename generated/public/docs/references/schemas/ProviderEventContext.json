@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "x-go-type": "MessageContext",
+  "description": "The provider's transport hint; sender identity and authorization come from the authenticated envelope.",
+  "additionalProperties": false,
+  "properties": {
+    "inputPlugin": {
+      "$ref": "/docs/references/schemas/PluginType.json"
+    }
+  }
+}

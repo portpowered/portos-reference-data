@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "x-go-type": "Message",
+  "description": "A provider event published to the Port OS gateway. Header and body retain the canonical capability message; provider admission validates the declared body. The transport accepts routing identity and the input-plugin hint. The bearer identity establishes the sender; private dispatch authorization is never accepted.",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "body"
+  ],
+  "properties": {
+    "header": {
+      "$ref": "/docs/references/schemas/MessageHeader.json"
+    },
+    "body": {
+      "type": "object",
+      "description": "Body validated against the authenticated provider's declared outbound capability message.",
+      "additionalProperties": true
+    },
+    "correlationToken": {
+      "type": "string"
+    },
+    "type": {
+      "$ref": "/docs/references/schemas/MessageType.json"
+    },
+    "endpoint": {
+      "$ref": "/docs/references/schemas/ProviderEventEndpoint.json"
+    },
+    "target": {
+      "$ref": "/docs/references/schemas/ProviderEventTarget.json"
+    },
+    "context": {
+      "$ref": "/docs/references/schemas/ProviderEventContext.json"
+    }
+  }
+}

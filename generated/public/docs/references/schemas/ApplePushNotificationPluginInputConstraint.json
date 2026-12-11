@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Requires the complete Apple push registration settings within the closed plugin write document.",
+  "required": [
+    "bundleId",
+    "environment",
+    "teamId",
+    "keyId",
+    "topic"
+  ],
+  "properties": {
+    "type": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/PluginType.json"
+        }
+      ],
+      "const": "APPLE_PUSH_NOTIFICATION"
+    }
+  }
+}

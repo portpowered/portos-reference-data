@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Pause a running flow, optionally creating a checkpoint first.",
   "type": "object",
   "properties": {
     "flowId": {

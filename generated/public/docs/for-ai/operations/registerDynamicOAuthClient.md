@@ -9,6 +9,11 @@ This registration gives no user or resource permissions. Public clients must
 use PKCE S256, resource-bound authorization_code flow and explicit user consent.
 Client name, software_id and client_uri are unverified claims, not proof of Muse
 or any other product. Untrusted software_statement is rejected.
+A registration whose grant_types names urn:ietf:params:oauth:grant-type:device_code
+is a device client (RFC 8628): it lists no redirect_uris or response_types, may add
+only refresh_token, and every device authorization and device_code token request
+carries a DPoP proof. A signed-in user still approves each device on the verify page,
+which shows the registered client_name as an unverified claim.
 Remote callbacks require HTTPS. HTTP is allowed for localhost or literal
 loopback IPs only, and local callbacks cannot be mixed with remote callbacks.
 SHA-256 of canonical client_name, sorted redirect_uris, sorted grant_types,
@@ -50,6 +55,11 @@ post:
     use PKCE S256, resource-bound authorization_code flow and explicit user consent.
     Client name, software_id and client_uri are unverified claims, not proof of Muse
     or any other product. Untrusted software_statement is rejected.
+    A registration whose grant_types names urn:ietf:params:oauth:grant-type:device_code
+    is a device client (RFC 8628): it lists no redirect_uris or response_types, may add
+    only refresh_token, and every device authorization and device_code token request
+    carries a DPoP proof. A signed-in user still approves each device on the verify page,
+    which shows the registered client_name as an unverified claim.
     Remote callbacks require HTTPS. HTTP is allowed for localhost or literal
     loopback IPs only, and local callbacks cannot be mixed with remote callbacks.
     SHA-256 of canonical client_name, sorted redirect_uris, sorted grant_types,
@@ -82,16 +92,7 @@ post:
           schema:
             allOf:
               - $ref: /docs/references/schemas/DynamicClientMetadata.json
-              - type: object
-                required:
-                  - client_id
-                  - client_id_issued_at
-                properties:
-                  client_id:
-                    type: string
-                  client_id_issued_at:
-                    type: integer
-                    format: int64
+              - $ref: /docs/references/schemas/DynamicClientIdentity.json
           example:
             redirect_uris:
               - http://127.0.0.1:8765/callback
@@ -121,6 +122,7 @@ post:
 
 ## Linked components
 
+- [DynamicClientIdentity.json](/docs/references/schemas/DynamicClientIdentity.json)
 - [DynamicClientMetadata.json](/docs/references/schemas/DynamicClientMetadata.json)
 - [OAuthProtocolError.json](/docs/references/schemas/OAuthProtocolError.json)
 

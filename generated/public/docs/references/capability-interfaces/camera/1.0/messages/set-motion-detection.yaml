@@ -1,3 +1,4 @@
+description: Turn motion detection on or off for the camera.
 type: object
 properties:
   enabled:

@@ -7,8 +7,13 @@ description: >-
 messages: []
 attributes:
   - name: detection-state
-    description: null
+    description: >-
+      Whether the contact sensor detects an opening. DETECTED means open (contact broken, such as an
+      open door or window); NOT_DETECTED means closed.
     schema:
+      description: >-
+        Whether the contact sensor detects an opening. DETECTED means open (contact broken, such as
+        an open door or window); NOT_DETECTED means closed.
       type: object
       properties:
         value:

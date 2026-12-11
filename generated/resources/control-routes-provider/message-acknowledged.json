@@ -1,5 +1,5 @@
 {
-  "description": "Response to acknowledge a message was dispatched, it confirms that a message was dispatched, but not necessarily that it did anything.  Consider this to happen on any infrared based device (TV remotes), where no ack is feasible.",
+  "description": "Response acknowledging that a message was dispatched, not necessarily that it did anything (for example on infrared devices, where no ack is feasible).",
   "type": "object",
   "additionalProperties": false
 }

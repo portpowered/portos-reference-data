@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Admits an external connection provider before it connects or reports routes. The plugin identity is derived from the authenticated principal, client identity and transport. The server assigns the scoped identity. An existing id selects replacement with If-Match. A caller cannot set an owner, connection ID, active state, deployment configuration or executable handlers. This host requires auth.type NONE and no application, authorizationVariants or regionalizations for connection providers; unsupported hosted authorization declarations return 400 INVALID_PLUGIN_MANIFEST.",
+  "oneOf": [
+    {
+      "$ref": "/docs/references/schemas/WebsocketConnectionPluginConstraint.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/HttpConnectionPluginConstraint.json"
+    }
+  ],
+  "required": [
+    "type",
+    "manifestDocument"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Existing host-assigned plugin identifier to replace. Omit to create the principal/client/transport registration; an occupied scope returns 409.",
+      "pattern": "^port1/[^/]+/[^/]+/plugins/[^/]+$"
+    },
+    "type": {
+      "$ref": "/docs/references/schemas/PluginType.json"
+    },
+    "manifestDocument": {
+      "$ref": "/docs/references/schemas/PluginManifestDocument.json"
+    }
+  }
+}

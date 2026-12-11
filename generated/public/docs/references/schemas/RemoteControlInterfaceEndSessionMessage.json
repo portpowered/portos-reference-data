@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Leave remote control and return the device to normal operation. A robot vacuum stays where it stopped and does not dock on its own.",
   "type": "object",
   "additionalProperties": false
 }

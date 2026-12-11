@@ -1,10 +1,14 @@
 {
-  "description": "Request to delete a group based on its group ID. ",
+  "description": "Delete a provider group. Reply with group-routes-changed after reading back the affected routes; a group already absent counts as success.",
   "type": "object",
+  "required": [
+    "groupRouteId"
+  ],
   "properties": {
-    "pluginGroupRouteId": {
+    "groupRouteId": {
       "type": "string",
-      "description": "The plugin group route ID to delete."
+      "minLength": 1,
+      "description": "Provider-native pluginRouteId of the group within the authenticated provider account, as reported in discovery. This is not a Port OS group-route ID."
     }
   },
   "additionalProperties": false

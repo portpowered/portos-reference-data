@@ -8,42 +8,7 @@
   ],
   "properties": {
     "header": {
-      "type": "object",
-      "description": "Identifies this capability message.",
-      "required": [
-        "namespace",
-        "name",
-        "version"
-      ],
-      "x-go-type": "MessageHeader",
-      "properties": {
-        "namespace": {
-          "type": "string",
-          "enum": [
-            "port1/systems/zero/capability-interfaces/media-player"
-          ]
-        },
-        "name": {
-          "type": "string",
-          "enum": [
-            "skip-backward"
-          ]
-        },
-        "version": {
-          "type": "string",
-          "enum": [
-            "1.0"
-          ]
-        },
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the message"
-        },
-        "correlationToken": {
-          "type": "string",
-          "description": "Token used for correlating related messages"
-        }
-      }
+      "$ref": "/docs/references/schemas/MediaPlayerInterfaceSkipBackwardMessageHeader.json"
     },
     "body": {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceSkipBackwardMessage.json"

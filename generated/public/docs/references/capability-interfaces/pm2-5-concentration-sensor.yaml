@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: measured-value
-    description: null
+    description: The PM2.5 particle concentration the sensor measures, with its unit.
     schema:
+      description: The PM2.5 particle concentration the sensor measures, with its unit.
       type: object
       properties:
         value:

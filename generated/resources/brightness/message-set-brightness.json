@@ -1,4 +1,5 @@
 {
+  "description": "Set the brightness of the device to a level.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

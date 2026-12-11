@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/facial-expression",
+  "x-name": "expression",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The expression the device's face shows now.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "NEUTRAL",
+        "HAPPY",
+        "SAD",
+        "ANGRY",
+        "SURPRISED",
+        "LAUGHING",
+        "LOVE",
+        "CONFUSED",
+        "SLEEPY",
+        "WINK",
+        "THINKING"
+      ],
+      "description": "The expression on the face. NEUTRAL when none is being shown, for example once the last one's duration ended."
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

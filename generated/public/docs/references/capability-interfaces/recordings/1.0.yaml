@@ -107,14 +107,10 @@ messages:
                 example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
                 pattern: >-
                   ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
-                description: >
-                  Exact provider resource identity. The canonical form is
-                  portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id,
-                  with no URI version. Spotify emits audio track, playlist, album, artist, show and
-                  episode identities. The prior authority remains readable. YouTube and YouTube
-                  Music share provider youtube, with video/video and video/channel resource kinds.
-                  Copy an ID returned by search or library discovery; do not send a search phrase as
-                  an ID. See https://portoperatingsystem.com/docs/media.
+                description: >-
+                  Exact provider resource identity,
+                  portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+                  Copy it from search or library discovery; never send a search phrase.
               startedAt:
                 type: string
                 format: date-time

@@ -1,0 +1,6 @@
+description: >-
+  Stop the current operation of the selected oven or oven cavity. The target
+  must advertise this command. Provider acceptance does not prove the oven has
+  stopped; read its operational-state to verify.
+type: object
+additionalProperties: false

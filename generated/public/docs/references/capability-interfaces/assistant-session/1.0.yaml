@@ -1,0 +1,188 @@
+name: assistant-session
+namespace: port1/systems/zero/capability-interfaces/assistant-session
+version: '1.0'
+description: >-
+  Voice assistants start and end a spoken session on the device. Read the session state, its id and
+  whether a wake word or an agent started it.
+messages:
+  - name: end-session
+    description: >-
+      End a session at once, in any state. Ending a session that already ended succeeds. The device
+      then sends session-ended with reason REMOTE.
+    directionality: in
+    schema:
+      description: >-
+        End a session at once, in any state. Ending a session that already ended succeeds. The
+        device then sends session-ended with reason REMOTE.
+      type: object
+      required:
+        - sessionId
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+      additionalProperties: false
+  - name: end-session-response
+    description: The assistant's state after end-session, IDLE unless the microphone latch is set.
+    directionality: out
+    schema:
+      description: The assistant's state after end-session, IDLE unless the microphone latch is set.
+      type: object
+      required:
+        - state
+      properties:
+        state:
+          type: string
+          enum:
+            - IDLE
+            - MUTED
+      additionalProperties: false
+  - name: session-ended
+    description: >-
+      A session ended; reason says why. COMPLETED means a listen:false session gave its reply,
+      REMOTE means an agent sent end-session. Transcripts are never included.
+    directionality: out
+    schema:
+      description: >-
+        A session ended; reason says why. COMPLETED means a listen:false session gave its reply,
+        REMOTE means an agent sent end-session. Transcripts are never included.
+      type: object
+      required:
+        - sessionId
+        - origin
+        - reason
+        - endedAt
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        origin:
+          type: string
+          enum:
+            - WAKE
+            - REMOTE
+        reason:
+          type: string
+          enum:
+            - USER
+            - TIMEOUT
+            - MUTED
+            - COMPLETED
+            - REMOTE
+            - ERROR
+        endedAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+  - name: start-session
+    description: >-
+      Start a conversation on the device, with initialText as the user's first turn or by waiting
+      for someone in the room to speak. Refused while busy, muted or disabled.
+    directionality: in
+    schema:
+      description: >-
+        Start a conversation on the device, with initialText as the user's first turn or by waiting
+        for someone in the room to speak. Refused while busy, muted or disabled.
+      type: object
+      required:
+        - reason
+      properties:
+        initialText:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: The user's first turn, answered as if spoken in the room.
+        listen:
+          type: boolean
+          default: true
+          description: >-
+            Whether the session keeps listening for follow-up turns. false ends the session after
+            the first reply, with reason COMPLETED.
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Why the agent starts the session, for the device's audit log. It is never spoken.
+      additionalProperties: false
+  - name: start-session-response
+    description: The session that start-session started and the state it is in.
+    directionality: out
+    schema:
+      description: The session that start-session started and the state it is in.
+      type: object
+      required:
+        - sessionId
+        - state
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 128
+        state:
+          type: string
+          enum:
+            - LISTENING
+            - THINKING
+            - SPEAKING
+      additionalProperties: false
+attributes:
+  - name: origin
+    description: >-
+      How the active session started. WAKE: someone in the room said the wake word or touched the
+      device. REMOTE: an agent sent start-session. Not reported while no session is active.
+    schema:
+      description: >-
+        How the active session started. WAKE: someone in the room said the wake word or touched the
+        device. REMOTE: an agent sent start-session. Not reported while no session is active.
+      type: object
+      properties:
+        value:
+          type: string
+          enum:
+            - WAKE
+            - REMOTE
+      required:
+        - value
+      additionalProperties: false
+  - name: session-id
+    description: The id of the active session. Not reported while no session is active.
+    schema:
+      description: The id of the active session. Not reported while no session is active.
+      type: object
+      properties:
+        value:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+        - value
+      additionalProperties: false
+  - name: state
+    description: >-
+      What the device's assistant is doing. MUTED means the microphone privacy latch is set; it
+      outranks every other state and no session can start.
+    schema:
+      description: >-
+        What the device's assistant is doing. MUTED means the microphone privacy latch is set; it
+        outranks every other state and no session can start.
+      type: object
+      properties:
+        value:
+          type: string
+          enum:
+            - IDLE
+            - LISTENING
+            - THINKING
+            - SPEAKING
+            - MUTED
+      required:
+        - value
+      additionalProperties: false
+configuration: null
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

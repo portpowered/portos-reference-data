@@ -6,9 +6,10 @@ description: >-
   a screen or start the content a customer asked for.
 messages:
   - name: launch-content
-    description: null
+    description: Search for content on the device and open it, optionally starting playback automatically.
     directionality: in
     schema:
+      description: Search for content on the device and open it, optionally starting playback automatically.
       type: object
       properties:
         search:
@@ -43,9 +44,10 @@ messages:
           default: true
       additionalProperties: false
   - name: launch-url
-    description: null
+    description: Open content on the device from a URL.
     directionality: in
     schema:
+      description: Open content on the device from a URL.
       type: object
       properties:
         contentUrl:

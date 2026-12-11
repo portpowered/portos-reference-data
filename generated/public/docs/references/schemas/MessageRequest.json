@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "results",
+    "errors",
+    "deadline",
+    "syncDeadlineSeconds"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Server assigned durable request identifier."
+    },
+    "status": {
+      "$ref": "/docs/references/schemas/MessageRequestStatus.json"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/MessageRequestResult.json"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/MessageRequestError.json"
+      }
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Outstanding deliveries end TIMED_OUT at this deadline; their external outcome remains unknown."
+    },
+    "syncDeadlineSeconds": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 3600,
+      "description": "Configured delivery deadline in seconds, visible to callers."
+    }
+  }
+}

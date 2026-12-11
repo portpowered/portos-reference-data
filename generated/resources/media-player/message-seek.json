@@ -1,4 +1,5 @@
 {
+  "description": "Jump to a position in the current item, in milliseconds.",
   "type": "object",
   "properties": {
     "positionMilliseconds": {

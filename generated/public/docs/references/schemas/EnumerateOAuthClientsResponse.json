@@ -3,7 +3,8 @@
   "type": "object",
   "description": "Paginated response containing a list of registered OAuth clients.",
   "required": [
-    "results"
+    "results",
+    "paginationContext"
   ],
   "properties": {
     "results": {

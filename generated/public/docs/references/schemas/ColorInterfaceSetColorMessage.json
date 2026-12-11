@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Set the color of the device.",
   "type": "object",
   "required": [
     "color"

@@ -1,3 +1,4 @@
+description: The playback speed as a multiplier, where 1.0 is normal speed.
 type: object
 properties:
   value:

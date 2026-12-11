@@ -1,0 +1,25 @@
+{
+  "description": "The current operational state of the washer.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.",
+      "enum": [
+        "STOPPED",
+        "RUNNING",
+        "PAUSED",
+        "ERROR",
+        "CHARGING",
+        "DOCKED",
+        "RETURNING_TO_DOCK",
+        "DOCK_MAINTENANCE",
+        "GOING_TO_POINT"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

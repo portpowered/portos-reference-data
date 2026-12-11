@@ -1,0 +1,15 @@
+{
+  "description": "The speaker volume.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

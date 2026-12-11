@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Generate an embedding from an audio sample, optionally with reference text for the audio.",
   "type": "object",
   "required": [
     "audioUrl"

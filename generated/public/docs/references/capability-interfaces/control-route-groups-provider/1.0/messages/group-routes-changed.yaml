@@ -1,0 +1,129 @@
+description: >-
+  Provider read-back after a group create, delete, membership change or rename:
+  the full state of every affected surviving group route, and the retired route
+  IDs.
+type: object
+additionalProperties: false
+required:
+  - groupRoutes
+  - retiredPluginRouteIds
+properties:
+  groupRoutes:
+    type: array
+    items:
+      type: object
+      description: >-
+        A provider-reported group route (for example a vacuum map or room, a
+        lighting room or a speaker group) as carried by discovery.
+      required:
+        - pluginRouteId
+        - name
+        - pluginProfileId
+        - ontologicalTypes
+        - interfaces
+        - memberPluginRouteIds
+      properties:
+        pluginProfileId:
+          type: string
+          minLength: 1
+          description: >-
+            Stable group-route profile ID selected from the registered V2 plugin
+            declaration.
+        ontologicalTypes:
+          type: array
+          items:
+            type: string
+          description: >-
+            Actual classifications of the native group route, constrained by its
+            selected plugin profile for V2 discovery.
+        pluginRouteId:
+          type: string
+          minLength: 1
+          description: >
+            Plugin-owned stable identifier of the group route. Must be unique
+            across routes and group routes within one plugin and auth link.
+        name:
+          type: string
+          description: The name of the associated group route
+        interfaces:
+          type: array
+          items:
+            type: object
+            required:
+              - name
+            properties:
+              name:
+                type: string
+                description: The name of the interface
+              version:
+                type: string
+                description: the version of the interface
+              messages:
+                type: array
+                nullable: true
+                description: >-
+                  Supported inbound message subset for the declared interface
+                  version. An omitted or empty list declares no supported
+                  messages; null also declares none. A supplied array contains
+                  distinct canonical names for implemented messages.
+                items:
+                  type: object
+                  required:
+                    - name
+                  properties:
+                    name:
+                      type: string
+                      description: The name of the command
+                  title: ApplicationInterfaceMessage
+              attributes:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - name
+                  properties:
+                    name:
+                      type: string
+                      description: The name of the attribute
+                    value:
+                      description: >-
+                        the value of the attribute, this is an opaque resource
+                        object, so it can be any type of struct.
+                      type: object
+                      additionalProperties: true
+                  title: ApplicationInterfaceAttribute
+                description: >-
+                  Supported attribute subset. An omitted or empty list declares
+                  no supported attributes.
+              configuration:
+                type: object
+                additionalProperties: true
+                description: The configuration of the interface
+            title: RouteInterface
+        memberPluginRouteIds:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+          description: >-
+            Full current native membership; an empty array explicitly reports an
+            empty route.
+        pluginCustomMetadata:
+          type: object
+          additionalProperties: true
+          description: >-
+            Private plugin metadata returned to the plugin on dispatch, never
+            exposed as application data. A SPATIAL route can carry its geometry
+            attribute here.
+      additionalProperties: false
+      title: GroupRoute
+    description: Full current provider state of every affected surviving group route.
+  retiredPluginRouteIds:
+    type: array
+    uniqueItems: true
+    items:
+      type: string
+      minLength: 1
+    description: >-
+      Provider-native pluginRouteIds of affected group routes confirmed absent
+      after the mutation, including a delete whose target was already absent.

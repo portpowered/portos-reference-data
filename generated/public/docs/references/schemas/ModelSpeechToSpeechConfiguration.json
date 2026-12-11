@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Speech to speech (voice conversion) configuration.",
+  "required": [
+    "inputAudio",
+    "speakerReference"
+  ],
+  "properties": {
+    "inputAudio": {
+      "$ref": "/docs/references/schemas/AudioInputLimits.json"
+    },
+    "speakerReference": {
+      "$ref": "/docs/references/schemas/ModelSpeakerReference.json"
+    },
+    "voices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Preset target voices; `voice` selects one when no speaker reference is given."
+    }
+  },
+  "additionalProperties": false
+}

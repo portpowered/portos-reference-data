@@ -1,0 +1,21 @@
+{
+  "description": "Whether the player is playing, paused or stopped.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "The current playback state",
+      "enum": [
+        "PLAYING",
+        "PAUSED",
+        "STOPPED",
+        "LOADING",
+        "ERROR"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

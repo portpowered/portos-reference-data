@@ -1,4 +1,5 @@
 {
+  "description": "Set the pump's mode.",
   "type": "object",
   "properties": {
     "mode": {

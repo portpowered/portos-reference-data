@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-queue",
+  "x-name": "play-queue",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Start an ordered audio selection on the addressed playback route, possibly interrupting playback. It is a playback sequence, not a saved playlist; acceptance does not prove playback.",
+  "type": "object",
+  "properties": {
+    "mediaIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "description": "Exact playable media IDs in playback order. Repeated IDs intentionally repeat an item.",
+      "items": {
+        "$ref": "/docs/references/schemas/MediaId.json"
+      }
+    }
+  },
+  "required": [
+    "mediaIds"
+  ],
+  "additionalProperties": false
+}

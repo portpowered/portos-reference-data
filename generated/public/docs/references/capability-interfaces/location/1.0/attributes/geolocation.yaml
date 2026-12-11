@@ -1,3 +1,4 @@
+description: The geographic coordinates the device reports.
 type: object
 required:
   - coordinate

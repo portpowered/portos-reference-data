@@ -1,3 +1,4 @@
+description: The temperature the water heater is set to reach, in degrees Celsius.
 type: object
 properties:
   value:

@@ -1,4 +1,5 @@
 {
+  "description": "Mute or unmute the speaker.",
   "type": "object",
   "required": [
     "mute"

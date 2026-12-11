@@ -1,3 +1,4 @@
+description: The temperature the sensor measures, with its scale.
 type: object
 properties:
   value:

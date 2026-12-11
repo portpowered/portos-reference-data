@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Set the target temperature, or the lower and upper setpoints when the thermostat works to a range.",
   "type": "object",
   "properties": {
     "targetSetpoint": {

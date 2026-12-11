@@ -9,7 +9,9 @@
     "ADD_MEMBERS",
     "REMOVE_MEMBERS",
     "MERGE_INTO",
-    "SET_ENABLEMENT"
+    "SET_ENABLEMENT",
+    "MOVE_MEMBER",
+    "SET_GROUP_ROUTE_ENABLEMENT"
   ],
   "x-enum-varnames": [
     "EndpointGroupsManageOperationTypeCreateGroup",
@@ -18,6 +20,8 @@
     "EndpointGroupsManageOperationTypeAddMembers",
     "EndpointGroupsManageOperationTypeRemoveMembers",
     "EndpointGroupsManageOperationTypeMergeInto",
-    "EndpointGroupsManageOperationTypeSetEnablement"
+    "EndpointGroupsManageOperationTypeSetEnablement",
+    "EndpointGroupsManageOperationTypeMoveMember",
+    "EndpointGroupsManageOperationTypeSetGroupRouteEnablement"
   ]
 }

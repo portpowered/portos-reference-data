@@ -1,4 +1,5 @@
 {
+  "description": "Set the color of the device.",
   "type": "object",
   "required": [
     "color"
@@ -9,13 +10,22 @@
       "description": "A color in HSB (Hue, Saturation, Brightness) color space",
       "properties": {
         "hue": {
-          "type": "number"
+          "type": "number",
+          "description": "Hue in degrees around the color wheel: 0 red, 120 green, 240 blue.",
+          "minimum": 0,
+          "maximum": 360
         },
         "saturation": {
-          "type": "number"
+          "type": "number",
+          "description": "Saturation in percent: 0 is white, 100 is the full color.",
+          "minimum": 0,
+          "maximum": 100
         },
         "brightness": {
-          "type": "number"
+          "type": "number",
+          "description": "Brightness in percent: 0 is dark, 100 is full brightness.",
+          "minimum": 0,
+          "maximum": 100
         }
       },
       "required": [

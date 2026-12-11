@@ -23,8 +23,8 @@ messages:
         portosAccessToken:
           type: string
           description: >-
-            The access token of the authorization link representing the principala as understood by
-            port OS
+            The access token of the authorization link representing the principal as understood by
+            Port OS
         pluginAccessToken:
           type: string
           description: >-
@@ -34,9 +34,14 @@ messages:
         - portosAccessToken
         - authlinkId
   - name: authorization-update-report
-    description: null
+    description: >-
+      Report refreshed credentials for an authorization, including the new access token, refresh
+      token and expiry time.
     directionality: out
     schema:
+      description: >-
+        Report refreshed credentials for an authorization, including the new access token, refresh
+        token and expiry time.
       type: object
       additionalProperties: false
       properties:
@@ -65,9 +70,10 @@ messages:
         - accessToken
         - expiryTime
   - name: refresh-tokens
-    description: null
+    description: Ask the authorization to exchange a refresh token for a new access token.
     directionality: in
     schema:
+      description: Ask the authorization to exchange a refresh token for a new access token.
       type: object
       additionalProperties: false
       properties:

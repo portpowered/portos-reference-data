@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "Reports that a flow message was acknowledged.",
   "type": "object",
   "properties": {
     "flowId": {

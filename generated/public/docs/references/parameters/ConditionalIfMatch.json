@@ -1,0 +1,10 @@
+{
+  "name": "If-Match",
+  "in": "header",
+  "required": false,
+  "description": "Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.",
+  "schema": {
+    "$ref": "/docs/references/schemas/EntityTagCondition.json"
+  },
+  "example": "\"12\""
+}

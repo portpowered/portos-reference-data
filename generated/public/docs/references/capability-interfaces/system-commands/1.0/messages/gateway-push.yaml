@@ -1,0 +1,105 @@
+description: >-
+  Publish one canonical provider event to Port OS. The authenticated provider
+  identity governs admission.
+type: object
+additionalProperties: false
+required:
+  - event
+properties:
+  event:
+    type: object
+    description: >-
+      A provider event published to the Port OS gateway. Header and body retain
+      the canonical capability message; provider admission validates the
+      declared body. The transport accepts routing identity and the input-plugin
+      hint. The bearer identity establishes the sender; private dispatch
+      authorization is never accepted.
+    additionalProperties: false
+    required:
+      - header
+      - body
+    properties:
+      header:
+        type: object
+        required:
+          - namespace
+          - name
+          - version
+        properties:
+          namespace:
+            type: string
+            description: The namespace of the message
+          name:
+            type: string
+            description: The name of the message
+          version:
+            type: string
+            description: The version of the message
+          id:
+            type: string
+            description: Unique identifier for the message
+          correlationToken:
+            type: string
+            description: Token used for correlating related messages
+        title: MessageHeader
+      body:
+        type: object
+        description: >-
+          Body validated against the authenticated provider's declared outbound
+          capability message.
+        additionalProperties: true
+      correlationToken:
+        type: string
+      type:
+        type: string
+        description: Type of the message
+      endpoint:
+        type: object
+        description: >-
+          Endpoint identity associated with a provider event, without private
+          authorization context.
+        additionalProperties: false
+        required:
+          - id
+        properties:
+          id:
+            type: string
+            description: Endpoint associated with this provider event.
+        title: ProviderEventEndpoint
+      target:
+        type: object
+        description: >-
+          Provider routing identity resolved by gateway admission, without
+          private dispatch data.
+        additionalProperties: false
+        properties:
+          type:
+            type: string
+            enum:
+              - ENDPOINT
+              - PLUGIN
+              - GROUP
+              - FLOW
+              - CONTROL_ROUTE
+              - MCP_EVENT_BINDING
+          id:
+            type: string
+            description: Provider route identity resolved by gateway admission.
+        title: ProviderEventTarget
+      context:
+        type: object
+        description: >-
+          The provider's transport hint; sender identity and authorization come
+          from the authenticated envelope.
+        additionalProperties: false
+        properties:
+          inputPlugin:
+            type: string
+            enum:
+              - WEBSOCKET
+              - HTTP
+              - WEBSERVICE
+              - APPLE_PUSH_NOTIFICATION
+              - HOSTED_COMPUTE
+        title: ProviderEventContext
+    title: ProviderEventMessage

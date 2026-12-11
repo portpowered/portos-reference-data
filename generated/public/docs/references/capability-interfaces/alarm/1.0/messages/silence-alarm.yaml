@@ -1,2 +1,5 @@
+description: >-
+  Silence an alarm that is sounding. Requires an endpoint that can silence its
+  alarm.
 type: object
 additionalProperties: false

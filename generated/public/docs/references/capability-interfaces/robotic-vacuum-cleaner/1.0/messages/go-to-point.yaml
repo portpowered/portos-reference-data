@@ -1,0 +1,37 @@
+description: >-
+  Drive the robot to a map point by its own path planning, without cleaning.
+  Returns once travelling starts; the state is GOING_TO_POINT until arrival. Not
+  allowed under remote control.
+type: object
+properties:
+  point:
+    type: object
+    description: GeoJSON-like point
+    required:
+      - type
+      - coordinates
+    properties:
+      type:
+        type: string
+        enum:
+          - Point
+      coordinates:
+        type: array
+        description: A position as [x, y] or [x, y, z] in the frame's coordinate system
+        minItems: 2
+        maxItems: 3
+        items:
+          type: number
+    additionalProperties: false
+    title: SpatialPoint
+  relativeToGroupRouteId:
+    type: string
+    minLength: 1
+    description: >-
+      Provider group route whose frame the point uses: the same
+      relativeToGroupRouteId value the robot's spatial pose reports (for example
+      <duid>/map:0). A different frame is rejected
+required:
+  - point
+  - relativeToGroupRouteId
+additionalProperties: false

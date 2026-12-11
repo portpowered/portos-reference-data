@@ -1,0 +1,14 @@
+{
+  "description": "The lowest carbon monoxide concentration the sensor can measure.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Minimum measured value"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

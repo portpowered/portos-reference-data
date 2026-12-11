@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/remote-control",
+  "x-name": "move-response",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.",
+  "type": "object",
+  "required": [
+    "pose",
+    "distanceMetres",
+    "turnedDegrees"
+  ],
+  "properties": {
+    "pose": {
+      "$ref": "/docs/references/schemas/SpatialInterfacePoseAttribute.json"
+    },
+    "distanceMetres": {
+      "type": "number",
+      "format": "float",
+      "minimum": 0,
+      "description": "Straight-line distance in metres between the pose before the move and the pose after it. It is displacement, not path length, so a move that drives out and back reads near zero."
+    },
+    "turnedDegrees": {
+      "type": "number",
+      "format": "float",
+      "minimum": -270,
+      "maximum": 270,
+      "description": "Signed heading change in degrees in the direction the move commanded. Positive is a left (counter-clockwise) turn, negative a right turn."
+    }
+  },
+  "additionalProperties": false
+}

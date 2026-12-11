@@ -1,4 +1,5 @@
 {
+  "description": "Set the temperature the water heater should reach, in degrees Celsius.",
   "type": "object",
   "properties": {
     "temperature": {

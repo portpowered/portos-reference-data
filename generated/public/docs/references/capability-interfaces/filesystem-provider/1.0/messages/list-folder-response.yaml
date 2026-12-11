@@ -25,6 +25,17 @@ properties:
           description: File size in bytes
         extension:
           type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: >-
+            When the item was created. For photos, the date the photo was taken.
+            Omitted when the provider does not report it.
+        mimeType:
+          type: string
+          description: >-
+            Media type of the item's content, for example image/jpeg. Omitted
+            when the provider does not report it.
       required:
         - name
         - type

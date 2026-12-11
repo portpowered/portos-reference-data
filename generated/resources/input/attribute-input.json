@@ -1,0 +1,19 @@
+{
+  "description": "The input the device is using now, by name and index.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "Current input name"
+    },
+    "index": {
+      "type": "integer",
+      "description": "Current input index",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

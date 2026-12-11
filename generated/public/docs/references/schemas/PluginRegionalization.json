@@ -10,18 +10,7 @@
       "type": "string"
     },
     "endpoints": {
-      "type": "object",
-      "properties": {
-        "apiUrl": {
-          "type": "string"
-        },
-        "authorizeUrl": {
-          "type": "string"
-        },
-        "tokenUrl": {
-          "type": "string"
-        }
-      }
+      "$ref": "/docs/references/schemas/PluginRegionalizationEndpoints.json"
     }
   }
 }

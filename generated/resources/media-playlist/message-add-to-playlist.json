@@ -1,4 +1,5 @@
 {
+  "description": "Add tracks to a playlist.",
   "type": "object",
   "properties": {
     "playlistId": {

@@ -1,3 +1,6 @@
+description: >-
+  Open an application on the device. Optionally pass data for the application to
+  start with.
 type: object
 properties:
   catalogVendorId:

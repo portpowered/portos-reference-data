@@ -1,0 +1,33 @@
+{
+  "description": "The vacuum's current operational state, such as cleaning, docked or returning to its dock. It may be absent while the robot is under remote control.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.",
+      "enum": [
+        "STOPPED",
+        "RUNNING",
+        "PAUSED",
+        "ERROR",
+        "CHARGING",
+        "DOCKED",
+        "RETURNING_TO_DOCK",
+        "DOCK_MAINTENANCE",
+        "GOING_TO_POINT"
+      ]
+    },
+    "errorReason": {
+      "type": "string",
+      "description": "Plain-language reason the vacuum reports while value is ERROR, for example Robot trapped. Omitted when there is none."
+    },
+    "providerErrorCode": {
+      "type": "integer",
+      "description": "The vendor's numeric error code behind errorReason, present whenever the vacuum reports a nonzero error code, including codes without a Port OS wording."
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

@@ -1,10 +1,10 @@
 {
-  "description": "Request a still image from the camera. responseFormat chooses how the image comes back: URL (default) is a short-lived Port OS link, BASE64 is the image bytes inline.",
+  "description": "Request a still image from the camera or screen. responseFormat chooses a short-lived URL (default) or inline BASE64 bytes.",
   "type": "object",
   "properties": {
     "responseFormat": {
       "type": "string",
-      "description": "How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.",
+      "description": "How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.",
       "enum": [
         "URL",
         "BASE64"

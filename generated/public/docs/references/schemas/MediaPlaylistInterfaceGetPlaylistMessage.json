@@ -5,6 +5,8 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
+  "description": "Retrieve the contents of a playlist. Use the continuation token to read further pages.",
   "type": "object",
   "properties": {
     "playlistId": {

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "MessageHeader",
+  "description": "Identifies this capability message.",
+  "required": [
+    "namespace",
+    "name",
+    "version"
+  ],
+  "x-go-type": "MessageHeader",
+  "properties": {
+    "namespace": {
+      "type": "string",
+      "enum": [
+        "port1/systems/zero/capability-interfaces/media-player"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "enum": [
+        "next"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the message"
+    },
+    "correlationToken": {
+      "type": "string",
+      "description": "Token used for correlating related messages"
+    }
+  }
+}

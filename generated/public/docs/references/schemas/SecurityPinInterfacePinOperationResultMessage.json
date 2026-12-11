@@ -5,7 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
-  "description": "Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the requested ID. FAILED requires a safe code; other statuses forbid code. Never include credentials or raw vendor errors.",
+  "description": "Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion; FAILED carries a safe code. Never includes credentials or raw vendor errors.",
   "type": "object",
   "properties": {
     "correlationToken": {
@@ -30,6 +30,11 @@
         "PENDING",
         "APPLIED",
         "FAILED"
+      ],
+      "x-enum-varnames": [
+        "SecurityPinInterfacePinOperationResultMessageProvisioningStatusPENDING",
+        "SecurityPinInterfacePinOperationResultMessageProvisioningStatusAPPLIED",
+        "SecurityPinInterfacePinOperationResultMessageProvisioningStatusFAILED"
       ]
     },
     "code": {

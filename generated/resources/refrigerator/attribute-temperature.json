@@ -1,0 +1,22 @@
+{
+  "description": "The refrigerator compartment's temperature, in the scale the device reports (Celsius or Fahrenheit).",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Temperature in the reported scale"
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "CELSIUS",
+        "FAHRENHEIT"
+      ]
+    }
+  },
+  "required": [
+    "value",
+    "scale"
+  ],
+  "additionalProperties": false
+}

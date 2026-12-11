@@ -1,0 +1,428 @@
+name: printer
+namespace: port1/systems/zero/capability-interfaces/printer
+version: '1.0'
+description: >-
+  Printers print an image and answer with the print job. Read the route configuration for the paper
+  sizes, sides and color modes it accepts, read the job to confirm it printed, cancel it if needed,
+  and read printer-state and supplies to see why a printer stopped or what is running low.
+messages:
+  - name: cancel-job
+    description: Cancel a print job that has not finished. Pages already printed stay printed.
+    directionality: in
+    schema:
+      description: Cancel a print job that has not finished. Pages already printed stay printed.
+      type: object
+      properties:
+        jobId:
+          type: string
+          description: The printer's id for a print job, as print-document returned it.
+          minLength: 1
+          maxLength: 128
+          example: '42'
+      required:
+        - jobId
+      additionalProperties: false
+      title: PrinterInterfaceCancelJobMessage
+  - name: cancel-job-response
+    description: The print job after the cancel request; it reads CANCELED once the printer has stopped it.
+    directionality: out
+    schema:
+      description: The print job after the cancel request; it reads CANCELED once the printer has stopped it.
+      type: object
+      properties:
+        job:
+          type: object
+          description: A print job and how far it has got.
+          properties:
+            jobId:
+              type: string
+              description: The printer's id for a print job, as print-document returned it.
+              minLength: 1
+              maxLength: 128
+              example: '42'
+            state:
+              type: string
+              enum:
+                - PENDING
+                - HELD
+                - PROCESSING
+                - STOPPED
+                - CANCELED
+                - ABORTED
+                - COMPLETED
+              description: >-
+                PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for
+                the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed,
+                COMPLETED printed.
+            pagesCompleted:
+              type: integer
+              minimum: 0
+              description: Pages printed so far, when the printer reports it.
+          required:
+            - jobId
+            - state
+          additionalProperties: false
+          title: PrintJob
+      required:
+        - job
+      additionalProperties: false
+      title: PrinterInterfaceCancelJobResponseMessage
+  - name: get-job
+    description: Read a print job, for example to confirm that it completed.
+    directionality: in
+    schema:
+      description: Read a print job, for example to confirm that it completed.
+      type: object
+      properties:
+        jobId:
+          type: string
+          description: The printer's id for a print job, as print-document returned it.
+          minLength: 1
+          maxLength: 128
+          example: '42'
+      required:
+        - jobId
+      additionalProperties: false
+      title: PrinterInterfaceGetJobMessage
+  - name: get-job-response
+    description: The print job as the printer reports it now.
+    directionality: out
+    schema:
+      description: The print job as the printer reports it now.
+      type: object
+      properties:
+        job:
+          type: object
+          description: A print job and how far it has got.
+          properties:
+            jobId:
+              type: string
+              description: The printer's id for a print job, as print-document returned it.
+              minLength: 1
+              maxLength: 128
+              example: '42'
+            state:
+              type: string
+              enum:
+                - PENDING
+                - HELD
+                - PROCESSING
+                - STOPPED
+                - CANCELED
+                - ABORTED
+                - COMPLETED
+              description: >-
+                PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for
+                the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed,
+                COMPLETED printed.
+            pagesCompleted:
+              type: integer
+              minimum: 0
+              description: Pages printed so far, when the printer reports it.
+          required:
+            - jobId
+            - state
+          additionalProperties: false
+          title: PrintJob
+      required:
+        - job
+      additionalProperties: false
+      title: PrinterInterfaceGetJobResponseMessage
+  - name: print-document
+    description: >-
+      Print a document, such as an image, and answer with the new job. Never retried: after a
+      timeout without a job it may already be printing, so ask the person before printing again.
+    directionality: in
+    schema:
+      description: >-
+        Print a document, such as an image, and answer with the new job. Never retried: after a
+        timeout without a job it may already be printing, so ask the person before printing again.
+      type: object
+      properties:
+        document:
+          type: object
+          description: >-
+            A document to print: base64 `data` with `mimeType`, or an unexpired `url` this Port OS
+            host issued, such as `image.url` from generate-image. See supportedDocumentTypes for
+            accepted types.
+          oneOf:
+            - required:
+                - data
+                - mimeType
+            - required:
+                - url
+              not:
+                anyOf:
+                  - required:
+                      - data
+                  - required:
+                      - mimeType
+          properties:
+            data:
+              type: string
+              format: byte
+              minLength: 4
+              maxLength: 13981016
+              pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
+              description: >-
+                Base64 encoded document, at most 10 MiB decoded. Send with `mimeType`, and never
+                with `url`.
+              example: iVBORw0KGgo=
+            mimeType:
+              type: string
+              enum:
+                - image/jpeg
+                - image/png
+                - application/pdf
+              description: The MIME type of `data`. Omit it with `url`; the hosted media states its own type.
+              example: image/png
+            url:
+              type: string
+              minLength: 1
+              maxLength: 2048
+              description: >-
+                A Port OS image URL, valid until its `expiresAt`, such as `image.url` from
+                `image-generation/generate-image`. The image behind it must be at most 10 MiB. Send
+                it without `data` and `mimeType`.
+              example: >-
+                https://portos.example/media/image/5d0b0f5e-2c0e-4e6b-8f43-7a36f0e0a1aa.1780000000.png.0123abcd
+          additionalProperties: false
+          title: PrintableDocument
+        title:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: The job name shown in the printer queue. The default is the device's own.
+        copies:
+          type: integer
+          minimum: 1
+          maximum: 99
+          description: Number of copies. The default is 1.
+        sides:
+          type: string
+          enum:
+            - ONE_SIDED
+            - TWO_SIDED_LONG_EDGE
+            - TWO_SIDED_SHORT_EDGE
+          description: >-
+            One or two sided. Values outside the route's supportedSides are refused. The default is
+            the printer's.
+        colorMode:
+          type: string
+          enum:
+            - COLOR
+            - MONOCHROME
+          description: >-
+            Color or monochrome. Values outside the route's supportedColorModes are refused. The
+            default is the printer's.
+        media:
+          type: string
+          pattern: ^[a-z0-9]+_[a-z0-9.-]+_[0-9.]+x[0-9.]+(mm|in)$
+          maxLength: 64
+          description: >-
+            Paper size as a PWG 5101.1 media name, such as iso_a4_210x297mm. Values outside the
+            route's supportedMedia are refused. The default is the printer's.
+      required:
+        - document
+      additionalProperties: false
+      title: PrinterInterfacePrintDocumentMessage
+  - name: print-document-response
+    description: The job the printer created for the document.
+    directionality: out
+    schema:
+      description: The job the printer created for the document.
+      type: object
+      properties:
+        job:
+          type: object
+          description: A print job and how far it has got.
+          properties:
+            jobId:
+              type: string
+              description: The printer's id for a print job, as print-document returned it.
+              minLength: 1
+              maxLength: 128
+              example: '42'
+            state:
+              type: string
+              enum:
+                - PENDING
+                - HELD
+                - PROCESSING
+                - STOPPED
+                - CANCELED
+                - ABORTED
+                - COMPLETED
+              description: >-
+                PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for
+                the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed,
+                COMPLETED printed.
+            pagesCompleted:
+              type: integer
+              minimum: 0
+              description: Pages printed so far, when the printer reports it.
+          required:
+            - jobId
+            - state
+          additionalProperties: false
+          title: PrintJob
+      required:
+        - job
+      additionalProperties: false
+      title: PrinterInterfacePrintDocumentResponseMessage
+attributes:
+  - name: printer-state
+    description: >-
+      Whether the printer is ready, printing or stopped, and why it needs attention, such as an
+      empty paper tray or a paper jam.
+    schema:
+      description: >-
+        Whether the printer is ready, printing or stopped, and why it needs attention, such as an
+        empty paper tray or a paper jam.
+      type: object
+      properties:
+        value:
+          type: string
+          enum:
+            - IDLE
+            - PROCESSING
+            - STOPPED
+          description: >-
+            IDLE is ready for a job, PROCESSING is printing, STOPPED cannot print until someone acts
+            on the reasons.
+        acceptingJobs:
+          type: boolean
+          description: >-
+            Whether the printer takes new jobs now. A paused queue or an offline printer is false;
+            print-document is then refused.
+        reasons:
+          type: array
+          uniqueItems: true
+          description: Conditions that need attention. Empty when nothing does.
+          items:
+            type: string
+            enum:
+              - MEDIA_EMPTY
+              - MEDIA_LOW
+              - MEDIA_JAM
+              - MARKER_SUPPLY_EMPTY
+              - MARKER_SUPPLY_LOW
+              - MARKER_WASTE_FULL
+              - COVER_OPEN
+              - OUTPUT_AREA_FULL
+              - OFFLINE
+              - PAUSED
+              - OTHER
+      required:
+        - value
+        - acceptingJobs
+        - reasons
+      additionalProperties: false
+  - name: supplies
+    description: The ink, toner and other supplies the printer reports, with their remaining level.
+    schema:
+      description: The ink, toner and other supplies the printer reports, with their remaining level.
+      type: object
+      properties:
+        items:
+          type: array
+          maxItems: 32
+          items:
+            type: object
+            description: One ink, toner or other supply in a printer.
+            properties:
+              name:
+                type: string
+                minLength: 1
+                maxLength: 128
+                description: The supply's name as the printer reports it, such as Black Toner.
+              type:
+                type: string
+                enum:
+                  - INK
+                  - TONER
+                  - DRUM
+                  - WASTE
+                  - RIBBON
+                  - OTHER
+                description: >-
+                  What kind of supply it is. WASTE is a waste ink or toner container, which fills up
+                  rather than runs out.
+              color:
+                type: string
+                pattern: ^#[0-9A-Fa-f]{6}$
+                description: >-
+                  The colorant as an RGB hex value in the form #RRGGBB. Absent for a supply without
+                  a color.
+              levelPercent:
+                type: integer
+                minimum: 0
+                maximum: 100
+                description: >-
+                  Remaining level in percent (for WASTE, how full it is). Absent when the printer
+                  does not report a level.
+            required:
+              - name
+              - type
+            additionalProperties: false
+            title: PrinterSupply
+      required:
+        - items
+      additionalProperties: false
+configuration:
+  description: >-
+    Printers print an image and answer with the print job. Read the route configuration for the
+    paper sizes, sides and color modes it accepts, read the job to confirm it printed, cancel it if
+    needed, and read printer-state and supplies to see why a printer stopped or what is running low.
+  type: object
+  properties:
+    supportedDocumentTypes:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      description: The document MIME types this printer prints, such as image/jpeg and image/png.
+      items:
+        type: string
+        enum:
+          - image/jpeg
+          - image/png
+          - application/pdf
+    supportedSides:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      description: The sides values this printer accepts. A printer without duplex lists only ONE_SIDED.
+      items:
+        type: string
+        enum:
+          - ONE_SIDED
+          - TWO_SIDED_LONG_EDGE
+          - TWO_SIDED_SHORT_EDGE
+    supportedColorModes:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      description: The colorMode values this printer accepts. A monochrome printer lists only MONOCHROME.
+      items:
+        type: string
+        enum:
+          - COLOR
+          - MONOCHROME
+    supportedMedia:
+      type: array
+      minItems: 1
+      maxItems: 64
+      uniqueItems: true
+      description: >-
+        The paper sizes loaded or selectable on this printer, as PWG 5101.1 self-describing media
+        names such as iso_a4_210x297mm or na_letter_8.5x11in.
+      items:
+        type: string
+        pattern: ^[a-z0-9]+_[a-z0-9.-]+_[0-9.]+x[0-9.]+(mm|in)$
+        maxLength: 64
+  additionalProperties: false
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

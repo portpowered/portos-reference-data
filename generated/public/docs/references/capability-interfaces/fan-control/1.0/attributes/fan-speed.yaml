@@ -1,3 +1,4 @@
+description: The fan speed, as a percentage from 0 to 100.
 type: object
 properties:
   value:

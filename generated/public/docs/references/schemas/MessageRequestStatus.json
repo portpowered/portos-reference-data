@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "QUEUED",
+    "IN_PROGRESS",
+    "SUCCEEDED",
+    "PARTIALLY_SUCCEEDED",
+    "FAILED"
+  ]
+}

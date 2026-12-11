@@ -1,3 +1,4 @@
+description: Whether the player is playing, paused or stopped.
 type: object
 properties:
   value:

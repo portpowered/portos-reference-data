@@ -1,4 +1,5 @@
 {
+  "description": "Set the speaker volume to a specific value.",
   "type": "object",
   "required": [
     "volume"

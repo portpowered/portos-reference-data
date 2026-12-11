@@ -1,0 +1,11 @@
+{
+  "name": "Prefer",
+  "in": "header",
+  "required": false,
+  "description": "RFC 7240 `wait=<seconds>` preference, hold the request open until the resource changes from the `If-None-Match` entity tag, or until the wait elapses (then 304). The server caps the wait at 30 seconds and reports the granted value in `Preference-Applied`. Without `If-None-Match` the preference is ignored and the current representation returns at once. A malformed `wait` value returns 400.\n",
+  "schema": {
+    "type": "string",
+    "pattern": "^wait=[0-9]+$"
+  },
+  "example": "wait=30"
+}

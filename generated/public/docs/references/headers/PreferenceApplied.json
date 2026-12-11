@@ -1,0 +1,7 @@
+{
+  "description": "RFC 7240 acknowledgement `wait=<seconds>` returned only when the server honoured the `wait` request preference. The value is the wait actually granted, after the server cap, so it can be lower than the requested value.\n",
+  "schema": {
+    "type": "string",
+    "example": "wait=30"
+  }
+}

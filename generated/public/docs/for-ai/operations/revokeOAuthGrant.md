@@ -38,15 +38,7 @@ post:
     content:
       application/x-www-form-urlencoded:
         schema:
-          type: object
-          required:
-            - token
-            - client_id
-          properties:
-            token:
-              type: string
-            client_id:
-              type: string
+          $ref: /docs/references/schemas/RevokeTokenRequest.json
         example:
           token: port1/principals/example
           client_id: dcr_example
@@ -61,6 +53,6 @@ post:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [RevokeTokenRequest.json](/docs/references/schemas/RevokeTokenRequest.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

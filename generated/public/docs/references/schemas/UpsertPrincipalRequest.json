@@ -1,12 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
+  "additionalProperties": false,
   "required": [
-    "items"
+    "item"
   ],
   "properties": {
     "item": {
-      "$ref": "/docs/references/schemas/Principal.json"
+      "$ref": "/docs/references/schemas/PrincipalInput.json"
     }
   }
 }

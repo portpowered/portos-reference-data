@@ -1,8 +1,13 @@
+description: >-
+  Move the covering to a lift position, in hundredths of a percent where 10000
+  is 100%.
 type: object
 properties:
   liftPercent100thsValue:
     type: integer
-    description: Lift position in percent (0-10000, where 10000 = 100%)
+    description: >-
+      Lift position as percent open (0-10000, where 0 = fully closed and 10000 =
+      fully open)
     minimum: 0
     maximum: 10000
 required:

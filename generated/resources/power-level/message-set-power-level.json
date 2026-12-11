@@ -1,4 +1,5 @@
 {
+  "description": "Set the power level to a specific value.",
   "type": "object",
   "required": [
     "powerLevel"

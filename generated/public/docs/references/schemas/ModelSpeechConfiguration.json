@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Text to speech configuration.",
+  "properties": {
+    "voices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Voices the model offers."
+    },
+    "defaultVoice": {
+      "type": "string",
+      "description": "The voice the vendor uses when `voice` is omitted, when the vendor documents one."
+    },
+    "customVoicesAccepted": {
+      "type": "boolean",
+      "description": "True when `voice` also accepts a voice name that is not in `voices`."
+    },
+    "soundTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emotion or sound tags the model documents, written as they appear inline in the text, such as [whispering]. Documented examples, not a filter."
+    },
+    "supportsStyleInstructions": {
+      "type": "boolean",
+      "description": "True when `styleInstructions` steers the delivery."
+    }
+  },
+  "additionalProperties": false
+}

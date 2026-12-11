@@ -1,4 +1,5 @@
 {
+  "description": "Open content on the device from a URL.",
   "type": "object",
   "properties": {
     "contentUrl": {

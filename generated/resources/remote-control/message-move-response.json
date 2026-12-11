@@ -1,0 +1,89 @@
+{
+  "description": "Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.",
+  "type": "object",
+  "required": [
+    "pose",
+    "distanceMetres",
+    "turnedDegrees"
+  ],
+  "properties": {
+    "pose": {
+      "description": "Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted when unknown.",
+      "type": "object",
+      "required": [
+        "point",
+        "relativeToGroupRouteId",
+        "observedAt"
+      ],
+      "properties": {
+        "point": {
+          "type": "object",
+          "description": "GeoJSON-like point",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "A position as [x, y] or [x, y, z] in the frame's coordinate system",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "title": "SpatialPoint"
+        },
+        "heading": {
+          "type": "number",
+          "format": "float",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Direction the device faces in degrees from 0 to 360. 0 is the frame's positive x axis and the angle grows counter-clockwise. Omitted when unknown, such as when docked."
+        },
+        "relativeToGroupRouteId": {
+          "type": "string",
+          "description": "Provider group route whose coordinate system the point uses. Poses and geometries with equal values share a frame; different values must not be compared."
+        },
+        "containedInRoomGroupId": {
+          "type": "string",
+          "description": "Id of the room group that contains point, the same id group_query returns. Omitted when the point is in no mapped room or the caller cannot read the room group."
+        },
+        "containedInRoomGroupRouteId": {
+          "type": "string",
+          "description": "Provider to host only: the provider's route id of the containing room. The host replaces it with containedInRoomGroupId, so callers never receive it."
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the provider observed this pose"
+        }
+      },
+      "additionalProperties": false,
+      "title": "SpatialInterfacePoseAttribute"
+    },
+    "distanceMetres": {
+      "type": "number",
+      "format": "float",
+      "minimum": 0,
+      "description": "Straight-line distance in metres between the pose before the move and the pose after it. It is displacement, not path length, so a move that drives out and back reads near zero."
+    },
+    "turnedDegrees": {
+      "type": "number",
+      "format": "float",
+      "minimum": -270,
+      "maximum": 270,
+      "description": "Signed heading change in degrees in the direction the move commanded. Positive is a left (counter-clockwise) turn, negative a right turn."
+    }
+  },
+  "additionalProperties": false
+}

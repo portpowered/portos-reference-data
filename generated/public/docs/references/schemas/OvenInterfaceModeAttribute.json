@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/oven",
+  "x-name": "mode",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The cooking mode the oven is in. Mode names are the provider's own, for example Bake or Broil.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

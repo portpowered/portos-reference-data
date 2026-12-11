@@ -1,3 +1,4 @@
+description: Whether Port OS can currently reach the device (OK or UNREACHABLE).
 type: object
 properties:
   value:

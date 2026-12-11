@@ -33,6 +33,9 @@
     },
     "repairReason": {
       "$ref": "/docs/references/schemas/AuthLinkRepairReason.json"
+    },
+    "credentialRejection": {
+      "$ref": "/docs/references/schemas/AuthLinkCredentialRejection.json"
     }
   }
 }

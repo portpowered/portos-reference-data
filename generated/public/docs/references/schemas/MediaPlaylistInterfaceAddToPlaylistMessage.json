@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Add tracks to a playlist.",
   "type": "object",
   "properties": {
     "playlistId": {

@@ -1,0 +1,19 @@
+{
+  "description": "Whether the security panel is armed away, armed stay, armed night or disarmed.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "ARMED_AWAY",
+        "ARMED_STAY",
+        "ARMED_NIGHT",
+        "DISARMED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

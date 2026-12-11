@@ -1,0 +1,8 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "The printer's id for a print job, as print-document returned it.",
+  "minLength": 1,
+  "maxLength": 128,
+  "example": "42"
+}

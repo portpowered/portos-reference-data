@@ -1,7 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Request payload for synchronizing plugin routes, group routes and their relationships with the system. When a route in this payload includes `id`, that value is advisory for synchronization and is not the stable identifier to assert after enumeration unless a specific implementation documents preservation. Newly persisted synchronized routes can receive backend-generated, owner-scoped Port OS route IDs; use each route's `associatedPluginRouteId` to match the stable plugin-owned or fixture route identity. Omitted group routes and relationships are not deletion instructions. Every reference must resolve to committed data or to an item in the same request.\n",
+  "additionalProperties": false,
+  "description": "Provider observations of routes, group routes and their relationships. New routes omit id and receive server-assigned identifiers. A supplied id must name an existing authorized route; an unknown id returns 404. Reported observations cannot replace the customer's writable route document. Match routes across reports by associatedPluginRouteId. Omitted group routes and relationships are not deletion instructions. References must resolve to committed data or to another item of the same report.\n",
   "required": [
     "routes"
   ],
@@ -19,7 +20,7 @@
       "items": {
         "$ref": "/docs/references/schemas/ProviderDiscoveredRoute.json"
       },
-      "description": "List of routes to synchronize. Route `id` values supplied here are not the stable plugin capability lookup surface after synchronization; match enumerated routes by `associatedPluginRouteId`.\n"
+      "description": "Routes to reconcile as one atomic report. Omit id for a new resource; use associatedPluginRouteId for the stable plugin-native identity.\n"
     },
     "groupRoutes": {
       "type": "array",
@@ -33,7 +34,7 @@
       "items": {
         "$ref": "/docs/references/schemas/PluginDiscoveryRelationship.json"
       },
-      "description": "Typed relationships between the reported routes and group routes."
+      "description": "Typed relationships between the reported routes and group routes. MEMBER_OF is an output projection and cannot be submitted here, including native route-to-group-route edges. Report native membership through groupRoutes[].memberPluginRouteIds; customer membership intent is changed through the group management APIs."
     }
   }
 }

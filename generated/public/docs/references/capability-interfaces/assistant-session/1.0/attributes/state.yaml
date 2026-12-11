@@ -1,0 +1,16 @@
+description: >-
+  What the device's assistant is doing. MUTED means the microphone privacy latch
+  is set; it outranks every other state and no session can start.
+type: object
+properties:
+  value:
+    type: string
+    enum:
+      - IDLE
+      - LISTENING
+      - THINKING
+      - SPEAKING
+      - MUTED
+required:
+  - value
+additionalProperties: false

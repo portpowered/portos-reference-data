@@ -1,0 +1,14 @@
+{
+  "description": "The highest carbon dioxide concentration the sensor can measure.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "description": "Maximum measured value"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

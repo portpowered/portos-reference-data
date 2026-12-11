@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "One component a TV can render, with the JSON Schema of the properties it accepts and how the TV renders it.",
+  "required": [
+    "name",
+    "properties",
+    "rendering"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The A2UI component name, for example `Text` or `Timer`."
+    },
+    "properties": {
+      "type": "object",
+      "description": "JSON Schema (draft 2020-12) of the component object as the TV accepts it, including `id` and `component`.",
+      "additionalProperties": true
+    },
+    "rendering": {
+      "type": "string",
+      "description": "How the TV renders the component, including which Port OS design tokens it uses."
+    }
+  },
+  "additionalProperties": false
+}

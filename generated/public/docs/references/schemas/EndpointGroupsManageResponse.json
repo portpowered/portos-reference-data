@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Atomic batch envelope. `errors` is empty if and only if the batch committed. On failure `results` is empty and `errors` lists every failing operation; nothing is written and no events are emitted. Items correlate by `requestId`, never by position.\n",
+  "description": "Evaluated batch envelope. COMMITTED and PARTIALLY_SUCCEEDED save all customer operations; PARTIALLY_SUCCEEDED includes at least one PARTIALLY_APPLIED fallback. FAILED saves no rejected customer intent, but retains valid provider truth and the terminal failed receipt after any provider attempt. Failed results list attempted operations as NOT_APPLIED without group etags; errors contains one item per failing operation. Items correlate by requestId, never position.",
   "additionalProperties": false,
   "required": [
     "status",

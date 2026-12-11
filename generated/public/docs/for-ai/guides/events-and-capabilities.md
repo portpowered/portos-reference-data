@@ -28,19 +28,20 @@ A message has a header identifying its capability namespace and message name, an
 {
   "header": {
     "namespace": "port1/systems/zero/capability-interfaces/power",
-    "name": "turn-on"
+    "name": "turn-on",
+    "version": "1.0"
   },
   "body": {}
 }
 ```
 
-Use the [send-message operation](/docs/for-ai/operations/sendMessage.md) for the enclosing request and target format. Choose the full endpoint ID returned by discovery. Dispatch only a supported message to an endpoint you intend to operate.
+Use the [message-request operation](/docs/for-ai/operations/upsertMessageRequest.md) for the enclosing request and target format. Choose the full endpoint ID returned by discovery. Dispatch only a supported message to an endpoint you intend to operate.
 
 ## Read attributes and events
 
 Attributes describe observations, such as the power capability's `power` attribute with a value of `ON` or `OFF`. They differ from command messages: accepting `turn-on` does not prove that the endpoint is on. Read the endpoint's reported attributes after dispatch when the connection supports observation.
 
-Events communicate changes through the event transport supported by your client. An incoming command asks an endpoint to act; an outgoing capability message reports an event. Match namespace, version, name and schema when interpreting an event. See [MCP setup](/docs/for-ai/guides/connect-agent.md) and [the API guide](/docs/for-ai/guides/using-the-api.md) for client and transport details.
+Events communicate changes through the event transport supported by your client. An incoming command asks an endpoint to act; an outgoing capability message reports an event. Match namespace, version, name and schema when interpreting an event. See [REST or MCP transport](/docs/for-ai/guides/oauth-discovery.md) and [the API guide](/docs/for-ai/guides/using-the-api.md) for client and transport details.
 
 When a current power observation is unavailable, offer explicit On and Off commands that the endpoint supports rather than inventing a current state. This also applies when a connection normally reports state but a read fails. When power is known, use that observation for the toggle. Keep pending actions, command acceptance and confirmed observations separate; an accepted command with missing readback remains unconfirmed.
 

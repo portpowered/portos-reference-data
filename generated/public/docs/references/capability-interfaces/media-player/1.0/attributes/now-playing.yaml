@@ -13,26 +13,66 @@ properties:
     example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
     pattern: >-
       ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
-    description: >
-      Exact provider resource identity. The canonical form is
-      portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id,
-      with no URI version. Spotify emits audio track, playlist, album, artist,
-      show and episode identities. The prior authority remains readable. YouTube
-      and YouTube Music share provider youtube, with video/video and
-      video/channel resource kinds. Copy an ID returned by search or library
-      discovery; do not send a search phrase as an ID. See
-      https://portoperatingsystem.com/docs/media.
+    description: >-
+      Exact provider resource identity,
+      portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+      Copy it from search or library discovery; never send a search phrase.
   contextMediaId:
     $ref: '#/properties/mediaId'
   name:
     type: string
+  provider:
+    description: >-
+      Media service holding the active session, when the route can name it.
+      Omitted when the app is not a known service; use appId then.
+    allOf:
+      - type: string
+        description: >-
+          Media service identifier. A provider enum value does not imply that
+          every endpoint supports that service; use the endpoint's advertised
+          provider lists.
+        enum:
+          - SPOTIFY
+          - AMAZON_MUSIC
+          - APPLE_MUSIC
+          - AUDIBLE
+          - TUNE_IN
+          - PANDORA
+          - IHEART_RADIO
+          - SIRIUSXM
+          - DEEZER
+          - TIDAL
+          - YOUTUBE
+          - NETFLIX
+          - PRIME_VIDEO
+          - DAILYMOTION
+  appId:
+    type: string
+    minLength: 1
+    description: >-
+      Device-native identifier of the app that holds the session, such as an
+      Android package name (com.google.android.youtube.tv). Opaque; compare for
+      equality only.
   positionMs:
     description: >-
-      Provider-observed position within the current media item in milliseconds.
-      Omitted when unknown. Compare fresh observations with media identity and
-      playback state; a track transition does not prove continuity.
+      Provider-observed position within the current media item, in milliseconds.
+      Omitted when unknown.
     type: integer
     minimum: 0
+  queuePosition:
+    description: >-
+      1-based position of the current item in the session's queue, such as the
+      image a show-images slideshow shows. Omitted when the session has no queue
+      the route can read.
+    type: integer
+    minimum: 1
+  queueLength:
+    description: >-
+      Number of items in the session's queue, such as the images of a
+      show-images slideshow. Omitted when the session has no queue the route can
+      read.
+    type: integer
+    minimum: 1
 required:
   - active
 additionalProperties: false

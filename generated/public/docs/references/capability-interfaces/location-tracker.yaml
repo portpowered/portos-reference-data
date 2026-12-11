@@ -6,15 +6,17 @@ description: >-
   connected item.
 messages:
   - name: start-locator
-    description: null
+    description: Start the tracker's locator signal so you can find it.
     directionality: in
     schema:
+      description: Start the tracker's locator signal so you can find it.
       type: object
       additionalProperties: false
 attributes:
   - name: locator-signal
-    description: null
+    description: Whether the tracker's locator signal, such as a beep or light, is on or off.
     schema:
+      description: Whether the tracker's locator signal, such as a beep or light, is on or off.
       type: object
       properties:
         value:

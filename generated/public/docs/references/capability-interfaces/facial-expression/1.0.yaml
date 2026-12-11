@@ -1,0 +1,101 @@
+name: facial-expression
+namespace: port1/systems/zero/capability-interfaces/facial-expression
+version: '1.0'
+description: The expressions this device's face can show. The host refuses an expression this list omits.
+messages:
+  - name: show-expression
+    description: >-
+      Show an expression on the device's animated face, such as HAPPY or THINKING. The device
+      answers with the expression it now shows.
+    directionality: in
+    schema:
+      description: >-
+        Show an expression on the device's animated face, such as HAPPY or THINKING. The device
+        answers with the expression it now shows.
+      type: object
+      properties:
+        expression:
+          type: string
+          enum:
+            - NEUTRAL
+            - HAPPY
+            - SAD
+            - ANGRY
+            - SURPRISED
+            - LAUGHING
+            - LOVE
+            - CONFUSED
+            - SLEEPY
+            - WINK
+            - THINKING
+          description: The expression to show. Values outside the route's supportedExpressions are refused.
+        durationMs:
+          type: integer
+          minimum: 500
+          maximum: 8000
+          default: 4000
+          description: >-
+            How long to show it, in milliseconds, before the face returns to its normal state. Faces
+            are brief: 4000 when omitted. NEUTRAL ends the current expression early.
+      required:
+        - expression
+      additionalProperties: false
+      title: FacialExpressionInterfaceShowExpressionMessage
+attributes:
+  - name: expression
+    description: The expression the device's face shows now.
+    schema:
+      description: The expression the device's face shows now.
+      type: object
+      properties:
+        value:
+          type: string
+          enum:
+            - NEUTRAL
+            - HAPPY
+            - SAD
+            - ANGRY
+            - SURPRISED
+            - LAUGHING
+            - LOVE
+            - CONFUSED
+            - SLEEPY
+            - WINK
+            - THINKING
+          description: >-
+            The expression on the face. NEUTRAL when none is being shown, for example once the last
+            one's duration ended.
+      required:
+        - value
+      additionalProperties: false
+configuration:
+  description: The expressions this device's face can show. The host refuses an expression this list omits.
+  type: object
+  required:
+    - supportedExpressions
+  properties:
+    supportedExpressions:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      description: The expression values show-expression accepts on this device.
+      items:
+        type: string
+        enum:
+          - NEUTRAL
+          - HAPPY
+          - SAD
+          - ANGRY
+          - SURPRISED
+          - LAUGHING
+          - LOVE
+          - CONFUSED
+          - SLEEPY
+          - WINK
+          - THINKING
+  additionalProperties: false
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

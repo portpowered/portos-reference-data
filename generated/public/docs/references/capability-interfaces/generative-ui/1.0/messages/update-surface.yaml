@@ -1,0 +1,130 @@
+externalDocs:
+  description: A2UI component reference
+  url: https://a2ui.org/reference/components/
+description: >-
+  Change the surface on screen in place, adding or replacing components by id or
+  setting data-model values. Send small updates.
+type: object
+required:
+  - surfaceId
+  - a2ui
+properties:
+  surfaceId:
+    type: string
+    minLength: 1
+    maxLength: 128
+    pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]*$
+    description: The surface to change.
+  a2ui:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      description: >-
+        One A2UI v1.0 server-to-client message: `version` and exactly one of
+        `createSurface`, `updateComponents` or `updateDataModel`. Use
+        close-surface instead of `deleteSurface`.
+      required:
+        - version
+      properties:
+        version:
+          type: string
+          enum:
+            - '1.0'
+        createSurface:
+          type: object
+          description: >-
+            Creates the surface. `catalogId` is one of the catalogs the route
+            lists in its `catalogIds` configuration. `components` must define
+            `root`.
+          required:
+            - surfaceId
+            - catalogId
+          properties:
+            surfaceId:
+              type: string
+            catalogId:
+              type: string
+              minLength: 1
+              description: >-
+                The catalog the surface's components come from, one the route
+                lists in its `catalogIds` configuration.
+            components:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                description: >-
+                  One A2UI component in the flat v1.0 form: `id`, a `component`
+                  the route lists in `supportedComponents`, and its properties.
+                  get-components returns each component's property schema.
+                required:
+                  - id
+                  - component
+                properties:
+                  id:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      The component's id, unique on the surface. The root
+                      component is `root`; containers name children by id.
+                  component:
+                    type: string
+                    minLength: 1
+                    description: The component name, for example `Text` or `Column`.
+                additionalProperties: true
+                title: GenerativeUiComponent
+            dataModel:
+              type: object
+              description: >-
+                The initial data model. Components read it with @path bindings,
+                for example {"@path": "/pointer"}.
+              additionalProperties: true
+          additionalProperties: false
+          title: GenerativeUiCreateSurface
+        updateComponents:
+          type: object
+          description: >-
+            Adds or replaces components by id. A component whose id already
+            exists is replaced whole.
+          required:
+            - surfaceId
+            - components
+          properties:
+            surfaceId:
+              type: string
+            components:
+              type: array
+              minItems: 1
+              items:
+                $ref: >-
+                  #/properties/a2ui/items/properties/createSurface/properties/components/items
+          additionalProperties: false
+          title: GenerativeUiUpdateComponents
+        updateDataModel:
+          type: object
+          description: >-
+            Sets the value at `path` in the data model (the whole model when
+            `path` is omitted or `/`). `value` is required, as in A2UI v1.0; an
+            explicit null deletes the key at `path`.
+          required:
+            - surfaceId
+            - value
+          properties:
+            surfaceId:
+              type: string
+            path:
+              type: string
+              description: A JSON Pointer such as `/timer/label`.
+            value:
+              description: >-
+                Any JSON value. Required; an explicit null deletes the entry at
+                the path.
+          additionalProperties: false
+          title: GenerativeUiUpdateDataModel
+      additionalProperties: false
+      title: GenerativeUiA2uiMessage
+    description: >-
+      A2UI v1.0 `updateComponents` and `updateDataModel` messages for the
+      surface.
+additionalProperties: false

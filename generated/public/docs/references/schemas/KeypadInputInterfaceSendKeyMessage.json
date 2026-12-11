@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Send a key press to the device, as a remote control would.",
   "type": "object",
   "properties": {
     "keyCode": {
@@ -53,7 +54,8 @@
         "SLEEP",
         "WAKE"
       ],
-      "description": "Key code to send"
+      "x-configured-subset": "supportedKeys",
+      "description": "Key code to send. The route configuration supportedKeys lists the keys this device accepts; any other key is refused before dispatch."
     }
   },
   "required": [

@@ -1,15 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "One attribute value reported for one group route of an endpoint group. A group's state is the set of its group routes' values; values from different providers are never aggregated, so each entry names the group route and the provider that reported it.\n",
+  "description": "One attribute value reported for one group route of an endpoint group. A group's state is the set of its group routes' values; values from different providers are never aggregated, so each entry names the group route and the provider that reported it. When a forced read reaches the provider and the provider answers without a value for a declared attribute, the entry carries no `value` and an `error` with code `PROVIDER_NO_STATE` instead of being omitted.\n",
   "required": [
     "groupRouteId",
     "pluginId",
     "provider",
     "namespace",
     "name",
-    "version",
-    "value"
+    "version"
   ],
   "properties": {
     "groupRouteId": {
@@ -44,7 +43,10 @@
     "value": {
       "type": "object",
       "additionalProperties": true,
-      "description": "The attribute value payload, structure depends on the attribute schema"
+      "description": "The attribute value payload, structure depends on the attribute schema. Omitted when `error` is present."
+    },
+    "error": {
+      "$ref": "/docs/references/schemas/Error.json"
     },
     "sampledAt": {
       "type": "string",

@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Restart the current item from the beginning.",
   "type": "object",
   "additionalProperties": false
 }

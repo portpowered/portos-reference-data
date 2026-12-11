@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CameraInterfaceStepPtzMessage",
+  "x-namespace": "port1/systems/zero/capability-interfaces/camera",
+  "x-name": "step-ptz",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Turn the camera left, right, up or down in an active camera session by one step or about the given degrees. Answers with a ptz-position message. It does not select an absolute position or zoom.",
+  "type": "object",
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "ID of the caller's active RTC session on this endpoint."
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "LEFT",
+        "RIGHT",
+        "UP",
+        "DOWN"
+      ]
+    },
+    "degrees": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 360,
+      "description": "About how far to turn, in degrees. Without it the camera turns one step. 360 turns the camera to the end of its range in that direction."
+    }
+  },
+  "required": [
+    "sessionId",
+    "direction"
+  ],
+  "additionalProperties": false
+}

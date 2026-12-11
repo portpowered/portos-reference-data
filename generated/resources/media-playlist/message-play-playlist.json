@@ -1,4 +1,5 @@
 {
+  "description": "Play a playlist, optionally on a specific endpoint.",
   "type": "object",
   "properties": {
     "playlistId": {

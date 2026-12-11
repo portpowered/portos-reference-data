@@ -1,4 +1,5 @@
 {
+  "description": "Resume a paused flow, optionally from a checkpoint.",
   "type": "object",
   "properties": {
     "flowId": {

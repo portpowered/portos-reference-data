@@ -6,9 +6,10 @@ description: >-
   or let an assistant choose a new color.
 messages:
   - name: set-color
-    description: null
+    description: Set the color of the device.
     directionality: in
     schema:
+      description: Set the color of the device.
       type: object
       required:
         - color
@@ -19,10 +20,19 @@ messages:
           properties:
             hue:
               type: number
+              description: 'Hue in degrees around the color wheel: 0 red, 120 green, 240 blue.'
+              minimum: 0
+              maximum: 360
             saturation:
               type: number
+              description: 'Saturation in percent: 0 is white, 100 is the full color.'
+              minimum: 0
+              maximum: 100
             brightness:
               type: number
+              description: 'Brightness in percent: 0 is dark, 100 is full brightness.'
+              minimum: 0
+              maximum: 100
           required:
             - hue
             - saturation
@@ -31,8 +41,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: color
-    description: null
+    description: The color the device is showing.
     schema:
+      description: The color the device is showing.
       type: object
       properties:
         color:
@@ -41,10 +52,19 @@ attributes:
           properties:
             hue:
               type: number
+              description: 'Hue in degrees around the color wheel: 0 red, 120 green, 240 blue.'
+              minimum: 0
+              maximum: 360
             saturation:
               type: number
+              description: 'Saturation in percent: 0 is white, 100 is the full color.'
+              minimum: 0
+              maximum: 100
             brightness:
               type: number
+              description: 'Brightness in percent: 0 is dark, 100 is full brightness.'
+              minimum: 0
+              maximum: 100
           required:
             - hue
             - saturation

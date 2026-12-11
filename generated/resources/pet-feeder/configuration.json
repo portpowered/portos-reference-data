@@ -1,1 +1,21 @@
-null
+{
+  "type": "object",
+  "properties": {
+    "supportedUnits": {
+      "type": "array",
+      "description": "Units trigger-feed accepts on this feeder. Omitted means every unit.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PORTIONS",
+          "CUPS",
+          "GRAMS",
+          "POUNDS",
+          "OUNCES"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pet feeders accept a command to trigger a feed. Use the command to start a feeding action from an interface or automation."
+}

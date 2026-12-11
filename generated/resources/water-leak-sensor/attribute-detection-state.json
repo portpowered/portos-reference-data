@@ -1,0 +1,17 @@
+{
+  "description": "The sensor's water-leak alarm state. DETECTED means the alarm is active. Missing, stale or unreachable readings do not show that an area is dry.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

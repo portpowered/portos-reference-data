@@ -88,8 +88,10 @@ get:
         Asks each provider for fresh values of the group routes before the response is returned.
         Only applied when `expand` includes `interfaces.attributes`. Absent, invalid or `false`
         values return the stored values. A forced read includes only attributes refreshed by that
-        request. If any provider fails, the request returns `500 DEEP_QUERY_FAILED` instead of
-        presenting stored values as fresh.
+        request. If a provider cannot be reached or rejects the request, the request returns `500
+        DEEP_QUERY_FAILED` instead of presenting stored values as fresh. If a provider answers but
+        gives no value for a declared attribute, that attribute is returned without a `value` and
+        with an `error` whose code is `PROVIDER_NO_STATE`; the request still succeeds.
       required: false
       schema:
         type: boolean
@@ -109,8 +111,8 @@ get:
           example:
             id: port1/principals/example/endpoint-groups/living-room
             name:
-              type: LIGHT
-              value: port1/principals/example
+              type: PLAIN
+              value: Living room
             ownerId: port1/principals/example
             interfaces: []
             etag: '"12"'

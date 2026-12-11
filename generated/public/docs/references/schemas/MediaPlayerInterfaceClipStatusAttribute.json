@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-player",
+  "x-name": "clip-status",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Latest vendor observation for the latest clip attempt on the physical player, separate from group playback. Unavailable when missing or expired; completion is never inferred.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "$ref": "/docs/references/schemas/MediaClipObservation.json"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

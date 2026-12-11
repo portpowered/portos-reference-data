@@ -1,10 +1,21 @@
-description: Download file.
+description: >-
+  Download file. For photos, set variant to MEDIUM to get a screen-sized copy
+  instead of the full-size original.
 type: object
 properties:
   fileId:
     type: string
     minLength: 1
     description: Provider identifier for the file.
+  variant:
+    type: string
+    enum:
+      - ORIGINAL
+      - MEDIUM
+    default: ORIGINAL
+    description: >-
+      Which rendition to return. MEDIUM is a screen-sized JPEG of a photo; a
+      provider without one rejects it instead of returning the original.
 required:
   - fileId
 additionalProperties: false

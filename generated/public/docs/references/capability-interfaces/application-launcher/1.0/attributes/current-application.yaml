@@ -1,3 +1,6 @@
+description: >-
+  The application that is open on the device now, identified by its catalog
+  vendor and application ID.
 type: object
 properties:
   catalogVendorId:

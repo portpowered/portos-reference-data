@@ -14,15 +14,21 @@ messages:
       additionalProperties: false
       title: AlarmInterfaceRingAlarmMessage
   - name: silence-alarm
-    description: null
+    description: Silence an alarm that is sounding. Requires an endpoint that can silence its alarm.
     directionality: in
     schema:
+      description: Silence an alarm that is sounding. Requires an endpoint that can silence its alarm.
       type: object
       additionalProperties: false
   - name: test-alarm
-    description: null
+    description: >-
+      Run the alarm self-test so you can confirm the siren works. Requires an endpoint that supports
+      alarm testing.
     directionality: in
     schema:
+      description: >-
+        Run the alarm self-test so you can confirm the siren works. Requires an endpoint that
+        supports alarm testing.
       type: object
       additionalProperties: false
 attributes:

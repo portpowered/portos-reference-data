@@ -5,6 +5,8 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
+  "description": "Ask the device to report its current air quality reading.",
   "type": "object",
   "additionalProperties": false
 }

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "The route of the device's auth link that the message is about.",
+  "required": [
+    "type",
+    "value"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "ROUTE"
+      ],
+      "x-enum-varnames": [
+        "PushMessageTargetRoute"
+      ]
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "description": "The device's route id, as registered at pairing."
+    }
+  }
+}

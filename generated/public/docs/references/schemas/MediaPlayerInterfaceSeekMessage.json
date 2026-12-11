@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Jump to a position in the current item, in milliseconds.",
   "type": "object",
   "properties": {
     "positionMilliseconds": {

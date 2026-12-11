@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-viewer",
+  "x-name": "view-session-with-offer",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Plays a live WebRTC session full screen from a full SDP offer and answers with viewing-answer-generated. The offer sets\ndirections; a new view replaces the playing one. See the screens skill.",
+  "type": "object",
+  "required": [
+    "viewId",
+    "offer"
+  ],
+  "properties": {
+    "viewId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The caller's id for this view; stop-viewing and viewing-ended name it."
+    },
+    "offer": {
+      "$ref": "/docs/references/schemas/RtcOffer.json"
+    },
+    "sessionLease": {
+      "$ref": "/docs/references/schemas/RtcSessionLease.json"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Shown over the video for a few seconds when it starts, such as the camera's name."
+    },
+    "maxDuration": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Longest the view plays, in seconds."
+    }
+  },
+  "additionalProperties": false
+}

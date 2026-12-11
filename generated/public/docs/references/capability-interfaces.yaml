@@ -20,6 +20,13 @@ interfaces:
       applications and the current selection before choosing what to launch.
     schema: /docs/references/capability-interfaces/application-launcher/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/application-launcher/1.0.md
+  - id: port1/systems/zero/capability-interfaces/assistant-session
+    version: '1.0'
+    description: >-
+      Voice assistants start and end a spoken session on the device. Read the session state, its id
+      and whether a wake word or an agent started it.
+    schema: /docs/references/capability-interfaces/assistant-session/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/assistant-session/1.0.md
   - id: port1/systems/zero/capability-interfaces/authorization
     version: '1.0'
     description: >-
@@ -219,6 +226,11 @@ interfaces:
       alongside other kitchen appliances.
     schema: /docs/references/capability-interfaces/extractor-hood/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/extractor-hood/1.0.md
+  - id: port1/systems/zero/capability-interfaces/facial-expression
+    version: '1.0'
+    description: The expressions this device's face can show. The host refuses an expression this list omits.
+    schema: /docs/references/capability-interfaces/facial-expression/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/facial-expression/1.0.md
   - id: port1/systems/zero/capability-interfaces/fan-control
     version: '1.0'
     description: >-
@@ -254,6 +266,14 @@ interfaces:
       its declared unit when presenting environmental measurements.
     schema: /docs/references/capability-interfaces/formaldehyde-concentration-sensor/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/formaldehyde-concentration-sensor/1.0.md
+  - id: port1/systems/zero/capability-interfaces/generative-ui
+    version: '1.0'
+    description: >-
+      Generative UI shows an agent-written screen on a device, such as a cooking timer or a shopping
+      list on a TV. Read the components and screen size first, show a surface, change it in place
+      and close it; read it back to confirm what is on screen.
+    schema: /docs/references/capability-interfaces/generative-ui/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/generative-ui/1.0.md
   - id: port1/systems/zero/capability-interfaces/humidity-sensor
     version: '1.0'
     description: >-
@@ -261,6 +281,14 @@ interfaces:
       provide input to a ventilation or humidifier flow.
     schema: /docs/references/capability-interfaces/humidity-sensor/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/humidity-sensor/1.0.md
+  - id: port1/systems/zero/capability-interfaces/image-generation
+    version: '1.0'
+    description: >-
+      Image generation turns a text prompt into an image with a model from the model catalog and
+      returns it as a short-lived URL or inline base64, chosen with responseFormat. Choose an aspect
+      ratio and resolution from the values the model supports.
+    schema: /docs/references/capability-interfaces/image-generation/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/image-generation/1.0.md
   - id: port1/systems/zero/capability-interfaces/input
     version: '1.0'
     description: >-
@@ -338,6 +366,13 @@ interfaces:
       a playlist, shuffle it, or ask the device to play it.
     schema: /docs/references/capability-interfaces/media-playlist/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/media-playlist/1.0.md
+  - id: port1/systems/zero/capability-interfaces/media-queue
+    version: '1.0'
+    description: >-
+      Active audio queue controls on one playback route. Saved playlists use media-playlist.
+      Advertise only implemented messages; a read may return a provider-limited window.
+    schema: /docs/references/capability-interfaces/media-queue/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/media-queue/1.0.md
   - id: port1/systems/zero/capability-interfaces/media-search
     version: '1.0'
     description: >-
@@ -352,6 +387,14 @@ interfaces:
       currently doing.
     schema: /docs/references/capability-interfaces/microwave-oven/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/microwave-oven/1.0.md
+  - id: port1/systems/zero/capability-interfaces/model-catalog
+    version: '1.0'
+    description: >-
+      The model catalog lists the models a provider offers for generation interfaces, with the
+      prompting instructions, accepted settings and provenance of each. Query it before generating
+      to choose a model and to see which voices, tags, aspect ratios or durations it supports.
+    schema: /docs/references/capability-interfaces/model-catalog/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/model-catalog/1.0.md
   - id: port1/systems/zero/capability-interfaces/motion-sensor
     version: '1.0'
     description: >-
@@ -359,6 +402,14 @@ interfaces:
       light, a notification, or another automation when movement is detected.
     schema: /docs/references/capability-interfaces/motion-sensor/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/motion-sensor/1.0.md
+  - id: port1/systems/zero/capability-interfaces/music-generation
+    version: '1.0'
+    description: >-
+      Music generation turns a prompt, and for models that support it lyrics, genres and a vocal
+      gender, into a song with a model from the model catalog and returns it as a short-lived URL or
+      inline base64, chosen with responseFormat.
+    schema: /docs/references/capability-interfaces/music-generation/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/music-generation/1.0.md
   - id: port1/systems/zero/capability-interfaces/nitrogen-dioxide-concentration-sensor
     version: '1.0'
     description: >-
@@ -366,6 +417,11 @@ interfaces:
       its declared units in environmental monitoring.
     schema: /docs/references/capability-interfaces/nitrogen-dioxide-concentration-sensor/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/nitrogen-dioxide-concentration-sensor/1.0.md
+  - id: port1/systems/zero/capability-interfaces/notes-provider
+    version: '1.0'
+    description: null
+    schema: /docs/references/capability-interfaces/notes-provider/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/notes-provider/1.0.md
   - id: port1/systems/zero/capability-interfaces/notification
     version: '1.0'
     description: >-
@@ -443,6 +499,15 @@ interfaces:
       declared unit when monitoring pressure.
     schema: /docs/references/capability-interfaces/pressure-sensor/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/pressure-sensor/1.0.md
+  - id: port1/systems/zero/capability-interfaces/printer
+    version: '1.0'
+    description: >-
+      Printers print an image and answer with the print job. Read the route configuration for the
+      paper sizes, sides and color modes it accepts, read the job to confirm it printed, cancel it
+      if needed, and read printer-state and supplies to see why a printer stopped or what is running
+      low.
+    schema: /docs/references/capability-interfaces/printer/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/printer/1.0.md
   - id: port1/systems/zero/capability-interfaces/pump-configuration-and-control
     version: '1.0'
     description: >-
@@ -499,6 +564,13 @@ interfaces:
       disconnection events and close the session when the connection is no longer needed.
     schema: /docs/references/capability-interfaces/rtc-session/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/rtc-session/1.0.md
+  - id: port1/systems/zero/capability-interfaces/rtc-viewer
+    version: '1.0'
+    description: >-
+      What this device's viewer plays: a live WebRTC session, such as a camera's shared session
+      shown on a TV, that it answers or, with ENDPOINT_OFFER, offers.
+    schema: /docs/references/capability-interfaces/rtc-viewer/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/rtc-viewer/1.0.md
   - id: port1/systems/zero/capability-interfaces/rtsp-session
     version: '1.0'
     description: >-
@@ -551,8 +623,8 @@ interfaces:
   - id: port1/systems/zero/capability-interfaces/spatial
     version: '1.0'
     description: >-
-      Descriptive spatial declaration of a group route (home, floor/map, room or zone). The spatial
-      interface declares no control messages; cleaning is sent to the robot endpoint.
+      Descriptive spatial declaration of a group route (home, floor/map, room or zone) or of a
+      located endpoint (role DEVICE). It declares no control messages.
     schema: /docs/references/capability-interfaces/spatial/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/spatial/1.0.md
   - id: port1/systems/zero/capability-interfaces/speaker
@@ -565,9 +637,10 @@ interfaces:
   - id: port1/systems/zero/capability-interfaces/speech-audio-generation
     version: '1.0'
     description: >-
-      Speech audio generation turns an input into speech audio and returns it as a short-lived URL
-      or inline base64, chosen with responseFormat. Use the result when an integration needs an
-      audio file it can pass to a player.
+      Speech audio generation turns text into speech audio with a model from the model catalog and
+      returns it as a short-lived URL or inline base64, chosen with responseFormat. Choose a voice,
+      and where the model supports it delivery tags or style instructions. Use the result when an
+      integration needs an audio file it can pass to a player.
     schema: /docs/references/capability-interfaces/speech-audio-generation/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/speech-audio-generation/1.0.md
   - id: port1/systems/zero/capability-interfaces/speech-synthesizer
@@ -577,6 +650,20 @@ interfaces:
       device or integration.
     schema: /docs/references/capability-interfaces/speech-synthesizer/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/speech-synthesizer/1.0.md
+  - id: port1/systems/zero/capability-interfaces/speech-to-speech
+    version: '1.0'
+    description: >-
+      Speech to speech converts the voice in a recording into another voice while keeping the words
+      and delivery. Send the recording as base64 audio, choose a preset voice or a speaker
+      reference, and receive the converted audio as a short-lived URL or inline base64, chosen with
+      responseFormat.
+    schema: /docs/references/capability-interfaces/speech-to-speech/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/speech-to-speech/1.0.md
+  - id: port1/systems/zero/capability-interfaces/system-commands
+    version: '1.0'
+    description: Host commands addressed to Port OS or an authorized plugin.
+    schema: /docs/references/capability-interfaces/system-commands/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/system-commands/1.0.md
   - id: port1/systems/zero/capability-interfaces/temperature-sensor
     version: '1.0'
     description: >-
@@ -605,6 +692,13 @@ interfaces:
       setpoints and operating mode to show the current settings.
     schema: /docs/references/capability-interfaces/thermostat/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/thermostat/1.0.md
+  - id: port1/systems/zero/capability-interfaces/touch-input
+    version: '1.0'
+    description: >-
+      Touch input taps a device screen at a position given as a fraction of its width and height.
+      Use it with a snapshot to press targets that remote keys cannot reach.
+    schema: /docs/references/capability-interfaces/touch-input/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/touch-input/1.0.md
   - id: port1/systems/zero/capability-interfaces/water-heater
     version: '1.0'
     description: >-
@@ -612,6 +706,11 @@ interfaces:
       show the settings supplied by a connected heater.
     schema: /docs/references/capability-interfaces/water-heater/1.0.yaml
     guide: /docs/for-ai/capability-interfaces/water-heater/1.0.md
+  - id: port1/systems/zero/capability-interfaces/water-leak-sensor
+    version: '1.0'
+    description: Configuration for a water-leak sensor. Readings require an explicit provider observation.
+    schema: /docs/references/capability-interfaces/water-leak-sensor/1.0.yaml
+    guide: /docs/for-ai/capability-interfaces/water-leak-sensor/1.0.md
   - id: port1/systems/zero/capability-interfaces/wind-speed-sensor
     version: '1.0'
     description: >-

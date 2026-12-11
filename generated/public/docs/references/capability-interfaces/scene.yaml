@@ -6,18 +6,154 @@ description: >-
   of settings from a connected integration.
 messages:
   - name: activate
-    description: null
+    description: Recall a scene on the group or endpoint that offers it. Names the scene to recall.
     directionality: in
     schema:
+      description: Recall a scene on the group or endpoint that offers it. Names the scene to recall.
       type: object
+      properties:
+        sceneId:
+          type: string
+          minLength: 1
+          description: Identifier of the scene to activate, as listed in the available-scenes attribute
+      required:
+        - sceneId
+      additionalProperties: false
+  - name: create-scene
+    description: >-
+      Save the current lighting state of the room or group as a new named scene, without changing
+      it. Answers with a scene-created message carrying the new scene's ID.
+    directionality: in
+    schema:
+      description: >-
+        Save the current lighting state of the room or group as a new named scene, without changing
+        it. Answers with a scene-created message carrying the new scene's ID.
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: \S
+          description: Name for the new scene, containing at least one non-whitespace character
+      required:
+        - name
       additionalProperties: false
   - name: deactivate
-    description: null
+    description: Deactivate the scene that is currently active.
     directionality: in
     schema:
+      description: Deactivate the scene that is currently active.
       type: object
       additionalProperties: false
-attributes: []
+  - name: delete-scene
+    description: >-
+      Delete one saved scene offered by the selected group or endpoint. Use its exact
+      available-scenes identifier. This does not delete a group or change its membership.
+    directionality: in
+    schema:
+      description: >-
+        Delete one saved scene offered by the selected group or endpoint. Use its exact
+        available-scenes identifier. This does not delete a group or change its membership.
+      type: object
+      properties:
+        sceneId:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: Exact identifier returned in the selected target's available-scenes attribute.
+      required:
+        - sceneId
+      additionalProperties: false
+  - name: scene-created
+    description: >-
+      Confirms that a new scene was saved for the selected room or group. The scene is available to
+      recall on that same target; creation does not activate it or establish that any light changed
+      state.
+    directionality: out
+    schema:
+      description: >-
+        Confirms that a new scene was saved for the selected room or group. The scene is available
+        to recall on that same target; creation does not activate it or establish that any light
+        changed state.
+      type: object
+      properties:
+        sceneId:
+          type: string
+          minLength: 1
+          description: Saved scene identifier to pass to the activate message on the same target
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: \S
+          description: Name of the saved scene
+      required:
+        - sceneId
+        - name
+      additionalProperties: false
+  - name: scene-deleted
+    description: >-
+      The provider confirmed deletion of the identified saved scene. This result does not describe
+      current light or power state.
+    directionality: out
+    schema:
+      description: >-
+        The provider confirmed deletion of the identified saved scene. This result does not describe
+        current light or power state.
+      type: object
+      properties:
+        sceneId:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required:
+        - sceneId
+      additionalProperties: false
+attributes:
+  - name: active-scene
+    description: >-
+      The scene currently active on this group or endpoint. sceneId is omitted when no scene is
+      active.
+    schema:
+      description: >-
+        The scene currently active on this group or endpoint. sceneId is omitted when no scene is
+        active.
+      type: object
+      properties:
+        sceneId:
+          type: string
+          minLength: 1
+          description: Identifier of the active scene, one of the available-scenes ids
+      additionalProperties: false
+  - name: available-scenes
+    description: The scenes that can be activated on this group or endpoint
+    schema:
+      description: The scenes that can be activated on this group or endpoint
+      type: object
+      properties:
+        scenes:
+          type: array
+          description: Every scene the provider offers here, in provider order
+          items:
+            type: object
+            description: A scene that can be activated
+            properties:
+              id:
+                type: string
+                minLength: 1
+                description: Scene identifier to pass to the activate message
+              name:
+                type: string
+                description: Human readable scene name
+            required:
+              - id
+              - name
+            additionalProperties: false
+            title: SceneInfo
+      required:
+        - scenes
+      additionalProperties: false
 configuration: null
 authorization:
   configuration: endpoint:read

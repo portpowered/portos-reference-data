@@ -6,9 +6,10 @@ description: >-
   applications and the current selection before choosing what to launch.
 messages:
   - name: launch-application
-    description: null
+    description: Open an application on the device. Optionally pass data for the application to start with.
     directionality: in
     schema:
+      description: Open an application on the device. Optionally pass data for the application to start with.
       type: object
       properties:
         catalogVendorId:
@@ -26,9 +27,10 @@ messages:
         - applicationId
       additionalProperties: false
   - name: stop-application
-    description: null
+    description: Close an application that is running on the device.
     directionality: in
     schema:
+      description: Close an application that is running on the device.
       type: object
       properties:
         catalogVendorId:
@@ -44,8 +46,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: application-list
-    description: null
+    description: The applications the device can launch, as reported by the device.
     schema:
+      description: The applications the device can launch, as reported by the device.
       type: object
       properties:
         applications:
@@ -69,8 +72,13 @@ attributes:
         - applications
       additionalProperties: false
   - name: current-application
-    description: null
+    description: >-
+      The application that is open on the device now, identified by its catalog vendor and
+      application ID.
     schema:
+      description: >-
+        The application that is open on the device now, identified by its catalog vendor and
+        application ID.
       type: object
       properties:
         catalogVendorId:

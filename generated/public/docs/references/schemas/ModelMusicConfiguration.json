@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Music generation configuration.",
+  "required": [
+    "supportsLyrics",
+    "supportsGenres",
+    "supportsVocalGender",
+    "supportsDuration"
+  ],
+  "properties": {
+    "supportsLyrics": {
+      "type": "boolean",
+      "description": "True when `lyrics` is accepted as a separate field. When false, put the lyrics in the prompt."
+    },
+    "supportsGenres": {
+      "type": "boolean",
+      "description": "True when `genres` is accepted. When false, name the genre in the prompt."
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Accepted values of `genres`. Empty when `genres` is unsupported."
+    },
+    "supportsVocalGender": {
+      "type": "boolean",
+      "description": "True when `vocalGender` is accepted."
+    },
+    "supportsDuration": {
+      "type": "boolean",
+      "description": "True when `durationSeconds` is accepted."
+    },
+    "maxDurationSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Longest accepted `durationSeconds`, when the model takes a duration."
+    },
+    "maxLyricsCharacters": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Longest accepted `lyrics`, when the vendor documents one."
+    }
+  },
+  "additionalProperties": false
+}

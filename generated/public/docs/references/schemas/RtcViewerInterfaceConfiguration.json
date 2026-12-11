@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-viewer",
+  "x-name": "rtc-viewer",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "description": "What this device's viewer plays: a live WebRTC session, such as a camera's shared session shown on a TV, that it answers or, with ENDPOINT_OFFER, offers.",
+  "type": "object",
+  "required": [
+    "supportedStreams",
+    "iceMode"
+  ],
+  "properties": {
+    "supportedStreams": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Streams the viewer can receive. Directions describe the device, so a viewer lists RECVONLY streams.",
+      "items": {
+        "$ref": "/docs/references/schemas/RtcSessionSupportedStream.json"
+      }
+    },
+    "iceMode": {
+      "type": "string",
+      "description": "FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates.",
+      "enum": [
+        "FULL_OFFER"
+      ],
+      "x-enum-varnames": [
+        "RtcViewerIceModeFullOffer"
+      ]
+    },
+    "offerModes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "description": "Who makes the offer: CALLER_OFFER (view-session-with-offer) or ENDPOINT_OFFER (view-session-for-answer, with data channels). Omitted means CALLER_OFFER only.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "CALLER_OFFER",
+          "ENDPOINT_OFFER"
+        ],
+        "x-enum-varnames": [
+          "RtcViewerOfferModeCallerOffer",
+          "RtcViewerOfferModeEndpointOffer"
+        ]
+      }
+    },
+    "maxVideoWidth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7680,
+      "description": "Widest video the viewer decodes, in pixels."
+    },
+    "maxVideoHeight": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4320,
+      "description": "Tallest video the viewer decodes, in pixels."
+    }
+  },
+  "additionalProperties": false
+}

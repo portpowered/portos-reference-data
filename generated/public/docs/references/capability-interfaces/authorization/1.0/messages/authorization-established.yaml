@@ -10,8 +10,8 @@ properties:
   portosAccessToken:
     type: string
     description: >-
-      The access token of the authorization link representing the principala as
-      understood by port OS
+      The access token of the authorization link representing the principal as
+      understood by Port OS
   pluginAccessToken:
     type: string
     description: >-

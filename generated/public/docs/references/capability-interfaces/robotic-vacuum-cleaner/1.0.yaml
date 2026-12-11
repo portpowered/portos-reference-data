@@ -7,17 +7,13 @@ description: >-
 messages:
   - name: clean-room
     description: >-
-      Clean one or more rooms, in the requested order. Each entry is a canonical endpoint group the
-      robot can control through a CAN_CONTROL relationship. More than one room requires the
-      configuration to declare supportsMultiRoomCleaning; otherwise the request is rejected with
-      MULTI_ROOM_UNSUPPORTED.
+      Clean one or more rooms in the requested order. Each entry is an endpoint group the robot can
+      control. More than one room needs supportsMultiRoomCleaning in the configuration.
     directionality: in
     schema:
       description: >-
-        Clean one or more rooms, in the requested order. Each entry is a canonical endpoint group
-        the robot can control through a CAN_CONTROL relationship. More than one room requires the
-        configuration to declare supportsMultiRoomCleaning; otherwise the request is rejected with
-        MULTI_ROOM_UNSUPPORTED.
+        Clean one or more rooms in the requested order. Each entry is an endpoint group the robot
+        can control. More than one room needs supportsMultiRoomCleaning in the configuration.
       type: object
       properties:
         groupIds:
@@ -37,22 +33,69 @@ messages:
       required:
         - groupIds
       additionalProperties: false
-  - name: pause
-    description: null
+  - name: go-to-point
+    description: >-
+      Drive the robot to a map point by its own path planning, without cleaning. Returns once
+      travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote
+      control.
     directionality: in
     schema:
+      description: >-
+        Drive the robot to a map point by its own path planning, without cleaning. Returns once
+        travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote
+        control.
+      type: object
+      properties:
+        point:
+          type: object
+          description: GeoJSON-like point
+          required:
+            - type
+            - coordinates
+          properties:
+            type:
+              type: string
+              enum:
+                - Point
+            coordinates:
+              type: array
+              description: A position as [x, y] or [x, y, z] in the frame's coordinate system
+              minItems: 2
+              maxItems: 3
+              items:
+                type: number
+          additionalProperties: false
+          title: SpatialPoint
+        relativeToGroupRouteId:
+          type: string
+          minLength: 1
+          description: >-
+            Provider group route whose frame the point uses: the same relativeToGroupRouteId value
+            the robot's spatial pose reports (for example <duid>/map:0). A different frame is
+            rejected
+      required:
+        - point
+        - relativeToGroupRouteId
+      additionalProperties: false
+  - name: pause
+    description: Pause the current cleaning run.
+    directionality: in
+    schema:
+      description: Pause the current cleaning run.
       type: object
       additionalProperties: false
   - name: return-to-dock
-    description: null
+    description: Send the vacuum back to its dock.
     directionality: in
     schema:
+      description: Send the vacuum back to its dock.
       type: object
       additionalProperties: false
   - name: set-cleaning-mode
-    description: null
+    description: Set the cleaning mode the vacuum uses.
     directionality: in
     schema:
+      description: Set the cleaning mode the vacuum uses.
       type: object
       properties:
         mode:
@@ -68,21 +111,24 @@ messages:
         - mode
       additionalProperties: false
   - name: start
-    description: null
+    description: Start a cleaning run.
     directionality: in
     schema:
+      description: Start a cleaning run.
       type: object
       additionalProperties: false
   - name: stop
-    description: null
+    description: Stop the current cleaning run.
     directionality: in
     schema:
+      description: Stop the current cleaning run.
       type: object
       additionalProperties: false
 attributes:
   - name: cleaning-mode
-    description: null
+    description: The cleaning mode the vacuum is set to.
     schema:
+      description: The cleaning mode the vacuum is set to.
       type: object
       properties:
         value:
@@ -98,17 +144,21 @@ attributes:
         - value
       additionalProperties: false
   - name: operational-state
-    description: null
+    description: >-
+      The vacuum's current operational state, such as cleaning, docked or returning to its dock. It
+      may be absent while the robot is under remote control.
     schema:
+      description: >-
+        The vacuum's current operational state, such as cleaning, docked or returning to its dock.
+        It may be absent while the robot is under remote control.
       type: object
       properties:
         value:
           type: string
           description: >-
-            Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its
-            dock; DOCKED means it is on the dock and not charging; DOCK_MAINTENANCE means it is on
-            the dock while the dock services it (emptying the dust bin, washing or drying the mop),
-            and it does not start cleaning until that finishes.
+            Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE
+            is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map
+            point.
           enum:
             - STOPPED
             - RUNNING
@@ -118,6 +168,17 @@ attributes:
             - DOCKED
             - RETURNING_TO_DOCK
             - DOCK_MAINTENANCE
+            - GOING_TO_POINT
+        errorReason:
+          type: string
+          description: >-
+            Plain-language reason the vacuum reports while value is ERROR, for example Robot
+            trapped. Omitted when there is none.
+        providerErrorCode:
+          type: integer
+          description: >-
+            The vendor's numeric error code behind errorReason, present whenever the vacuum reports
+            a nonzero error code, including codes without a Port OS wording.
       required:
         - value
       additionalProperties: false

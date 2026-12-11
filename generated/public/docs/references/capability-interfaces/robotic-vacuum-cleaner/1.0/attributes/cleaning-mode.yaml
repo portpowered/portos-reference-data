@@ -1,3 +1,4 @@
+description: The cleaning mode the vacuum is set to.
 type: object
 properties:
   value:

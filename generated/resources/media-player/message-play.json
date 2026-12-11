@@ -1,4 +1,5 @@
 {
+  "description": "Start or resume playback.",
   "type": "object",
   "additionalProperties": false
 }

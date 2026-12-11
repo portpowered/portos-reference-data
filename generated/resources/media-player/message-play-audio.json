@@ -1,10 +1,37 @@
 {
-  "description": "Play a base64 encoded audio object on the endpoint. Requires audio output support; RTSP or SDP alone does not establish playback support.",
+  "description": "Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url of audio the host already holds. Requires audio output support.",
   "type": "object",
   "properties": {
     "audio": {
       "type": "object",
-      "description": "An audio object to play on an endpoint with audio output.",
+      "description": "Audio to play on an endpoint with audio output: either base64 `data` with `mimeType`, or a `url` that this Port OS host issued and has not expired, such as `audio.url` from generate-speech.",
+      "oneOf": [
+        {
+          "required": [
+            "data",
+            "mimeType"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "data"
+                ]
+              },
+              {
+                "required": [
+                  "mimeType"
+                ]
+              }
+            ]
+          }
+        }
+      ],
       "properties": {
         "data": {
           "type": "string",
@@ -12,22 +39,31 @@
           "minLength": 4,
           "maxLength": 13981016,
           "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
-          "description": "Base64 encoded audio, at most 10 MiB decoded.",
+          "description": "Base64 encoded audio, at most 10 MiB decoded. Send with `mimeType`, and never with `url`.",
           "example": "UklGRg=="
         },
         "mimeType": {
           "type": "string",
           "pattern": "^audio/[a-zA-Z0-9.+-]+$",
-          "description": "The audio MIME type, such as audio/wav or audio/mpeg.",
+          "description": "The audio MIME type of `data`, such as audio/wav or audio/mpeg. Omit it with `url`; the hosted media states its own type.",
           "example": "audio/wav"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "description": "A Port OS media URL, valid until its `expiresAt`, such as `audio.url` from `speech-audio-generation/generate-speech`. The audio behind it must be at most 10 MiB. Send it without `data` and `mimeType`.",
+          "example": "https://portos.example/media/audio/5d0b0f5e-2c0e-4e6b-8f43-7a36f0e0a1aa.1780000000.mp3.0123abcd"
         }
       },
-      "required": [
-        "data",
-        "mimeType"
-      ],
       "additionalProperties": false,
       "title": "PlayableAudio"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Optional name an endpoint may show as now-playing name; endpoints without a display ignore it."
     }
   },
   "required": [

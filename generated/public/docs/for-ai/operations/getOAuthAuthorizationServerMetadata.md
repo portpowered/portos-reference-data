@@ -40,56 +40,13 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            required:
-              - issuer
-              - authorization_endpoint
-              - token_endpoint
-              - revocation_endpoint
-              - scopes_supported
-            properties:
-              issuer:
-                type: string
-                format: uri
-              authorization_endpoint:
-                type: string
-                format: uri
-              token_endpoint:
-                type: string
-                format: uri
-              registration_endpoint:
-                type: string
-                format: uri
-                description: Advertised when new anonymous registration is enabled; omitted when disabled.
-              revocation_endpoint:
-                type: string
-                format: uri
-              jwks_uri:
-                type: string
-                format: uri
-              scopes_supported:
-                type: array
-                items:
-                  type: string
-              code_challenge_methods_supported:
-                type: array
-                items:
-                  type: string
-                  enum:
-                    - S256
-              token_endpoint_auth_methods_supported:
-                type: array
-                items:
-                  type: string
-              client_id_metadata_document_supported:
-                type: boolean
-              authorization_response_iss_parameter_supported:
-                type: boolean
+            $ref: /docs/references/schemas/OAuthAuthorizationServerMetadata.json
           example:
             issuer: https://auth.portoperatingsystem.com
             authorization_endpoint: https://auth.portoperatingsystem.com/oauth/authorize
             token_endpoint: https://auth.portoperatingsystem.com/auth/token
             revocation_endpoint: https://auth.portoperatingsystem.com/auth/revoke
+            device_authorization_endpoint: https://auth.portoperatingsystem.com/auth/device-authorization
             scopes_supported:
               - endpoint:read
               - message:send
@@ -101,10 +58,18 @@ get:
               - none
             client_id_metadata_document_supported: true
             authorization_response_iss_parameter_supported: true
+            dpop_signing_alg_values_supported:
+              - ES256
+              - ES384
+              - ES512
+              - RS256
+              - RS384
+              - RS512
+              - EdDSA
 ```
 
 ## Linked components
 
-This operation uses inline schemas.
+- [OAuthAuthorizationServerMetadata.json](/docs/references/schemas/OAuthAuthorizationServerMetadata.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

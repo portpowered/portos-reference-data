@@ -16,7 +16,7 @@
             "LOCK",
             "SENSOR",
             "THERMOSTAT",
-            "TV",
+            "TELEVISION",
             "CAMERA",
             "VACUUM",
             "COLORED_LIGHT",
@@ -49,14 +49,16 @@
             "LOCATION_TRACKER",
             "SMOKE_ALARM",
             "SECURITY_PANEL",
-            "PET_FEEDER"
+            "PET_FEEDER",
+            "FILESYSTEM",
+            "LIGHTING_HUB"
           ],
           "x-enum-varnames": [
             "Light",
             "Lock",
             "Sensor",
             "Thermostat",
-            "Tv",
+            "Television",
             "Camera",
             "Vacuum",
             "ColoredLight",
@@ -89,13 +91,10 @@
             "LocationTracker",
             "SmokeAlarm",
             "SecurityPanel",
-            "PetFeeder"
+            "PetFeeder",
+            "Filesystem",
+            "LightingHub"
           ]
-        },
-        "state": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Initial or replacement simulated device state. Omit to preserve state on update; an empty object resets observations. Fixture state does not control physical devices."
         },
         "configuration": {
           "$ref": "/docs/references/schemas/SimulatorConfiguration.json"

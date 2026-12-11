@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "APPLIED commits without a failed-dispatch fallback; PARTIALLY_APPLIED commits with one. NOT_APPLIED reports provider attempts from a failed customer batch and carries no group etag.",
+  "enum": [
+    "APPLIED",
+    "PARTIALLY_APPLIED",
+    "NOT_APPLIED"
+  ],
+  "x-enum-varnames": [
+    "EndpointGroupsManageResultStatusApplied",
+    "EndpointGroupsManageResultStatusPartiallyApplied",
+    "EndpointGroupsManageResultStatusNotApplied"
+  ]
+}

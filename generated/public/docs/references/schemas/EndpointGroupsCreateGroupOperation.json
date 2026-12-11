@@ -35,6 +35,15 @@
         "minLength": 1
       },
       "description": "Endpoint IDs."
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "BEST_EFFORT",
+      "description": "Provider synchronization policy; defaults to BEST_EFFORT."
     }
   }
 }

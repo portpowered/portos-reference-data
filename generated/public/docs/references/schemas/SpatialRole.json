@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing, declared on an endpoint route, that reports its pose.",
+  "enum": [
+    "HOME",
+    "FLOOR",
+    "ROOM",
+    "ZONE",
+    "DEVICE"
+  ],
+  "x-enum-varnames": [
+    "SpatialRoleHome",
+    "SpatialRoleFloor",
+    "SpatialRoleRoom",
+    "SpatialRoleZone",
+    "SpatialRoleDevice"
+  ]
+}

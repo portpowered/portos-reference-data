@@ -1,0 +1,10 @@
+{
+  "name": "Idempotency-Key",
+  "in": "header",
+  "required": false,
+  "description": "Required when this request changes state; omitting it returns 400 IDEMPOTENCY_KEY_REQUIRED. The operation documents its read-only modes, which neither require nor consume a key. Committed responses replay for 24 hours for the same principal, operation, key and payload. Reusing a key with a different payload returns 422; an in-flight request returns 409. The key must contain between 1 and 255 characters when provided for a mutation.",
+  "schema": {
+    "$ref": "/docs/references/schemas/IdempotencyKeyValue.json"
+  },
+  "example": "6f1c3b0e-5a52-4b1f-9a0e-2f7c6d8e9a10"
+}

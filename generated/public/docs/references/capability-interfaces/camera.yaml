@@ -22,9 +22,10 @@ messages:
         token:
           type: string
   - name: get-event-image
-    description: null
+    description: Retrieve the image captured for a camera event, identified by its event ID and timestamp.
     directionality: in
     schema:
+      description: Retrieve the image captured for a camera event, identified by its event ID and timestamp.
       type: object
       properties:
         eventId:
@@ -37,32 +38,119 @@ messages:
       required:
         - eventId
       additionalProperties: false
-  - name: ptz-control
-    description: null
+  - name: move-ptz
+    description: >-
+      Start turning the camera left, right, up or down in an active camera session. It turns until
+      stopped or at the end of its range, or after seconds when given. Answers with a ptz-position
+      message.
     directionality: in
     schema:
+      description: >-
+        Start turning the camera left, right, up or down in an active camera session. It turns until
+        stopped or at the end of its range, or after seconds when given. Answers with a ptz-position
+        message.
       type: object
       properties:
-        pan:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: ID of the caller's active RTC session on this endpoint.
+        direction:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+            - UP
+            - DOWN
+        speed:
           type: number
-          description: Pan value (-100 to 100)
-          minimum: -100
-          maximum: 100
-        tilt:
+          minimum: 0.1
+          maximum: 1
+          description: Fraction of the camera's top turning speed. Without it the camera turns at full speed.
+        seconds:
           type: number
-          description: Tilt value (-100 to 100)
-          minimum: -100
-          maximum: 100
-        zoom:
-          type: number
-          description: Zoom value (0 to 100)
-          minimum: 0
-          maximum: 100
+          minimum: 0.1
+          maximum: 60
+          description: >-
+            How long to turn before the provider stops the camera. The camera stops earlier at the
+            end of its range.
+      required:
+        - sessionId
+        - direction
       additionalProperties: false
+      title: CameraInterfaceMovePtzMessage
+  - name: ptz-position
+    description: >-
+      Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from
+      the steps sent and the time and speed turned in this camera session.
+    directionality: out
+    schema:
+      description: >-
+        Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated
+        from the steps sent and the time and speed turned in this camera session.
+      type: object
+      properties:
+        movedDegrees:
+          type: number
+          minimum: 0
+          description: >-
+            How far this request turned the camera, in degrees, after stopping at the end of the
+            range. It is 0 for a move-ptz without seconds, which answers as soon as the camera
+            starts turning.
+        panDegrees:
+          type: number
+          description: Degrees to the right of panReference. Negative means left of the session start.
+        panReference:
+          type: string
+          enum:
+            - LEFT_END
+            - SESSION_START
+          description: >-
+            LEFT_END once the camera has been turned to its left or right end in this session, so
+            panDegrees runs from 0 to panRangeDegrees.
+        panRangeDegrees:
+          type: number
+          minimum: 0
+          description: How far the camera can pan from its left end to its right end.
+        panMoving:
+          type: boolean
+          description: Whether the camera is still turning on the pan axis after a move-ptz without seconds.
+        tiltDegrees:
+          type: number
+          description: Degrees up from tiltReference. Negative means below the session start.
+        tiltReference:
+          type: string
+          enum:
+            - BOTTOM_END
+            - SESSION_START
+          description: >-
+            BOTTOM_END once the camera has been turned to its top or bottom end in this session, so
+            tiltDegrees runs from 0 to tiltRangeDegrees.
+        tiltRangeDegrees:
+          type: number
+          minimum: 0
+          description: How far the camera can tilt from its bottom end to its top end.
+        tiltMoving:
+          type: boolean
+          description: Whether the camera is still turning on the tilt axis after a move-ptz without seconds.
+      required:
+        - movedDegrees
+        - panDegrees
+        - panReference
+        - panRangeDegrees
+        - panMoving
+        - tiltDegrees
+        - tiltReference
+        - tiltRangeDegrees
+        - tiltMoving
+      additionalProperties: false
+      title: CameraInterfacePtzPositionMessage
   - name: set-motion-detection
-    description: null
+    description: Turn motion detection on or off for the camera.
     directionality: in
     schema:
+      description: Turn motion detection on or off for the camera.
       type: object
       properties:
         enabled:
@@ -72,9 +160,10 @@ messages:
         - enabled
       additionalProperties: false
   - name: start-streaming
-    description: null
+    description: Start a live video stream from the camera using the streaming protocol you choose.
     directionality: in
     schema:
+      description: Start a live video stream from the camera using the streaming protocol you choose.
       type: object
       properties:
         streamingProtocol:
@@ -93,16 +182,81 @@ messages:
       required:
         - streamingProtocol
       additionalProperties: false
-  - name: stop-streaming
-    description: null
+  - name: step-ptz
+    description: >-
+      Turn the camera left, right, up or down in an active camera session by one step or about the
+      given degrees. Answers with a ptz-position message. It does not select an absolute position or
+      zoom.
     directionality: in
     schema:
+      description: >-
+        Turn the camera left, right, up or down in an active camera session by one step or about the
+        given degrees. Answers with a ptz-position message. It does not select an absolute position
+        or zoom.
+      type: object
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: ID of the caller's active RTC session on this endpoint.
+        direction:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+            - UP
+            - DOWN
+        degrees:
+          type: number
+          minimum: 1
+          maximum: 360
+          description: >-
+            About how far to turn, in degrees. Without it the camera turns one step. 360 turns the
+            camera to the end of its range in that direction.
+      required:
+        - sessionId
+        - direction
+      additionalProperties: false
+      title: CameraInterfaceStepPtzMessage
+  - name: stop-ptz
+    description: >-
+      Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position
+      message saying where the camera stopped.
+    directionality: in
+    schema:
+      description: >-
+        Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position
+        message saying where the camera stopped.
+      type: object
+      properties:
+        sessionId:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: ID of the caller's active RTC session on this endpoint.
+        axis:
+          type: string
+          enum:
+            - PAN
+            - TILT
+          description: The axis to stop. Without it both axes stop.
+      required:
+        - sessionId
+      additionalProperties: false
+      title: CameraInterfaceStopPtzMessage
+  - name: stop-streaming
+    description: Stop the camera's live video stream.
+    directionality: in
+    schema:
+      description: Stop the camera's live video stream.
       type: object
       additionalProperties: false
 attributes:
   - name: motion-detection-enabled
-    description: null
+    description: Whether motion detection is turned on for the camera.
     schema:
+      description: Whether motion detection is turned on for the camera.
       type: object
       properties:
         value:
@@ -133,6 +287,36 @@ configuration:
       type: boolean
       description: Whether the camera supports motion detection
       default: false
+    supportedPtzStepDirections:
+      type: array
+      minItems: 1
+      maxItems: 4
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+          - LEFT
+          - RIGHT
+          - UP
+          - DOWN
+      description: >-
+        Directions supported by step-ptz. The step has a provider-defined size and does not
+        establish an absolute position or zoom.
+    supportedPtzMoveDirections:
+      type: array
+      minItems: 1
+      maxItems: 4
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+          - LEFT
+          - RIGHT
+          - UP
+          - DOWN
+      description: >-
+        Directions supported by move-ptz, which turns the camera until stop-ptz, a time limit or the
+        end of its range.
   additionalProperties: false
   description: >-
     Cameras provide streaming, event images, and camera controls. Start a stream, adjust pan and

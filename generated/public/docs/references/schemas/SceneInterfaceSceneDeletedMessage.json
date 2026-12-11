@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/scene",
+  "x-name": "scene-deleted",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "The provider confirmed deletion of the identified saved scene. This result does not describe current light or power state.",
+  "type": "object",
+  "properties": {
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "sceneId"
+  ],
+  "additionalProperties": false
+}

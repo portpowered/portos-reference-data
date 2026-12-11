@@ -1,0 +1,18 @@
+{
+  "description": "Read a print job, for example to confirm that it completed.",
+  "type": "object",
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "description": "The printer's id for a print job, as print-document returned it.",
+      "minLength": 1,
+      "maxLength": 128,
+      "example": "42"
+    }
+  },
+  "required": [
+    "jobId"
+  ],
+  "additionalProperties": false,
+  "title": "PrinterInterfaceGetJobMessage"
+}

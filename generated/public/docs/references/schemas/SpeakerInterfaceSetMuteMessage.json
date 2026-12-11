@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Mute or unmute the speaker.",
   "type": "object",
   "required": [
     "mute"

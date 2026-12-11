@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Raise the color temperature of the light by one step, for a cooler tone.",
   "type": "object",
   "additionalProperties": false
 }

@@ -1,3 +1,6 @@
+description: >-
+  Whether the panel is in an entry delay or an exit delay, and how many seconds
+  the delay lasts.
 type: object
 properties:
   state:

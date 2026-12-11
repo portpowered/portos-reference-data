@@ -1,3 +1,4 @@
+description: The pump's capacity.
 type: object
 properties:
   value:

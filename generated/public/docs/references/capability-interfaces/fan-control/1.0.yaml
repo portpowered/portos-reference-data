@@ -6,9 +6,10 @@ description: >-
   before changing them.
 messages:
   - name: set-mode
-    description: null
+    description: Set the fan's mode.
     directionality: in
     schema:
+      description: Set the fan's mode.
       type: object
       properties:
         mode:
@@ -26,9 +27,10 @@ messages:
         - mode
       additionalProperties: false
   - name: set-speed
-    description: null
+    description: Set the fan speed, as a percentage from 0 to 100.
     directionality: in
     schema:
+      description: Set the fan speed, as a percentage from 0 to 100.
       type: object
       properties:
         speed:
@@ -41,8 +43,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: fan-mode
-    description: null
+    description: The mode the fan is running in.
     schema:
+      description: The mode the fan is running in.
       type: object
       properties:
         value:
@@ -60,8 +63,9 @@ attributes:
         - value
       additionalProperties: false
   - name: fan-speed
-    description: null
+    description: The fan speed, as a percentage from 0 to 100.
     schema:
+      description: The fan speed, as a percentage from 0 to 100.
       type: object
       properties:
         value:

@@ -3,7 +3,6 @@
   "type": "object",
   "required": [
     "clientId",
-    "clientSecret",
     "redirectUri"
   ],
   "properties": {
@@ -13,6 +12,8 @@
     },
     "clientSecret": {
       "type": "string",
+      "writeOnly": true,
+      "x-go-type-skip-optional-pointer": true,
       "description": "The OAuth2 client secret"
     },
     "redirectUri": {

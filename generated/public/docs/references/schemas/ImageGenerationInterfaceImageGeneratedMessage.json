@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/image-generation",
+  "x-name": "image-generated",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "The image produced by generate-image, as a short-lived URL or inline base64 according to the responseFormat of the request",
+  "type": "object",
+  "required": [
+    "image"
+  ],
+  "properties": {
+    "image": {
+      "$ref": "/docs/references/schemas/MediaContent.json"
+    }
+  },
+  "additionalProperties": false
+}

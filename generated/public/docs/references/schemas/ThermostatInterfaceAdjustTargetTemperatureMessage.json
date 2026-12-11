@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Raise or lower the target temperature by an amount relative to its current value.",
   "type": "object",
   "required": [
     "targetSetpointDelta"

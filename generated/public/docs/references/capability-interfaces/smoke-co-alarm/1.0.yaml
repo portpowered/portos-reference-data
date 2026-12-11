@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: alarm-state
-    description: null
+    description: The alarm state the smoke and carbon monoxide alarm reports.
     schema:
+      description: The alarm state the smoke and carbon monoxide alarm reports.
       type: object
       properties:
         value:

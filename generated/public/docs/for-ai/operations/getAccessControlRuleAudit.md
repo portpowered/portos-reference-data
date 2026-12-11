@@ -1,6 +1,6 @@
 # getAccessControlRuleAudit
 
-GET `/access-control-rules/audit`
+GET `/access-control-rule-audit-entries`
 
 Get Access Control Rule Audit
 
@@ -12,8 +12,8 @@ Only operator callers (operational tokens) and system zero may read the audit; a
 ## Authorization
 
 ```yaml
-path: /access-control-rules/audit
-runtimePath: /access-control-rules/audit
+path: /access-control-rule-audit-entries
+runtimePath: /access-control-rule-audit-entries
 method: GET
 operationId: getAccessControlRuleAudit
 security:
@@ -26,7 +26,7 @@ resourcePermissionRequired: false
 ## Complete operation contract
 
 ```yaml
-path: /access-control-rules/audit
+path: /access-control-rule-audit-entries
 get:
   tags:
     - Access control
@@ -102,7 +102,19 @@ get:
           schema:
             $ref: /docs/references/schemas/GetAccessControlRuleAuditResponse.json
           example:
-            results: []
+            results:
+              - id: audit-entry-123
+                at: '2026-10-27T12:00:00Z'
+                actorPrincipal: port1/systems/zero
+                action: UPSERT
+                ruleId: port1/principals/alice/access-control-rules/read-lamp
+                identity: port1/principals/bob
+                resource: port1/principals/alice/endpoints/lamp
+                operation: port1/systems/zero/operations/endpoint-read
+                conditions: []
+                result: COMMITTED
+            paginationContext:
+              nextToken: ''
     '400':
       description: Invalid filter, page size, time or pagination token
       content:

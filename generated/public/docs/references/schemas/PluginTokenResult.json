@@ -28,6 +28,13 @@
     "refresh_token": {
       "type": "string",
       "x-go-type-skip-optional-pointer": true
+    },
+    "providerAccount": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "x-go-type-skip-optional-pointer": true,
+      "description": "Stable key of the provider account that signed in (for example the provider's own user or customer id). The host stores it on the auth link and refuses a later sign-in onto that link for a different account. Omit it when the provider's sign-in data holds no stable account id."
     }
   }
 }

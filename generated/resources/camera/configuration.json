@@ -24,6 +24,38 @@
       "type": "boolean",
       "description": "Whether the camera supports motion detection",
       "default": false
+    },
+    "supportedPtzStepDirections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "DOWN"
+        ]
+      },
+      "description": "Directions supported by step-ptz. The step has a provider-defined size and does not establish an absolute position or zoom."
+    },
+    "supportedPtzMoveDirections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "LEFT",
+          "RIGHT",
+          "UP",
+          "DOWN"
+        ]
+      },
+      "description": "Directions supported by move-ptz, which turns the camera until stop-ptz, a time limit or the end of its range."
     }
   },
   "additionalProperties": false,

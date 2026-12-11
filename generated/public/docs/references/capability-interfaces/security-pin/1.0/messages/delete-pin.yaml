@@ -6,7 +6,7 @@ properties:
   id:
     type: string
     minLength: 1
-    description: Opaque record ID; never the PIN value.
+    description: The PIN record to delete.
 required:
   - id
 additionalProperties: false

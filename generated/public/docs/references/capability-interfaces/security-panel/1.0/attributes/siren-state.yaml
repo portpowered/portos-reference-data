@@ -1,3 +1,4 @@
+description: Whether the panel's siren is sounding, and the sounds it plays.
 type: object
 properties:
   state:

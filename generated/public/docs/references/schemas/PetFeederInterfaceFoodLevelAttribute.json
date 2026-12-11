@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/pet-feeder",
+  "x-name": "food-level",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "How full the feeder's food container is, as a percentage from 0 (empty) to 100 (full).",
+  "type": "object",
+  "properties": {
+    "percent": {
+      "type": "integer",
+      "description": "Remaining food as a percentage of the container (0-100).",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "percent"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Disconnect the named auth link and remove derived resources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authLinkId",
+    "etag"
+  ],
+  "properties": {
+    "authLinkId": {
+      "type": "string",
+      "description": "Full auth link ID."
+    },
+    "etag": {
+      "type": "string",
+      "description": "Current strong auth link etag."
+    }
+  }
+}

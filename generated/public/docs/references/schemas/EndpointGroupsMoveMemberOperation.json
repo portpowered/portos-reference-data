@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Moves one endpoint between distinct groups. Both references use their starting etags, shared with every other reference to these groups in this batch. The caller must be authorized to remove the member from the source, add it to the target and read the endpoint. Provider removal precedes addition. An exclusive add that would displace another group requires this operation rather than an implicit move.",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "operation",
+    "memberEndpointId",
+    "source",
+    "target"
+  ],
+  "properties": {
+    "requestId": {
+      "$ref": "/docs/references/schemas/BatchOperationRequestId.json"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "MOVE_MEMBER"
+      ],
+      "x-enum-varnames": [
+        "MoveMember"
+      ],
+      "description": "Operation discriminator."
+    },
+    "memberEndpointId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The existing endpoint to move."
+    },
+    "source": {
+      "$ref": "/docs/references/schemas/EndpointGroupEtagReference.json"
+    },
+    "target": {
+      "$ref": "/docs/references/schemas/EndpointGroupEtagReference.json"
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "BEST_EFFORT",
+      "description": "Provider synchronization policy; defaults to BEST_EFFORT."
+    }
+  }
+}

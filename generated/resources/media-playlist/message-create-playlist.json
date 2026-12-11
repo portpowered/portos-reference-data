@@ -1,4 +1,5 @@
 {
+  "description": "Create a playlist, optionally with an initial list of tracks.",
   "type": "object",
   "properties": {
     "name": {

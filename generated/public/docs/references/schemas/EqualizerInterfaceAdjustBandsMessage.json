@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Raise or lower the gain of equalizer bands relative to their current values.",
   "type": "object",
   "required": [
     "bands"

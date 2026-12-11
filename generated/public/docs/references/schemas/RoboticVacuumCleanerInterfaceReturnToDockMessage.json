@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Send the vacuum back to its dock.",
   "type": "object",
   "additionalProperties": false
 }

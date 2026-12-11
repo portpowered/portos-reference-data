@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Full customer document. Omit id to create; an id replaces an existing group. Membership is the complete desired effective member set, reconciled against provider truth through the group management engine.",
+  "required": [
+    "name",
+    "memberEndpointIds",
+    "enablement"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^port1/[^/]+/[^/]+/endpoint-groups/[^/]+$",
+      "description": "Existing canonical group ID; unknown IDs return 404. The server assigns IDs on create."
+    },
+    "name": {
+      "description": "A PLAIN display name with non-blank UTF-8 text of at most 256 bytes and no control characters.",
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/TypeValue.json"
+        }
+      ]
+    },
+    "memberEndpointIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "pattern": "^port1/[^/]+/[^/]+/endpoints/[^/]+$"
+      }
+    },
+    "enablement": {
+      "$ref": "/docs/references/schemas/Enablement.json"
+    }
+  }
+}

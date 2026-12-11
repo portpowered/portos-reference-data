@@ -6,9 +6,10 @@ description: >-
   setpoints and operating mode to show the current settings.
 messages:
   - name: adjust-target-temperature
-    description: null
+    description: Raise or lower the target temperature by an amount relative to its current value.
     directionality: in
     schema:
+      description: Raise or lower the target temperature by an amount relative to its current value.
       type: object
       required:
         - targetSetpointDelta
@@ -30,9 +31,14 @@ messages:
           title: TemperatureSetpoint
       additionalProperties: false
   - name: set-target-temperature
-    description: null
+    description: >-
+      Set the target temperature, or the lower and upper setpoints when the thermostat works to a
+      range.
     directionality: in
     schema:
+      description: >-
+        Set the target temperature, or the lower and upper setpoints when the thermostat works to a
+        range.
       type: object
       properties:
         targetSetpoint:
@@ -56,9 +62,10 @@ messages:
           $ref: '#/properties/lowerSetpoint'
       additionalProperties: false
   - name: set-thermostat-mode
-    description: null
+    description: Set the thermostat's mode.
     directionality: in
     schema:
+      description: Set the thermostat's mode.
       type: object
       required:
         - mode
@@ -74,8 +81,11 @@ messages:
       additionalProperties: false
 attributes:
   - name: lower-setpoint
-    description: null
+    description: The lower temperature setpoint the thermostat holds when it works to a range, with its scale.
     schema:
+      description: >-
+        The lower temperature setpoint the thermostat holds when it works to a range, with its
+        scale.
       type: object
       properties:
         value:
@@ -90,8 +100,9 @@ attributes:
         - scale
       additionalProperties: false
   - name: target-setpoint
-    description: null
+    description: The temperature the thermostat is set to hold, with its scale.
     schema:
+      description: The temperature the thermostat is set to hold, with its scale.
       type: object
       properties:
         value:
@@ -106,8 +117,9 @@ attributes:
         - scale
       additionalProperties: false
   - name: thermostat-mode
-    description: null
+    description: 'The mode the thermostat is in: heat, cool, auto, eco or off.'
     schema:
+      description: 'The mode the thermostat is in: heat, cool, auto, eco or off.'
       type: object
       properties:
         value:
@@ -122,8 +134,11 @@ attributes:
         - value
       additionalProperties: false
   - name: upper-setpoint
-    description: null
+    description: The upper temperature setpoint the thermostat holds when it works to a range, with its scale.
     schema:
+      description: >-
+        The upper temperature setpoint the thermostat holds when it works to a range, with its
+        scale.
       type: object
       properties:
         value:

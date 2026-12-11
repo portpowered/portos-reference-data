@@ -6,21 +6,24 @@ description: >-
   an entryway before requesting a change.
 messages:
   - name: lock
-    description: null
+    description: Lock the lock.
     directionality: in
     schema:
+      description: Lock the lock.
       type: object
       additionalProperties: false
   - name: unlock
-    description: null
+    description: Unlock the lock.
     directionality: in
     schema:
+      description: Unlock the lock.
       type: object
       additionalProperties: false
 attributes:
   - name: lock-state
-    description: null
+    description: Whether the lock is locked or unlocked.
     schema:
+      description: Whether the lock is locked or unlocked.
       type: object
       properties:
         value:

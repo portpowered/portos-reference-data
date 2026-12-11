@@ -1,4 +1,5 @@
 {
+  "description": "Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.",
   "type": "object",
   "additionalProperties": false
 }

@@ -8,7 +8,7 @@ Registration alone gives no device access. Wait for user consent and validate th
 
 ## Existing connector or MCP
 
-Use [the shared connection guide](/docs/for-ai/guides/connect-agent.md) to select the transport and only the components your client needs. REST and MCP use different OAuth resources; choose before authorization and retain the resource through exchange and refresh.
+Use [discovery and transport](/docs/for-ai/guides/oauth-discovery.md) to select the transport, then read only the components your client needs. Each AI client has a setup guide with its settings and a copyable prompt, such as [Muse](https://portoperatingsystem.com/docs/guides/ai/how-to-connect-muse/). REST and MCP use different OAuth resources; choose before authorization and retain the resource through exchange and refresh.
 
 ## Documentation tree: look up what you need
 

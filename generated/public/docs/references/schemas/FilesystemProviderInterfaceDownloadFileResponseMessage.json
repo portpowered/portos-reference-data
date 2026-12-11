@@ -18,6 +18,15 @@
       "type": "string",
       "format": "date-time",
       "description": "Expiration of the download URL, if supplied by the provider."
+    },
+    "mimeType": {
+      "type": "string",
+      "description": "Media type of the returned content, when the provider reports it."
+    },
+    "size": {
+      "type": "integer",
+      "format": "int64",
+      "description": "Size in bytes of the returned content, when the provider reports it."
     }
   },
   "required": [

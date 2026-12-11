@@ -31,6 +31,11 @@
         "PENDING",
         "APPLIED",
         "FAILED"
+      ],
+      "x-enum-varnames": [
+        "SecurityPinRecordProvisioningStatusPENDING",
+        "SecurityPinRecordProvisioningStatusAPPLIED",
+        "SecurityPinRecordProvisioningStatusFAILED"
       ]
     }
   },

@@ -1,0 +1,16 @@
+{
+  "description": "The extractor hood fan speed, as a percentage from 0 to 100.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "integer",
+      "description": "Fan speed percentage (0-100)",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

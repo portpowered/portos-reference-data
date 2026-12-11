@@ -2,19 +2,20 @@ name: speech-audio-generation
 namespace: port1/systems/zero/capability-interfaces/speech-audio-generation
 version: '1.0'
 description: >-
-  Speech audio generation turns an input into speech audio and returns it as a short-lived URL or
-  inline base64, chosen with responseFormat. Use the result when an integration needs an audio file
-  it can pass to a player.
+  Speech audio generation turns text into speech audio with a model from the model catalog and
+  returns it as a short-lived URL or inline base64, chosen with responseFormat. Choose a voice, and
+  where the model supports it delivery tags or style instructions. Use the result when an
+  integration needs an audio file it can pass to a player.
 messages:
   - name: audio-generated
     description: >-
       The speech audio synthesized by generate-speech, as a short-lived URL or inline base64
-      according to the request's responseFormat
+      according to the request's responseFormat.
     directionality: out
     schema:
       description: >-
         The speech audio synthesized by generate-speech, as a short-lived URL or inline base64
-        according to the request's responseFormat
+        according to the request's responseFormat.
       type: object
       required:
         - audio
@@ -22,12 +23,8 @@ messages:
         audio:
           type: object
           description: >-
-            One binary media result (audio or image). Exactly one of `data` (base64, inline) or
-            `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a
-            result that carries both or neither. A plugin may return the vendor's fetchable `url`
-            without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the
-            caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor
-            URL.
+            One binary media result (audio, image or video). Exactly one of `data` (inline base64)
+            or `url` (a short-lived Port OS URL with `expiresAt`) is present.
           properties:
             mimeType:
               type: string
@@ -40,6 +37,7 @@ messages:
                 - image/png
                 - image/jpeg
                 - image/webp
+                - video/mp4
               example: audio/mpeg
             byteLength:
               type: integer
@@ -77,26 +75,38 @@ messages:
       additionalProperties: false
       title: SpeechAudioGenerationInterfaceAudioGeneratedMessage
   - name: generate-speech
-    description: null
+    description: >-
+      Turn text into speech audio using a model and voice from the model catalog. With
+      responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.
     directionality: in
     schema:
+      description: >-
+        Turn text into speech audio using a model and voice from the model catalog. With
+        responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.
       type: object
       required:
+        - model
         - text
       properties:
+        model:
+          type: string
+          description: Model identifier from the model catalog (query-models). An unknown model is rejected.
         text:
           type: string
           description: The text content to synthesize into speech audio
-        speakerEmbeddingUrl:
+        voice:
           type: string
-          description: URL or base64 data URI of the speaker embedding for voice characteristics
+          description: Voice from the model catalog entry. Omit for the vendor default voice.
+        styleInstructions:
+          type: string
+          description: >-
+            Delivery direction separate from the spoken text, for models whose catalog entry
+            supports it
         responseFormat:
           type: string
           description: >-
-            How a request wants binary media (audio or image) returned. URL returns a short-lived
-            signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64
-            returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which
-            case use URL.
+            How a request wants binary media (audio or image) returned. URL is a short-lived Port OS
+            URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
           enum:
             - URL
             - BASE64

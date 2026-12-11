@@ -6,9 +6,10 @@ description: >-
   individual button presses.
 messages:
   - name: send-key
-    description: null
+    description: Send a key press to the device, as a remote control would.
     directionality: in
     schema:
+      description: Send a key press to the device, as a remote control would.
       type: object
       properties:
         keyCode:
@@ -55,7 +56,9 @@ messages:
             - POWER
             - SLEEP
             - WAKE
-          description: Key code to send
+          description: >-
+            Key code to send. The route configuration supportedKeys lists the keys this device
+            accepts; any other key is refused before dispatch.
       required:
         - keyCode
       additionalProperties: false

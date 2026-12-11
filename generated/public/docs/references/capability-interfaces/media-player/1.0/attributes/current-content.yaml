@@ -13,10 +13,9 @@ properties:
       nativeIdentity:
         type: object
         description: >-
-          Observed Sonos music-service coordinates for the current item, scoped
-          to the reporting route and authorized connection. This identity is not
-          a portable catalog ID, playable URL or authorization to play content.
-          Preserve opaque values exactly; do not decode or log them.
+          Observed Sonos music-service coordinates for the current item. Not a
+          portable catalog ID or playable URL; keep the opaque values exactly as
+          reported.
         required:
           - integration
           - objectId

@@ -1,0 +1,20 @@
+description: >-
+  Confirms that a new scene was saved for the selected room or group. The scene
+  is available to recall on that same target; creation does not activate it or
+  establish that any light changed state.
+type: object
+properties:
+  sceneId:
+    type: string
+    minLength: 1
+    description: Saved scene identifier to pass to the activate message on the same target
+  name:
+    type: string
+    minLength: 1
+    maxLength: 128
+    pattern: \S
+    description: Name of the saved scene
+required:
+  - sceneId
+  - name
+additionalProperties: false

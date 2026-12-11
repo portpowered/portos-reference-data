@@ -52,28 +52,7 @@ get:
       content:
         application/json:
           schema:
-            type: object
-            required:
-              - client_id
-              - client_name
-              - redirect_uri
-              - resource
-              - scopes
-            properties:
-              client_id:
-                type: string
-              client_name:
-                type: string
-              redirect_uri:
-                type: string
-                format: uri
-              resource:
-                type: string
-                format: uri
-              scopes:
-                type: array
-                items:
-                  type: string
+            $ref: /docs/references/schemas/OAuthAuthorizationRequestDetails.json
           example:
             client_id: dcr_example
             client_name: Example agent
@@ -88,6 +67,6 @@ get:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [OAuthAuthorizationRequestDetails.json](/docs/references/schemas/OAuthAuthorizationRequestDetails.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

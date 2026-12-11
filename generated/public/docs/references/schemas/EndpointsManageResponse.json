@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "results",
+    "errors"
+  ],
+  "properties": {
+    "status": {
+      "$ref": "/docs/references/schemas/BatchResponseStatus.json"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointManageResult.json"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/BatchItemError.json"
+      }
+    }
+  },
+  "description": "Committed endpoint results or every rejected operation; a failed batch commits no customer changes."
+}

@@ -1,0 +1,17 @@
+description: >-
+  Whether the device is under remote control. ACTIVE means it accepts move
+  messages now. A session turns INACTIVE after about 30 s without a move; the
+  next move re-enters it.
+type: object
+properties:
+  value:
+    type: string
+    enum:
+      - ACTIVE
+      - INACTIVE
+    description: >-
+      ACTIVE when the device is under remote control and accepts move messages
+      now; INACTIVE when it does not.
+required:
+  - value
+additionalProperties: false

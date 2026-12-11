@@ -6,9 +6,10 @@ description: >-
   keep playback controls in step with the device.
 messages:
   - name: adjust-volume
-    description: null
+    description: Raise or lower the volume by an amount relative to its current value.
     directionality: in
     schema:
+      description: Raise or lower the volume by an amount relative to its current value.
       type: object
       required:
         - volumeDelta
@@ -17,9 +18,10 @@ messages:
           type: number
       additionalProperties: false
   - name: set-mute
-    description: null
+    description: Mute or unmute the speaker.
     directionality: in
     schema:
+      description: Mute or unmute the speaker.
       type: object
       required:
         - mute
@@ -28,9 +30,10 @@ messages:
           type: boolean
       additionalProperties: false
   - name: set-volume
-    description: null
+    description: Set the speaker volume to a specific value.
     directionality: in
     schema:
+      description: Set the speaker volume to a specific value.
       type: object
       required:
         - volume
@@ -42,8 +45,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: muted
-    description: null
+    description: Whether the speaker is muted.
     schema:
+      description: Whether the speaker is muted.
       type: object
       properties:
         value:
@@ -52,8 +56,9 @@ attributes:
         - value
       additionalProperties: false
   - name: volume
-    description: null
+    description: The speaker volume.
     schema:
+      description: The speaker volume.
       type: object
       properties:
         value:

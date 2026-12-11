@@ -1,4 +1,5 @@
 {
+  "description": "Lower the color temperature of the light by one step, for a warmer tone.",
   "type": "object",
   "additionalProperties": false
 }

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "etag",
+    "targetId",
+    "targetEtag"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "etag": {
+      "type": "string"
+    },
+    "targetId": {
+      "type": "string"
+    },
+    "targetEtag": {
+      "type": "string"
+    }
+  },
+  "description": "Source and target identities with their versions observed at the start of the atomic merge batch."
+}

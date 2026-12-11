@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/control-route-groups-provider",
+  "x-name": "group-routes-changed",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "Provider read-back after a group create, delete, membership change or rename: the full state of every affected surviving group route, and the retired route IDs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "groupRoutes",
+    "retiredPluginRouteIds"
+  ],
+  "properties": {
+    "groupRoutes": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/GroupRoute.json"
+      },
+      "description": "Full current provider state of every affected surviving group route."
+    },
+    "retiredPluginRouteIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Provider-native pluginRouteIds of affected group routes confirmed absent after the mutation, including a delete whose target was already absent."
+    }
+  }
+}

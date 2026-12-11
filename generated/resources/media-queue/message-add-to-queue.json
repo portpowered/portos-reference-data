@@ -1,0 +1,24 @@
+{
+  "description": "Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates.",
+  "type": "object",
+  "properties": {
+    "mediaId": {
+      "title": "MediaId",
+      "type": "string",
+      "minLength": 1,
+      "example": "portos-media://portoperatingsystem.com/spotify/audio/track/Ab123",
+      "pattern": "^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\\s]|%[0-9A-Fa-f]{2})+|https?://[^\\s]+|portos://[^\\s]+)$",
+      "description": "Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase."
+    },
+    "queueVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Opaque revision from get-queue, required when the route declares requiresQueueVersion. A conflict requires a fresh read, not automatic replay."
+    }
+  },
+  "required": [
+    "mediaId"
+  ],
+  "additionalProperties": false
+}

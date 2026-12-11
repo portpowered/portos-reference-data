@@ -7,8 +7,14 @@ Open user consent for a resource-bound public client
 Browser entry for registered DCR or CIMD clients. Redirects to the
 sign-in and consent UI. The client must start its registered callback listener
 first, generate random state and an S256 challenge, and wait for the user.
-Validate callback state and iss before exchanging the code. CIMD client IDs
-must match the deployment allowlist; arbitrary client metadata URLs are rejected.
+Validate callback state and iss before exchanging the code. A CIMD client_id
+is an HTTPS, non-loopback URL of a metadata document that the server fetches
+(size-limited). The document must repeat the URL as client_id, name the client,
+list HTTPS redirect_uris that pass the server's redirect rules, and declare
+either public authentication (none) or private_key_jwt with an RS256 or ES256
+signing algorithm and an HTTPS jwks_uri. The redirect_uri you send must be one
+of the listed redirect_uris. Any other metadata is rejected with invalid_client.
+There is no per-deployment allowlist of CIMD client URLs.
 
 
 ## Authorization
@@ -38,8 +44,14 @@ get:
     Browser entry for registered DCR or CIMD clients. Redirects to the
     sign-in and consent UI. The client must start its registered callback listener
     first, generate random state and an S256 challenge, and wait for the user.
-    Validate callback state and iss before exchanging the code. CIMD client IDs
-    must match the deployment allowlist; arbitrary client metadata URLs are rejected.
+    Validate callback state and iss before exchanging the code. A CIMD client_id
+    is an HTTPS, non-loopback URL of a metadata document that the server fetches
+    (size-limited). The document must repeat the URL as client_id, name the client,
+    list HTTPS redirect_uris that pass the server's redirect rules, and declare
+    either public authentication (none) or private_key_jwt with an RS256 or ES256
+    signing algorithm and an HTTPS jwks_uri. The redirect_uri you send must be one
+    of the listed redirect_uris. Any other metadata is rejected with invalid_client.
+    There is no per-deployment allowlist of CIMD client URLs.
   parameters:
     - in: query
       name: client_id

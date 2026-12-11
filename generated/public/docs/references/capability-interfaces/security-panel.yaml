@@ -6,21 +6,32 @@ description: >-
   reports to show the status supplied by a connected panel.
 messages:
   - name: arm
-    description: null
+    description: >-
+      Arms the security panel. Send an empty object; unknown fields are rejected. Read the arm-state
+      attribute for the resulting mode.
     directionality: in
     schema:
+      description: >-
+        Arms the security panel. Send an empty object; unknown fields are rejected. Read the
+        arm-state attribute for the resulting mode.
       type: object
       additionalProperties: false
   - name: disarm
-    description: null
+    description: >-
+      Disarms the security panel. The body takes no fields: send an empty object ({}). Unknown
+      fields are rejected. Read the arm-state attribute to confirm it reports DISARMED.
     directionality: in
     schema:
+      description: >-
+        Disarms the security panel. The body takes no fields: send an empty object ({}). Unknown
+        fields are rejected. Read the arm-state attribute to confirm it reports DISARMED.
       type: object
       additionalProperties: false
 attributes:
   - name: arm-state
-    description: null
+    description: Whether the security panel is armed away, armed stay, armed night or disarmed.
     schema:
+      description: Whether the security panel is armed away, armed stay, armed night or disarmed.
       type: object
       properties:
         value:
@@ -34,8 +45,9 @@ attributes:
         - value
       additionalProperties: false
   - name: burglary-alarm
-    description: null
+    description: Whether the panel's burglary alarm is active.
     schema:
+      description: Whether the panel's burglary alarm is active.
       type: object
       properties:
         value:
@@ -47,8 +59,9 @@ attributes:
         - value
       additionalProperties: false
   - name: carbon-monoxide-alarm
-    description: null
+    description: Whether the panel's carbon monoxide alarm is active.
     schema:
+      description: Whether the panel's carbon monoxide alarm is active.
       type: object
       properties:
         value:
@@ -60,8 +73,11 @@ attributes:
         - value
       additionalProperties: false
   - name: delay-state
-    description: null
+    description: Whether the panel is in an entry delay or an exit delay, and how many seconds the delay lasts.
     schema:
+      description: >-
+        Whether the panel is in an entry delay or an exit delay, and how many seconds the delay
+        lasts.
       type: object
       properties:
         state:
@@ -89,8 +105,9 @@ attributes:
             title: SecurityPlayOrderItem
       additionalProperties: false
   - name: fire-alarm
-    description: null
+    description: Whether the panel's fire alarm is active.
     schema:
+      description: Whether the panel's fire alarm is active.
       type: object
       properties:
         value:
@@ -102,8 +119,9 @@ attributes:
         - value
       additionalProperties: false
   - name: siren-state
-    description: null
+    description: Whether the panel's siren is sounding, and the sounds it plays.
     schema:
+      description: Whether the panel's siren is sounding, and the sounds it plays.
       type: object
       properties:
         state:
@@ -128,8 +146,9 @@ attributes:
             title: SecurityPlayOrderItem
       additionalProperties: false
   - name: water-alarm
-    description: null
+    description: Whether the panel's water alarm is active.
     schema:
+      description: Whether the panel's water alarm is active.
       type: object
       properties:
         value:

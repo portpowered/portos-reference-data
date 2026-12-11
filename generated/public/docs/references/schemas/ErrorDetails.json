@@ -7,6 +7,10 @@
       "type": "string",
       "description": "Port OS endpoint ID involved in the failed dispatch."
     },
+    "discoveryEndpointId": {
+      "type": "string",
+      "description": "Port OS provider endpoint (type ENDPOINT_PLUGIN) of the connection to send `discover-routes` to when `code` is `TARGET_UNSUPPORTED` because the route must be rediscovered."
+    },
     "pluginId": {
       "type": "string",
       "description": "Port OS plugin ID that reported the failure."

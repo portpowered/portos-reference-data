@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/generative-ui",
+  "x-name": "get-components",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "x-state-changing": false,
+  "externalDocs": {
+    "description": "A2UI component reference",
+    "url": "https://a2ui.org/reference/components/"
+  },
+  "description": "List the components, catalog ids, payload limit and screen of this device. Call this first; it works while the device sleeps.",
+  "type": "object",
+  "additionalProperties": false
+}

@@ -4,7 +4,7 @@ DELETE `/{namespace}/{principalType}/{principalId}/subscriptions/{subscriptionId
 
 Delete Subscription
 
-Delete a subscription.
+Deletes an existing subscription with If-Match and Idempotency-Key. Committed responses replay for 24 hours before target lookup; first deletes of unknown ids return 404.
 
 
 ## Authorization
@@ -30,9 +30,12 @@ delete:
   tags:
     - Subscriptions
   operationId: deleteSubscription
-  description: |
-    Delete a subscription.
+  description: >
+    Deletes an existing subscription with If-Match and Idempotency-Key. Committed responses replay
+    for 24 hours before target lookup; first deletes of unknown ids return 404.
   parameters:
+    - $ref: /docs/references/parameters/IdempotencyKey.json
+    - $ref: /docs/references/parameters/IfMatch.json
     - name: namespace
       required: true
       in: path
@@ -61,7 +64,17 @@ delete:
     '200':
       description: Subscription deleted successfully
     '400':
-      description: Invalid request payload
+      description: Invalid request or missing Idempotency-Key.
+    '404':
+      description: Subscription does not exist.
+    '409':
+      description: Request with this key is still in flight.
+    '412':
+      description: If-Match does not match the current version.
+    '422':
+      description: Idempotency-Key was used with a different payload.
+    '428':
+      description: If-Match is required.
     '500':
       description: Internal server error
   x-portos-delegated: true
@@ -75,6 +88,7 @@ delete:
 
 ## Linked components
 
-This operation uses inline schemas.
+- [IdempotencyKey.json](/docs/references/parameters/IdempotencyKey.json)
+- [IfMatch.json](/docs/references/parameters/IfMatch.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

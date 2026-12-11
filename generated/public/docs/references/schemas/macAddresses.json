@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "maxItems": 8,
+  "uniqueItems": true,
+  "items": {
+    "type": "string",
+    "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$",
+    "description": "One unicast MAC address, lowercase and colon-separated, for example c4:38:75:cb:b2:d4."
+  },
+  "description": "Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them."
+}

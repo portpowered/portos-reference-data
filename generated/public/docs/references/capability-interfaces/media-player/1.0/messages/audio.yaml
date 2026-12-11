@@ -1,3 +1,6 @@
+description: >-
+  Audio data the player sends, with the stream ID, sequence, and whether it is
+  the final chunk.
 type: object
 properties:
   audioData:
@@ -10,7 +13,7 @@ properties:
     default: false
   sequenceId:
     type: integer
-    description: Number of audio channels
+    description: Sequence ID for this audio stream
   streamId:
     type: string
     description: Audio stream ID

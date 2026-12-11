@@ -1,0 +1,9 @@
+description: Whether slow feeding is on.
+type: object
+properties:
+  enabled:
+    type: boolean
+    description: true when the feeder dispenses each serving gradually.
+required:
+  - enabled
+additionalProperties: false

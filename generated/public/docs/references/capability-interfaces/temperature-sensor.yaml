@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: operation-mode
-    description: null
+    description: The operation mode the temperature sensor reports.
     schema:
+      description: The operation mode the temperature sensor reports.
       type: object
       properties:
         value:
@@ -17,8 +18,9 @@ attributes:
         - value
       additionalProperties: false
   - name: temperature
-    description: null
+    description: The temperature the sensor measures, with its scale.
     schema:
+      description: The temperature the sensor measures, with its scale.
       type: object
       properties:
         value:

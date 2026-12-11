@@ -1,5 +1,5 @@
 description: >-
-  Request to report attributes of a control route sent from port OS to the
+  Request to report attributes of a control route sent from Port OS to the
   control routes provider
 type: object
 properties:

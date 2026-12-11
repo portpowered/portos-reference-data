@@ -1,0 +1,20 @@
+{
+  "description": "Current cleaning type. CUSTOM when the robot uses a native mode with no equivalent value.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "description": "What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.",
+      "enum": [
+        "VACUUM",
+        "MOP",
+        "VACUUM_AND_MOP",
+        "CUSTOM"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

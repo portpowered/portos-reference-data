@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Assurance of passive Sonos telemetry. The body is not authenticated, so it is never proof of audible delivery.",
+  "properties": {
+    "integration": {
+      "type": "string",
+      "x-enum-varnames": [
+        "ClipSourceSonos"
+      ],
+      "enum": [
+        "SONOS"
+      ],
+      "description": "Integration that supplied the observation."
+    },
+    "assurance": {
+      "type": "string",
+      "x-enum-varnames": [
+        "ClipPassiveHeaderAuth"
+      ],
+      "enum": [
+        "PASSIVE_HEADER_AUTH"
+      ],
+      "description": "Signed headers were verified against configured application credentials; the body remains unsigned."
+    },
+    "payloadIntegrity": {
+      "type": "boolean",
+      "enum": [
+        false
+      ],
+      "description": "Always false because Sonos does not sign the callback payload."
+    }
+  },
+  "required": [
+    "integration",
+    "assurance",
+    "payloadIntegrity"
+  ],
+  "additionalProperties": false
+}

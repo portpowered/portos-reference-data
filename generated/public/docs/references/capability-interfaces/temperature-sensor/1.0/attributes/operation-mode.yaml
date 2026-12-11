@@ -1,3 +1,4 @@
+description: The operation mode the temperature sensor reports.
 type: object
 properties:
   value:

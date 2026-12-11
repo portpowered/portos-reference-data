@@ -1,0 +1,13 @@
+description: >-
+  Set how many times the feeder plays its recorded voice prompt when it feeds. 0
+  turns the prompt off.
+type: object
+properties:
+  repetitions:
+    type: integer
+    description: Number of times the voice prompt plays per feeding (0-10).
+    minimum: 0
+    maximum: 10
+required:
+  - repetitions
+additionalProperties: false

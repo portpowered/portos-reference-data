@@ -1,2 +1,6 @@
+description: >-
+  Put the device into remote control so it accepts move messages, driving a
+  docked device off its dock. Returns once the device is under remote control
+  and standing still.
 type: object
 additionalProperties: false

@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-player",
+  "x-name": "now-playing",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Media identity observed on this route. Active false means the provider session is on another target; it does not prove the speaker is silent through other providers.",
+  "type": "object",
+  "properties": {
+    "active": {
+      "type": "boolean"
+    },
+    "mediaId": {
+      "$ref": "/docs/references/schemas/MediaId.json"
+    },
+    "contextMediaId": {
+      "$ref": "/docs/references/schemas/MediaId.json"
+    },
+    "name": {
+      "type": "string"
+    },
+    "provider": {
+      "description": "Media service holding the active session, when the route can name it. Omitted when the app is not a known service; use appId then.",
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/MediaProvider.json"
+        }
+      ]
+    },
+    "appId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Device-native identifier of the app that holds the session, such as an Android package name (com.google.android.youtube.tv). Opaque; compare for equality only."
+    },
+    "positionMs": {
+      "description": "Provider-observed position within the current media item, in milliseconds. Omitted when unknown.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "queuePosition": {
+      "description": "1-based position of the current item in the session's queue, such as the image a show-images slideshow shows. Omitted when the session has no queue the route can read.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "queueLength": {
+      "description": "Number of items in the session's queue, such as the images of a show-images slideshow. Omitted when the session has no queue the route can read.",
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "active"
+  ],
+  "additionalProperties": false
+}

@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "Audio data the player sends, with the stream ID, sequence, and whether it is the final chunk.",
   "type": "object",
   "properties": {
     "audioData": {
@@ -19,7 +20,7 @@
     },
     "sequenceId": {
       "type": "integer",
-      "description": "Number of audio channels"
+      "description": "Sequence ID for this audio stream"
     },
     "streamId": {
       "type": "string",

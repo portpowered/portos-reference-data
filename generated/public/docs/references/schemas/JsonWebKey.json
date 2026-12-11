@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "kty": {
+      "type": "string",
+      "description": "Key type",
+      "example": "RSA"
+    },
+    "alg": {
+      "type": "string",
+      "description": "Algorithm",
+      "example": "RS256"
+    },
+    "kid": {
+      "type": "string",
+      "description": "Key ID"
+    },
+    "use": {
+      "type": "string",
+      "description": "Public key use",
+      "example": "sig"
+    },
+    "n": {
+      "type": "string",
+      "description": "RSA modulus (Base64url encoded)"
+    },
+    "e": {
+      "type": "string",
+      "description": "RSA exponent (Base64url encoded)"
+    }
+  }
+}

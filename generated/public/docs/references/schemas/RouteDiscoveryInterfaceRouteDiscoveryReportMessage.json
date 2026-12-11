@@ -31,6 +31,7 @@
     },
     "relationships": {
       "type": "array",
+      "description": "Provider relationships excluding output-only MEMBER_OF edges. Report native group membership in groupRoutes[].memberPluginRouteIds; use group management APIs for customer intent.",
       "items": {
         "$ref": "/docs/references/schemas/PluginDiscoveryRelationship.json"
       }

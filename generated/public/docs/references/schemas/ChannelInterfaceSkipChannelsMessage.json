@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Move forward or backward through the channel list by a number of channels.",
   "type": "object",
   "required": [
     "channelCount"

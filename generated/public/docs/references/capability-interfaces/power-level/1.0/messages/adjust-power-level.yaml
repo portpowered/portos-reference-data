@@ -1,3 +1,4 @@
+description: Raise or lower the power level by an amount relative to its current value.
 type: object
 required:
   - powerLevelDelta

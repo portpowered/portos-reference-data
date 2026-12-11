@@ -7,7 +7,10 @@ import (
 	"io/fs"
 )
 
-//go:embed generated/public
+// The documentation tree only: the device catalog under generated/public/devices is served by the
+// website and is neither published nor embedded.
+//
+//go:embed generated/public/llms.txt generated/public/auth.md generated/public/docs
 var embedded embed.FS
 
 // Files returns the public release tree with URL-relative paths.

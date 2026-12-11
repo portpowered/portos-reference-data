@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "A print job and how far it has got.",
+  "properties": {
+    "jobId": {
+      "$ref": "/docs/references/schemas/PrintJobId.json"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "HELD",
+        "PROCESSING",
+        "STOPPED",
+        "CANCELED",
+        "ABORTED",
+        "COMPLETED"
+      ],
+      "description": "PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed, COMPLETED printed."
+    },
+    "pagesCompleted": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Pages printed so far, when the printer reports it."
+    }
+  },
+  "required": [
+    "jobId",
+    "state"
+  ],
+  "additionalProperties": false
+}

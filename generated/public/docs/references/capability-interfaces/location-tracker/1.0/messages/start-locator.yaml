@@ -1,2 +1,3 @@
+description: Start the tracker's locator signal so you can find it.
 type: object
 additionalProperties: false

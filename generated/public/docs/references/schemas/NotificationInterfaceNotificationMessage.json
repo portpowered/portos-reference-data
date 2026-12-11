@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
+  "description": "A notification delivered to target users, with its title, body, priority and delivery channels.",
   "type": "object",
   "properties": {
     "notificationId": {

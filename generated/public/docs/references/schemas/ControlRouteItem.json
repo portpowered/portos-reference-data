@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "A control route item with associated plugin route and attributes",
+  "description": "A control route item with its plugin route and attributes. The optional error says why not all attributes could be read, and answers every requested attribute the report omits.",
   "properties": {
     "associatedPluginRouteId": {
       "type": "string"
@@ -14,11 +14,14 @@
     },
     "unavailableAttributes": {
       "type": "array",
-      "description": "Exact attributes freshly found unavailable by a successful correlated native-group report-attributes read. Presence, including an empty list, is unsupported for endpoint, capability-query, proactive or uncorrelated reports. These identities carry no value or sample time; omission is not an unavailable acknowledgement. Upgrade consuming hosts before providers emit this field.",
+      "description": "Attributes freshly found unavailable by a correlated native-group report-attributes read. Unsupported for other report kinds.",
       "uniqueItems": true,
       "items": {
         "$ref": "/docs/references/schemas/AttributeSelection.json"
       }
+    },
+    "error": {
+      "$ref": "/docs/references/schemas/PluginDispatchError.json"
     }
   },
   "required": [

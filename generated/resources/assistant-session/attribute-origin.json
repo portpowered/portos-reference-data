@@ -1,0 +1,17 @@
+{
+  "description": "How the active session started. WAKE: someone in the room said the wake word or touched the device. REMOTE: an agent sent start-session. Not reported while no session is active.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "WAKE",
+        "REMOTE"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

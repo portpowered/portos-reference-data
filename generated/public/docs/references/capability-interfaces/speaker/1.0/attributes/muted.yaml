@@ -1,3 +1,4 @@
+description: Whether the speaker is muted.
 type: object
 properties:
   value:

@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/image-generation",
+  "x-name": "generate-image",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Generates one image from a text prompt",
+  "type": "object",
+  "required": [
+    "model",
+    "prompt"
+  ],
+  "properties": {
+    "model": {
+      "type": "string",
+      "description": "Model identifier from the model catalog (query-models). An unknown model is rejected."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Text describing the image to generate"
+    },
+    "aspectRatio": {
+      "type": "string",
+      "description": "Aspect ratio as width:height, for example 16:9. Must be one the model lists in the model catalog."
+    },
+    "resolution": {
+      "$ref": "/docs/references/schemas/ImageResolution.json"
+    },
+    "responseFormat": {
+      "$ref": "/docs/references/schemas/BinaryResponseFormat.json"
+    }
+  },
+  "additionalProperties": false
+}

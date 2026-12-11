@@ -1,0 +1,194 @@
+name: media-queue
+namespace: port1/systems/zero/capability-interfaces/media-queue
+version: '1.0'
+description: >-
+  Active audio queue controls on one playback route. Saved playlists use media-playlist. Advertise
+  only implemented messages; a read may return a provider-limited window.
+messages:
+  - name: add-to-queue
+    description: >-
+      Append one audio item to the active queue on the addressed playback route without restarting
+      playback. Repeated requests add duplicates.
+    directionality: in
+    schema:
+      description: >-
+        Append one audio item to the active queue on the addressed playback route without restarting
+        playback. Repeated requests add duplicates.
+      type: object
+      properties:
+        mediaId:
+          title: MediaId
+          type: string
+          minLength: 1
+          example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
+          pattern: >-
+            ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
+          description: >-
+            Exact provider resource identity,
+            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+            Copy it from search or library discovery; never send a search phrase.
+        queueVersion:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: >-
+            Opaque revision from get-queue, required when the route declares requiresQueueVersion. A
+            conflict requires a fresh read, not automatic replay.
+      required:
+        - mediaId
+      additionalProperties: false
+  - name: get-queue
+    description: >-
+      Read the active audio queue for the addressed playback route. Returns queue-contents. Does not
+      activate a device or transfer playback; a different active target is an error.
+    directionality: in
+    schema:
+      description: >-
+        Read the active audio queue for the addressed playback route. Returns queue-contents. Does
+        not activate a device or transfer playback; a different active target is an error.
+      type: object
+      additionalProperties: false
+  - name: play-queue
+    description: >-
+      Start an ordered audio selection on the addressed playback route, possibly interrupting
+      playback. It is a playback sequence, not a saved playlist; acceptance does not prove playback.
+    directionality: in
+    schema:
+      description: >-
+        Start an ordered audio selection on the addressed playback route, possibly interrupting
+        playback. It is a playback sequence, not a saved playlist; acceptance does not prove
+        playback.
+      type: object
+      properties:
+        mediaIds:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: Exact playable media IDs in playback order. Repeated IDs intentionally repeat an item.
+          items:
+            title: MediaId
+            type: string
+            minLength: 1
+            example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
+            pattern: >-
+              ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
+            description: >-
+              Exact provider resource identity,
+              portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+              Copy it from search or library discovery; never send a search phrase.
+      required:
+        - mediaIds
+      additionalProperties: false
+  - name: queue-contents
+    description: >-
+      Observed queue items in playback order, including intentional duplicates. This is a
+      point-in-time provider observation; it is not a saved playlist or proof of audible output.
+    directionality: out
+    schema:
+      description: >-
+        Observed queue items in playback order, including intentional duplicates. This is a
+        point-in-time provider observation; it is not a saved playlist or proof of audible output.
+      type: object
+      properties:
+        currentMediaId:
+          title: MediaId
+          type: string
+          minLength: 1
+          example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
+          pattern: >-
+            ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
+          description: >-
+            Exact provider resource identity,
+            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+            Copy it from search or library discovery; never send a search phrase.
+        mediaIds:
+          type: array
+          description: Upcoming media IDs in provider playback order. The currently playing item is separate.
+          items:
+            $ref: '#/properties/currentMediaId'
+        complete:
+          type: boolean
+          description: >-
+            True only when these items describe the whole upcoming queue. False means the provider
+            supplies a bounded window without a continuation cursor; do not treat omitted items as
+            absent.
+        queueVersion:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: >-
+            Opaque queue revision for conditional edits when the route requires it. A revision
+            describes hosted contents, not audible playback or player refresh completion.
+      required:
+        - mediaIds
+        - complete
+      additionalProperties: false
+attributes: []
+configuration:
+  description: >-
+    Active audio queue controls on one playback route. Saved playlists use media-playlist. Advertise
+    only implemented messages; a read may return a provider-limited window.
+  type: object
+  properties:
+    supportedMediaResources:
+      type: array
+      description: Exact media identities accepted by this route's queue controls.
+      items:
+        title: SupportedMediaResource
+        description: A provider, media type and resource-kind combination accepted by a control route.
+        type: object
+        properties:
+          provider:
+            type: string
+            description: >-
+              Media service identifier. A provider enum value does not imply that every endpoint
+              supports that service; use the endpoint's advertised provider lists.
+            enum:
+              - SPOTIFY
+              - AMAZON_MUSIC
+              - APPLE_MUSIC
+              - AUDIBLE
+              - TUNE_IN
+              - PANDORA
+              - IHEART_RADIO
+              - SIRIUSXM
+              - DEEZER
+              - TIDAL
+              - YOUTUBE
+              - NETFLIX
+              - PRIME_VIDEO
+              - DAILYMOTION
+          mediaType:
+            type: string
+            enum:
+              - AUDIO
+              - VIDEO
+              - IMAGE
+          resourceKinds:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              type: string
+              description: Lowercase resource-kind segment from the provider URI.
+        required:
+          - provider
+          - mediaType
+          - resourceKinds
+        additionalProperties: false
+    maxItemsPerPlay:
+      type: integer
+      minimum: 1
+      maximum: 100
+      description: Maximum ordered items accepted by play-queue in one request.
+    requiresQueueVersion:
+      type: boolean
+      description: >-
+        Whether add-to-queue requires queueVersion copied from a fresh get-queue result to reject
+        concurrent edits.
+  additionalProperties: false
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

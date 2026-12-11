@@ -1,3 +1,4 @@
+description: The mode the pump is running in.
 type: object
 properties:
   value:

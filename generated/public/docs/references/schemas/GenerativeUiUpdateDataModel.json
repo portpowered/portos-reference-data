@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Sets the value at `path` in the data model (the whole model when `path` is omitted or `/`). `value` is required, as in A2UI v1.0; an explicit null deletes the key at `path`.",
+  "required": [
+    "surfaceId",
+    "value"
+  ],
+  "properties": {
+    "surfaceId": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string",
+      "description": "A JSON Pointer such as `/timer/label`."
+    },
+    "value": {
+      "description": "Any JSON value. Required; an explicit null deletes the entry at the path."
+    }
+  },
+  "additionalProperties": false
+}

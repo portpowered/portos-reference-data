@@ -1,0 +1,84 @@
+description: >-
+  Generative UI shows an agent-written screen on a device, such as a cooking timer or a shopping
+  list on a TV. Read the components and screen size first, show a surface, change it in place and
+  close it; read it back to confirm what is on screen.
+type: object
+required:
+  - catalogVersion
+  - catalogIds
+  - maxPayloadBytes
+  - display
+  - supportedComponents
+properties:
+  catalogVersion:
+    type: string
+    description: The A2UI version the device renders. Always 1.0.
+  catalogIds:
+    type: array
+    minItems: 1
+    maxItems: 8
+    items:
+      type: string
+    description: >-
+      The A2UI catalogs the device renders, for example the basic catalog, the Port OS TV catalog
+      (which adds Timer) or the device's own catalog. createSurface names one of them.
+  maxPayloadBytes:
+    type: integer
+    minimum: 1
+    description: >-
+      The most bytes of compact JSON one call's `a2ui` may carry. Port OS refuses a larger call
+      before sending it.
+  display:
+    type: object
+    description: >-
+      The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing
+      distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
+    required:
+      - widthPx
+      - heightPx
+      - widthDp
+      - heightDp
+      - density
+      - safeAreaInsetDp
+      - viewingDistance
+    properties:
+      widthPx:
+        type: integer
+        minimum: 1
+        description: Width in pixels of the panel the app renders to.
+      heightPx:
+        type: integer
+        minimum: 1
+        description: Height in pixels of the panel the app renders to.
+      widthDp:
+        type: integer
+        minimum: 1
+        description: Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV.
+      heightDp:
+        type: integer
+        minimum: 1
+        description: Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV.
+      density:
+        type: number
+        minimum: 0.1
+        description: Pixels per dp.
+      safeAreaInsetDp:
+        type: integer
+        minimum: 0
+        description: The overscan margin, in dp, that the renderer keeps clear on every edge.
+      viewingDistance:
+        type: string
+        enum:
+          - TEN_FOOT
+          - ARM_LENGTH
+        description: >-
+          How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a
+          counter-top screen read up close, such as an Echo Show.
+    additionalProperties: false
+    title: GenerativeUiDisplay
+  supportedComponents:
+    type: array
+    items:
+      type: string
+    description: Names of the components the device can render.
+additionalProperties: false

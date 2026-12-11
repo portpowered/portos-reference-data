@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Admits ACKNOWLEDGED or PENDING progress entries. Neither state carries a reply or error; both leave the item's final outcome unconfirmed.",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACKNOWLEDGED",
+        "PENDING"
+      ],
+      "x-enum-varnames": [
+        "ProviderBatchAdmissionAcknowledged",
+        "ProviderBatchAdmissionPending"
+      ]
+    }
+  },
+  "not": {
+    "anyOf": [
+      {
+        "required": [
+          "reply"
+        ]
+      },
+      {
+        "required": [
+          "error"
+        ]
+      }
+    ]
+  }
+}

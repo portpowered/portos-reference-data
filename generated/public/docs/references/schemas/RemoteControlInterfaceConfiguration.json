@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/remote-control",
+  "x-name": "remote-control",
+  "x-version": "1.0",
+  "x-type": "configuration",
+  "description": "Movement bounds the device accepts in move messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.",
+  "type": "object",
+  "properties": {
+    "minVelocity": {
+      "type": "number",
+      "description": "Lowest accepted move velocity in metres per second. Negative values reverse."
+    },
+    "maxVelocity": {
+      "type": "number",
+      "description": "Highest accepted move velocity in metres per second."
+    },
+    "minOmega": {
+      "type": "number",
+      "description": "Lowest accepted move omega in radians per second. Negative values turn right (clockwise seen from above)."
+    },
+    "maxOmega": {
+      "type": "number",
+      "description": "Highest accepted move omega in radians per second. Positive values turn left (counter-clockwise seen from above)."
+    },
+    "minDuration": {
+      "type": "integer",
+      "description": "Shortest accepted move duration in milliseconds."
+    },
+    "maxDuration": {
+      "type": "integer",
+      "description": "Longest accepted move duration in milliseconds."
+    },
+    "durationIncrement": {
+      "type": "integer",
+      "description": "Granularity of move durations in milliseconds. A move duration must be a whole multiple of it."
+    }
+  },
+  "additionalProperties": false
+}

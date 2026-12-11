@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Stored group and evaluated provider outcome. Failed provider synchronization can return NOT_APPLIED with no item; received provider truth and this response are retained for replay.",
+  "required": [
+    "status",
+    "providerDispatches",
+    "errors"
+  ],
+  "properties": {
+    "item": {
+      "$ref": "/docs/references/schemas/EndpointGroup.json"
+    },
+    "status": {
+      "$ref": "/docs/references/schemas/EndpointGroupsManageResultStatus.json"
+    },
+    "providerDispatches": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointGroupProviderDispatch.json"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/Error.json"
+      }
+    }
+  }
+}

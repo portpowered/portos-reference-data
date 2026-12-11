@@ -1,3 +1,4 @@
+description: Disconnect a real-time communication session by its session ID.
 type: object
 required:
   - sessionId

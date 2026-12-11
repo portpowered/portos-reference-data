@@ -14,7 +14,7 @@ You do not need a separate Port OS password. If someone else needs temporary acc
 Port OS reaches your devices through the accounts you already have with their makers, such as your Spotify or smart home account.
 
 1. Open the [plugin catalog](https://portoperatingsystem.com/plugins/) and choose your provider.
-2. Choose Connect. Sign in on the provider's own page. Port OS never sees your provider password.
+2. Choose **Log in with** your provider, for example **Log in with Sonos**. Sign in on the provider's own page. Port OS never sees your provider password.
 3. Approve the access the provider asks for.
 4. Open [Your devices](https://portoperatingsystem.com/dashboard/) and check that your devices appear.
 
@@ -47,5 +47,5 @@ You can allow some access and refuse the rest. For example, let your AI list you
 Building your own app or client? See the OAuth guides for developers:
 
 - [Set up an OAuth client](https://portoperatingsystem.com/docs/user-guides/how-to-set-up-an-oauth-client-for-port-os/)
-- [Register a client with DCR or CIMD](https://portoperatingsystem.com/docs/user-guides/how-to-register-an-oauth-client/)
+- [Register a client with DCR or CIMD](https://portoperatingsystem.com/docs/user-guides/how-to-set-up-an-oauth-client-for-port-os/)
 - [Scopes and authorization rules](https://portoperatingsystem.com/docs/user-guides/how-to-set-up-access-rules-for-port-os/)

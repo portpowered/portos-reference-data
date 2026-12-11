@@ -5,11 +5,17 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "Request to dispatch a batch of messages to a control route sent from port OS to the control routes provider",
+  "description": "Request to dispatch a batch of messages to a control route sent from Port OS to the control routes provider",
   "type": "object",
   "properties": {
     "items": {
-      "$ref": "/docs/references/schemas/BatchMessageItem.json"
+      "description": "Item IDs must be unique within this invocation. Only explicitly declared provider batch runtimes accept this message.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "/docs/references/schemas/BatchMessageItem.json"
+      }
     }
   },
   "required": [

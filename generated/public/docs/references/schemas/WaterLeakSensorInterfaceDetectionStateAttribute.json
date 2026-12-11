@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/water-leak-sensor",
+  "x-name": "detection-state",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The sensor's water-leak alarm state. DETECTED means the alarm is active. Missing, stale or unreachable readings do not show that an area is dry.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "enum": [
+        "NOT_DETECTED",
+        "DETECTED"
+      ],
+      "x-enum-varnames": [
+        "WaterLeakSensorInterfaceDetectionStateAttributeValueNOTDETECTED",
+        "WaterLeakSensorInterfaceDetectionStateAttributeValueDETECTED"
+      ]
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

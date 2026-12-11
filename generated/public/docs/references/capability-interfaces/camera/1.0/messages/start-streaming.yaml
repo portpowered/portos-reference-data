@@ -1,3 +1,6 @@
+description: >-
+  Start a live video stream from the camera using the streaming protocol you
+  choose.
 type: object
 properties:
   streamingProtocol:

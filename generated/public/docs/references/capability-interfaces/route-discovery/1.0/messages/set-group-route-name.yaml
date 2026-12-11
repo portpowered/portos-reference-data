@@ -1,4 +1,6 @@
-description: Request to set the name of a group route
+description: >-
+  Rename a provider group route. Reply with group-routes-changed after reading
+  back its current state, reporting a changed native identity as retired.
 type: object
 additionalProperties: false
 required:
@@ -7,7 +9,10 @@ required:
 properties:
   groupRouteId:
     type: string
-    description: The ID of the group route to set the name for
+    minLength: 1
+    description: >-
+      Provider-native pluginRouteId of the group within the authenticated
+      provider account.
   name:
     type: object
     description: A route name value

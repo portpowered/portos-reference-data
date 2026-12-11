@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Requires a correlated reply for a REPLIED item and excludes an item error. The reply's declared message determines the operation result.",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "REPLIED"
+      ],
+      "x-enum-varnames": [
+        "ProviderBatchReplyReceived"
+      ]
+    }
+  },
+  "required": [
+    "reply"
+  ],
+  "not": {
+    "required": [
+      "error"
+    ]
+  }
+}

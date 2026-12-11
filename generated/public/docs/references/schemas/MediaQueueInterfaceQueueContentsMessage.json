@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-queue",
+  "x-name": "queue-contents",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "out",
+  "description": "Observed queue items in playback order, including intentional duplicates. This is a point-in-time provider observation; it is not a saved playlist or proof of audible output.",
+  "type": "object",
+  "properties": {
+    "currentMediaId": {
+      "$ref": "/docs/references/schemas/MediaId.json"
+    },
+    "mediaIds": {
+      "type": "array",
+      "description": "Upcoming media IDs in provider playback order. The currently playing item is separate.",
+      "items": {
+        "$ref": "/docs/references/schemas/MediaId.json"
+      }
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "True only when these items describe the whole upcoming queue. False means the provider supplies a bounded window without a continuation cursor; do not treat omitted items as absent."
+    },
+    "queueVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Opaque queue revision for conditional edits when the route requires it. A revision describes hosted contents, not audible playback or player refresh completion."
+    }
+  },
+  "required": [
+    "mediaIds",
+    "complete"
+  ],
+  "additionalProperties": false
+}

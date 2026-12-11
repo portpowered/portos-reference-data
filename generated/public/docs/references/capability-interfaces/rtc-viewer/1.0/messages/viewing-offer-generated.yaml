@@ -1,0 +1,30 @@
+description: >-
+  The viewer's full SDP offer with every ICE candidate. Answer it with
+  complete-viewing-with-answer before answerDeadline.
+type: object
+required:
+  - viewId
+  - offer
+  - answerDeadline
+properties:
+  viewId:
+    type: string
+  offer:
+    type: object
+    description: An RTC session offer
+    properties:
+      format:
+        type: string
+        enum:
+          - SDP
+      value:
+        type: string
+        description: The SDP offer session contents
+    title: RtcOffer
+  answerDeadline:
+    type: string
+    format: date-time
+    description: >-
+      The answer must arrive by this time; afterwards the view ends with
+      NO_ANSWER.
+additionalProperties: false

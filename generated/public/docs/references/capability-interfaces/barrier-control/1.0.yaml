@@ -6,15 +6,17 @@ description: >-
   check a garage door or gate before sending the next command.
 messages:
   - name: close
-    description: null
+    description: Close the barrier.
     directionality: in
     schema:
+      description: Close the barrier.
       type: object
       additionalProperties: false
   - name: go-to-position
-    description: null
+    description: Move the barrier to a position, as a percentage from 0 to 100.
     directionality: in
     schema:
+      description: Move the barrier to a position, as a percentage from 0 to 100.
       type: object
       properties:
         position:
@@ -26,15 +28,17 @@ messages:
         - position
       additionalProperties: false
   - name: open
-    description: null
+    description: Open the barrier.
     directionality: in
     schema:
+      description: Open the barrier.
       type: object
       additionalProperties: false
 attributes:
   - name: barrier-position
-    description: null
+    description: How far a barrier, such as a garage door or gate, is open, as a percentage from 0 to 100.
     schema:
+      description: How far a barrier, such as a garage door or gate, is open, as a percentage from 0 to 100.
       type: object
       properties:
         value:
@@ -46,8 +50,9 @@ attributes:
         - value
       additionalProperties: false
   - name: barrier-state
-    description: null
+    description: Whether the barrier is open, closed, opening, closing or stopped.
     schema:
+      description: Whether the barrier is open, closed, opening, closing or stopped.
       type: object
       properties:
         value:

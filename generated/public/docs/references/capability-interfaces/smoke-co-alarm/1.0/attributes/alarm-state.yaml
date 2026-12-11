@@ -1,3 +1,4 @@
+description: The alarm state the smoke and carbon monoxide alarm reports.
 type: object
 properties:
   value:

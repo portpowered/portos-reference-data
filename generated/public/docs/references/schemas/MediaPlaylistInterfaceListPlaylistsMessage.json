@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "x-state-changing": false,
   "description": "List the connected customer's owned or followed playlists; use search-media for catalog search.",
   "type": "object",
   "properties": {

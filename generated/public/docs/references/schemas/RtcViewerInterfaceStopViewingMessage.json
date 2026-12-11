@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-viewer",
+  "x-name": "stop-viewing",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Stops the view with this viewId and releases its session. Stopping a view that is not playing succeeds.",
+  "type": "object",
+  "required": [
+    "viewId"
+  ],
+  "properties": {
+    "viewId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  },
+  "additionalProperties": false
+}

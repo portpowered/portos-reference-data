@@ -1,0 +1,15 @@
+{
+  "description": "White-temperature setting relative to the device's physical range, from 0 (warmest) to 100 (coolest). It is not an absolute Kelvin value.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

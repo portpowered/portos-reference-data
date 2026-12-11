@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Stored customer membership intent, populated only under expand=groupRoutes.",
+  "additionalProperties": false,
+  "required": [
+    "includedEndpointIds",
+    "excludedEndpointIds",
+    "preserveWhenEmpty"
+  ],
+  "properties": {
+    "includedEndpointIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Explicit local members retained independently of provider observations."
+    },
+    "excludedEndpointIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Members hidden while an enabled provider route still holds them."
+    },
+    "preserveWhenEmpty": {
+      "type": "boolean",
+      "description": "True for explicitly created groups or real customer intent mutations; preserves intentional empty groups."
+    }
+  }
+}

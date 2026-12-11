@@ -1,0 +1,120 @@
+{
+  "description": "The surface the device holds: components, data model, last applied sequence, visibility, the screen and the device's time zone.",
+  "type": "object",
+  "required": [
+    "visible",
+    "sequence",
+    "components",
+    "display"
+  ],
+  "properties": {
+    "surfaceId": {
+      "type": "string",
+      "nullable": true,
+      "description": "The surface id, or null when the device holds no surface."
+    },
+    "visible": {
+      "type": "boolean",
+      "description": "False when the viewer left the surface; it stays held until closed or replaced."
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The last applied sequence of the surface (0 when none)."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "One A2UI component in the flat v1.0 form: `id`, a `component` the route lists in `supportedComponents`, and its properties. get-components returns each component's property schema.",
+        "required": [
+          "id",
+          "component"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The component's id, unique on the surface. The root component is `root`; containers name children by id."
+          },
+          "component": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The component name, for example `Text` or `Column`."
+          }
+        },
+        "additionalProperties": true,
+        "title": "GenerativeUiComponent"
+      },
+      "description": "The components of the surface in the flat A2UI form."
+    },
+    "dataModel": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The surface's data model."
+    },
+    "display": {
+      "type": "object",
+      "description": "The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).",
+      "required": [
+        "widthPx",
+        "heightPx",
+        "widthDp",
+        "heightDp",
+        "density",
+        "safeAreaInsetDp",
+        "viewingDistance"
+      ],
+      "properties": {
+        "widthPx": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Width in pixels of the panel the app renders to."
+        },
+        "heightPx": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Height in pixels of the panel the app renders to."
+        },
+        "widthDp": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV."
+        },
+        "heightDp": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV."
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0.1,
+          "description": "Pixels per dp."
+        },
+        "safeAreaInsetDp": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The overscan margin, in dp, that the renderer keeps clear on every edge."
+        },
+        "viewingDistance": {
+          "type": "string",
+          "enum": [
+            "TEN_FOOT",
+            "ARM_LENGTH"
+          ],
+          "description": "How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show."
+        }
+      },
+      "additionalProperties": false,
+      "title": "GenerativeUiDisplay"
+    },
+    "timeZone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$",
+      "description": "The device's IANA time zone, for example `America/Los_Angeles`. Convert a set time the person asks for (\"at 7 pm\") to the UTC `endsAt` of a `Timer` with it. Absent when the device app predates it."
+    }
+  },
+  "additionalProperties": false
+}

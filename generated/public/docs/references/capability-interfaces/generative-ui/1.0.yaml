@@ -1,0 +1,630 @@
+name: generative-ui
+namespace: port1/systems/zero/capability-interfaces/generative-ui
+version: '1.0'
+description: >-
+  Generative UI shows an agent-written screen on a device, such as a cooking timer or a shopping
+  list on a TV. Read the components and screen size first, show a surface, change it in place and
+  close it; read it back to confirm what is on screen.
+messages:
+  - name: close-surface
+    description: Remove the surface and return the device to its home screen.
+    directionality: in
+    schema:
+      externalDocs:
+        description: A2UI specification
+        url: https://a2ui.org/
+      description: Remove the surface and return the device to its home screen.
+      type: object
+      required:
+        - surfaceId
+      properties:
+        surfaceId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]*$
+          description: The surface to close.
+      additionalProperties: false
+  - name: get-components
+    description: >-
+      List the components, catalog ids, payload limit and screen of this device. Call this first; it
+      works while the device sleeps.
+    directionality: in
+    schema:
+      externalDocs:
+        description: A2UI component reference
+        url: https://a2ui.org/reference/components/
+      description: >-
+        List the components, catalog ids, payload limit and screen of this device. Call this first;
+        it works while the device sleeps.
+      type: object
+      additionalProperties: false
+  - name: get-components-response
+    description: >-
+      The A2UI version and catalogs, the payload limit, the screen and every component the device
+      can render, with property schemas and rendering notes.
+    directionality: out
+    schema:
+      description: >-
+        The A2UI version and catalogs, the payload limit, the screen and every component the device
+        can render, with property schemas and rendering notes.
+      type: object
+      required:
+        - catalogVersion
+        - catalogIds
+        - maxPayloadBytes
+        - display
+        - components
+      properties:
+        catalogVersion:
+          type: string
+          description: The A2UI version. Always 1.0.
+        catalogIds:
+          type: array
+          items:
+            type: string
+          description: >-
+            The catalog ids for `createSurface`. On Android TV, a surface that uses Timer names the
+            Port OS TV catalog.
+        maxPayloadBytes:
+          type: integer
+          minimum: 1
+          description: The most A2UI bytes one call may carry.
+        display:
+          type: object
+          description: >-
+            The screen a surface is drawn on: layout size in dp, density, safe-area inset and
+            viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
+          required:
+            - widthPx
+            - heightPx
+            - widthDp
+            - heightDp
+            - density
+            - safeAreaInsetDp
+            - viewingDistance
+          properties:
+            widthPx:
+              type: integer
+              minimum: 1
+              description: Width in pixels of the panel the app renders to.
+            heightPx:
+              type: integer
+              minimum: 1
+              description: Height in pixels of the panel the app renders to.
+            widthDp:
+              type: integer
+              minimum: 1
+              description: Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV.
+            heightDp:
+              type: integer
+              minimum: 1
+              description: Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV.
+            density:
+              type: number
+              minimum: 0.1
+              description: Pixels per dp.
+            safeAreaInsetDp:
+              type: integer
+              minimum: 0
+              description: The overscan margin, in dp, that the renderer keeps clear on every edge.
+            viewingDistance:
+              type: string
+              enum:
+                - TEN_FOOT
+                - ARM_LENGTH
+              description: >-
+                How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH
+                is a counter-top screen read up close, such as an Echo Show.
+          additionalProperties: false
+          title: GenerativeUiDisplay
+        components:
+          type: array
+          items:
+            type: object
+            description: >-
+              One component a TV can render, with the JSON Schema of the properties it accepts and
+              how the TV renders it.
+            required:
+              - name
+              - properties
+              - rendering
+            properties:
+              name:
+                type: string
+                description: The A2UI component name, for example `Text` or `Timer`.
+              properties:
+                type: object
+                description: >-
+                  JSON Schema (draft 2020-12) of the component object as the TV accepts it,
+                  including `id` and `component`.
+                additionalProperties: true
+              rendering:
+                type: string
+                description: How the TV renders the component, including which Port OS design tokens it uses.
+            additionalProperties: false
+            title: GenerativeUiComponentDescriptor
+      additionalProperties: false
+  - name: get-surface
+    description: >-
+      Read back the surface on screen: components, data model, last applied sequence, visibility and
+      screen. The reply comes from the device.
+    directionality: in
+    schema:
+      externalDocs:
+        description: A2UI specification
+        url: https://a2ui.org/
+      description: >-
+        Read back the surface on screen: components, data model, last applied sequence, visibility
+        and screen. The reply comes from the device.
+      type: object
+      properties:
+        surfaceId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: The surface to read. Omit for the surface on screen.
+      additionalProperties: false
+  - name: get-surface-response
+    description: >-
+      The surface the device holds: components, data model, last applied sequence, visibility, the
+      screen and the device's time zone.
+    directionality: out
+    schema:
+      description: >-
+        The surface the device holds: components, data model, last applied sequence, visibility, the
+        screen and the device's time zone.
+      type: object
+      required:
+        - visible
+        - sequence
+        - components
+        - display
+      properties:
+        surfaceId:
+          type: string
+          nullable: true
+          description: The surface id, or null when the device holds no surface.
+        visible:
+          type: boolean
+          description: False when the viewer left the surface; it stays held until closed or replaced.
+        sequence:
+          type: integer
+          minimum: 0
+          description: The last applied sequence of the surface (0 when none).
+        components:
+          type: array
+          items:
+            type: object
+            description: >-
+              One A2UI component in the flat v1.0 form: `id`, a `component` the route lists in
+              `supportedComponents`, and its properties. get-components returns each component's
+              property schema.
+            required:
+              - id
+              - component
+            properties:
+              id:
+                type: string
+                minLength: 1
+                description: >-
+                  The component's id, unique on the surface. The root component is `root`;
+                  containers name children by id.
+              component:
+                type: string
+                minLength: 1
+                description: The component name, for example `Text` or `Column`.
+            additionalProperties: true
+            title: GenerativeUiComponent
+          description: The components of the surface in the flat A2UI form.
+        dataModel:
+          type: object
+          additionalProperties: true
+          description: The surface's data model.
+        display:
+          type: object
+          description: >-
+            The screen a surface is drawn on: layout size in dp, density, safe-area inset and
+            viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
+          required:
+            - widthPx
+            - heightPx
+            - widthDp
+            - heightDp
+            - density
+            - safeAreaInsetDp
+            - viewingDistance
+          properties:
+            widthPx:
+              type: integer
+              minimum: 1
+              description: Width in pixels of the panel the app renders to.
+            heightPx:
+              type: integer
+              minimum: 1
+              description: Height in pixels of the panel the app renders to.
+            widthDp:
+              type: integer
+              minimum: 1
+              description: Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV.
+            heightDp:
+              type: integer
+              minimum: 1
+              description: Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV.
+            density:
+              type: number
+              minimum: 0.1
+              description: Pixels per dp.
+            safeAreaInsetDp:
+              type: integer
+              minimum: 0
+              description: The overscan margin, in dp, that the renderer keeps clear on every edge.
+            viewingDistance:
+              type: string
+              enum:
+                - TEN_FOOT
+                - ARM_LENGTH
+              description: >-
+                How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH
+                is a counter-top screen read up close, such as an Echo Show.
+          additionalProperties: false
+          title: GenerativeUiDisplay
+        timeZone:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$
+          description: >-
+            The device's IANA time zone, for example `America/Los_Angeles`. Convert a set time the
+            person asks for ("at 7 pm") to the UTC `endsAt` of a `Timer` with it. Absent when the
+            device app predates it.
+      additionalProperties: false
+  - name: show-surface
+    description: >-
+      Show a UI on the device's screen, replacing any surface already shown, and bring the Port OS
+      app forward. Call get-components first.
+    directionality: in
+    schema:
+      externalDocs:
+        description: A2UI specification
+        url: https://a2ui.org/
+      description: >-
+        Show a UI on the device's screen, replacing any surface already shown, and bring the Port OS
+        app forward. Call get-components first.
+      type: object
+      required:
+        - surfaceId
+        - a2ui
+      properties:
+        surfaceId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]*$
+          description: Names the surface. Every A2UI message in `a2ui` must target it.
+        a2ui:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            description: >-
+              One A2UI v1.0 server-to-client message: `version` and exactly one of `createSurface`,
+              `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.
+            required:
+              - version
+            properties:
+              version:
+                type: string
+                enum:
+                  - '1.0'
+              createSurface:
+                type: object
+                description: >-
+                  Creates the surface. `catalogId` is one of the catalogs the route lists in its
+                  `catalogIds` configuration. `components` must define `root`.
+                required:
+                  - surfaceId
+                  - catalogId
+                properties:
+                  surfaceId:
+                    type: string
+                  catalogId:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      The catalog the surface's components come from, one the route lists in its
+                      `catalogIds` configuration.
+                  components:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: object
+                      description: >-
+                        One A2UI component in the flat v1.0 form: `id`, a `component` the route
+                        lists in `supportedComponents`, and its properties. get-components returns
+                        each component's property schema.
+                      required:
+                        - id
+                        - component
+                      properties:
+                        id:
+                          type: string
+                          minLength: 1
+                          description: >-
+                            The component's id, unique on the surface. The root component is `root`;
+                            containers name children by id.
+                        component:
+                          type: string
+                          minLength: 1
+                          description: The component name, for example `Text` or `Column`.
+                      additionalProperties: true
+                      title: GenerativeUiComponent
+                  dataModel:
+                    type: object
+                    description: >-
+                      The initial data model. Components read it with @path bindings, for example
+                      {"@path": "/pointer"}.
+                    additionalProperties: true
+                additionalProperties: false
+                title: GenerativeUiCreateSurface
+              updateComponents:
+                type: object
+                description: >-
+                  Adds or replaces components by id. A component whose id already exists is replaced
+                  whole.
+                required:
+                  - surfaceId
+                  - components
+                properties:
+                  surfaceId:
+                    type: string
+                  components:
+                    type: array
+                    minItems: 1
+                    items:
+                      $ref: '#/properties/a2ui/items/properties/createSurface/properties/components/items'
+                additionalProperties: false
+                title: GenerativeUiUpdateComponents
+              updateDataModel:
+                type: object
+                description: >-
+                  Sets the value at `path` in the data model (the whole model when `path` is omitted
+                  or `/`). `value` is required, as in A2UI v1.0; an explicit null deletes the key at
+                  `path`.
+                required:
+                  - surfaceId
+                  - value
+                properties:
+                  surfaceId:
+                    type: string
+                  path:
+                    type: string
+                    description: A JSON Pointer such as `/timer/label`.
+                  value:
+                    description: Any JSON value. Required; an explicit null deletes the entry at the path.
+                additionalProperties: false
+                title: GenerativeUiUpdateDataModel
+            additionalProperties: false
+            title: GenerativeUiA2uiMessage
+          description: A2UI v1.0 messages that create the surface, starting with `createSurface`.
+      additionalProperties: false
+  - name: update-surface
+    description: >-
+      Change the surface on screen in place, adding or replacing components by id or setting
+      data-model values. Send small updates.
+    directionality: in
+    schema:
+      externalDocs:
+        description: A2UI component reference
+        url: https://a2ui.org/reference/components/
+      description: >-
+        Change the surface on screen in place, adding or replacing components by id or setting
+        data-model values. Send small updates.
+      type: object
+      required:
+        - surfaceId
+        - a2ui
+      properties:
+        surfaceId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._:-]*$
+          description: The surface to change.
+        a2ui:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            description: >-
+              One A2UI v1.0 server-to-client message: `version` and exactly one of `createSurface`,
+              `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.
+            required:
+              - version
+            properties:
+              version:
+                type: string
+                enum:
+                  - '1.0'
+              createSurface:
+                type: object
+                description: >-
+                  Creates the surface. `catalogId` is one of the catalogs the route lists in its
+                  `catalogIds` configuration. `components` must define `root`.
+                required:
+                  - surfaceId
+                  - catalogId
+                properties:
+                  surfaceId:
+                    type: string
+                  catalogId:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      The catalog the surface's components come from, one the route lists in its
+                      `catalogIds` configuration.
+                  components:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: object
+                      description: >-
+                        One A2UI component in the flat v1.0 form: `id`, a `component` the route
+                        lists in `supportedComponents`, and its properties. get-components returns
+                        each component's property schema.
+                      required:
+                        - id
+                        - component
+                      properties:
+                        id:
+                          type: string
+                          minLength: 1
+                          description: >-
+                            The component's id, unique on the surface. The root component is `root`;
+                            containers name children by id.
+                        component:
+                          type: string
+                          minLength: 1
+                          description: The component name, for example `Text` or `Column`.
+                      additionalProperties: true
+                      title: GenerativeUiComponent
+                  dataModel:
+                    type: object
+                    description: >-
+                      The initial data model. Components read it with @path bindings, for example
+                      {"@path": "/pointer"}.
+                    additionalProperties: true
+                additionalProperties: false
+                title: GenerativeUiCreateSurface
+              updateComponents:
+                type: object
+                description: >-
+                  Adds or replaces components by id. A component whose id already exists is replaced
+                  whole.
+                required:
+                  - surfaceId
+                  - components
+                properties:
+                  surfaceId:
+                    type: string
+                  components:
+                    type: array
+                    minItems: 1
+                    items:
+                      $ref: '#/properties/a2ui/items/properties/createSurface/properties/components/items'
+                additionalProperties: false
+                title: GenerativeUiUpdateComponents
+              updateDataModel:
+                type: object
+                description: >-
+                  Sets the value at `path` in the data model (the whole model when `path` is omitted
+                  or `/`). `value` is required, as in A2UI v1.0; an explicit null deletes the key at
+                  `path`.
+                required:
+                  - surfaceId
+                  - value
+                properties:
+                  surfaceId:
+                    type: string
+                  path:
+                    type: string
+                    description: A JSON Pointer such as `/timer/label`.
+                  value:
+                    description: Any JSON value. Required; an explicit null deletes the entry at the path.
+                additionalProperties: false
+                title: GenerativeUiUpdateDataModel
+            additionalProperties: false
+            title: GenerativeUiA2uiMessage
+          description: A2UI v1.0 `updateComponents` and `updateDataModel` messages for the surface.
+      additionalProperties: false
+attributes: []
+configuration:
+  description: >-
+    Generative UI shows an agent-written screen on a device, such as a cooking timer or a shopping
+    list on a TV. Read the components and screen size first, show a surface, change it in place and
+    close it; read it back to confirm what is on screen.
+  type: object
+  required:
+    - catalogVersion
+    - catalogIds
+    - maxPayloadBytes
+    - display
+    - supportedComponents
+  properties:
+    catalogVersion:
+      type: string
+      description: The A2UI version the device renders. Always 1.0.
+    catalogIds:
+      type: array
+      minItems: 1
+      maxItems: 8
+      items:
+        type: string
+      description: >-
+        The A2UI catalogs the device renders, for example the basic catalog, the Port OS TV catalog
+        (which adds Timer) or the device's own catalog. createSurface names one of them.
+    maxPayloadBytes:
+      type: integer
+      minimum: 1
+      description: >-
+        The most bytes of compact JSON one call's `a2ui` may carry. Port OS refuses a larger call
+        before sending it.
+    display:
+      type: object
+      description: >-
+        The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing
+        distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
+      required:
+        - widthPx
+        - heightPx
+        - widthDp
+        - heightDp
+        - density
+        - safeAreaInsetDp
+        - viewingDistance
+      properties:
+        widthPx:
+          type: integer
+          minimum: 1
+          description: Width in pixels of the panel the app renders to.
+        heightPx:
+          type: integer
+          minimum: 1
+          description: Height in pixels of the panel the app renders to.
+        widthDp:
+          type: integer
+          minimum: 1
+          description: Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV.
+        heightDp:
+          type: integer
+          minimum: 1
+          description: Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV.
+        density:
+          type: number
+          minimum: 0.1
+          description: Pixels per dp.
+        safeAreaInsetDp:
+          type: integer
+          minimum: 0
+          description: The overscan margin, in dp, that the renderer keeps clear on every edge.
+        viewingDistance:
+          type: string
+          enum:
+            - TEN_FOOT
+            - ARM_LENGTH
+          description: >-
+            How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a
+            counter-top screen read up close, such as an Echo Show.
+      additionalProperties: false
+      title: GenerativeUiDisplay
+    supportedComponents:
+      type: array
+      items:
+        type: string
+      description: Names of the components the device can render.
+  additionalProperties: false
+authorization:
+  configuration: endpoint:read
+  attributes: endpoint:read
+  inboundMessages: message:send
+  resourcePermissionRequired: true

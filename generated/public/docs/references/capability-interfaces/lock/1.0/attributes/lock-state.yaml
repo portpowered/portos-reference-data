@@ -1,3 +1,4 @@
+description: Whether the lock is locked or unlocked.
 type: object
 properties:
   value:

@@ -7,15 +7,13 @@ description: >-
 messages:
   - name: acknowledged
     description: >-
-      Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-      but not necessarily that it did anything.  Consider this to happen on any infrared based
-      device (TV remotes), where no ack is feasible.
+      Response acknowledging that a message was dispatched, not necessarily that it did anything
+      (for example on infrared devices, where no ack is feasible).
     directionality: out
     schema:
       description: >-
-        Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-        but not necessarily that it did anything.  Consider this to happen on any infrared based
-        device (TV remotes), where no ack is feasible.
+        Response acknowledging that a message was dispatched, not necessarily that it did anything
+        (for example on infrared devices, where no ack is feasible).
       type: object
       additionalProperties: false
   - name: attribute-report
@@ -29,7 +27,10 @@ messages:
           type: array
           items:
             type: object
-            description: A control route item with associated plugin route and attributes
+            description: >-
+              A control route item with its plugin route and attributes. The optional error says why
+              not all attributes could be read, and answers every requested attribute the report
+              omits.
             properties:
               associatedPluginRouteId:
                 type: string
@@ -65,11 +66,8 @@ messages:
               unavailableAttributes:
                 type: array
                 description: >-
-                  Exact attributes freshly found unavailable by a successful correlated native-group
-                  report-attributes read. Presence, including an empty list, is unsupported for
-                  endpoint, capability-query, proactive or uncorrelated reports. These identities
-                  carry no value or sample time; omission is not an unavailable acknowledgement.
-                  Upgrade consuming hosts before providers emit this field.
+                  Attributes freshly found unavailable by a correlated native-group
+                  report-attributes read. Unsupported for other report kinds.
                 uniqueItems: true
                 items:
                   type: object
@@ -92,6 +90,161 @@ messages:
                     - version
                   additionalProperties: false
                   title: AttributeSelection
+              error:
+                type: object
+                description: >
+                  Canonical Port OS plugin dispatch error. This contract is used when a plugin
+                  reports a third-party service, bridge, or device failure during message dispatch.
+                  It is inspired by Alexa-style error responses, but the type and family values are
+                  Port OS-specific.
+                required:
+                  - type
+                  - family
+                  - code
+                  - message
+                properties:
+                  type:
+                    type: string
+                    description: >
+                      Canonical machine-readable plugin dispatch error type. Plugins use these
+                      values when a third-party service, bridge, or device cannot complete a message
+                      dispatch.
+                    enum:
+                      - ENDPOINT_UNREACHABLE
+                      - BRIDGE_UNREACHABLE
+                      - CLOUD_CONTROL_DISABLED
+                      - ENDPOINT_BUSY
+                      - ENDPOINT_LOW_POWER
+                      - AUTHORIZATION_CREDENTIAL_INVALID
+                      - AUTHORIZATION_CREDENTIAL_EXPIRED
+                      - AUTHORIZATION_ACCESS_REVOKED
+                      - INSUFFICIENT_PERMISSIONS
+                      - INVALID_DIRECTIVE
+                      - INVALID_VALUE
+                      - VALUE_OUT_OF_RANGE
+                      - NOT_SUPPORTED_IN_CURRENT_MODE
+                      - MAP_NOT_ACTIVE
+                      - RATE_LIMIT_EXCEEDED
+                      - PROVIDER_SERVICE_UNAVAILABLE
+                      - PROVIDER_TIMEOUT
+                      - PROVIDER_INTERNAL_ERROR
+                  family:
+                    type: string
+                    description: >
+                      Canonical plugin dispatch error family. The family controls the default
+                      `/messages` HTTP status mapping for plugin-originated failures.
+                    enum:
+                      - REQUEST_INVALID
+                      - AUTHENTICATION
+                      - PERMISSION
+                      - ENDPOINT_NOT_FOUND
+                      - ENDPOINT_STATE_CONFLICT
+                      - ENDPOINT_UNAVAILABLE
+                      - RATE_LIMIT
+                      - PROVIDER_BAD_RESPONSE
+                      - PROVIDER_UNAVAILABLE
+                      - PROVIDER_TIMEOUT
+                  code:
+                    type: string
+                    description: Opaque plugin or provider debug code suitable for support.
+                    example: hue-bridge-timeout
+                  message:
+                    type: string
+                    description: Human-readable explanation of the plugin dispatch failure.
+                    example: The living room bridge is offline.
+                  details:
+                    type: object
+                    description: >
+                      Optional typed context for an error. Fields are additive and only populated
+                      when the error can safely expose that context to API clients.
+                    properties:
+                      endpointId:
+                        type: string
+                        description: Port OS endpoint ID involved in the failed dispatch.
+                      discoveryEndpointId:
+                        type: string
+                        description: >-
+                          Port OS provider endpoint (type ENDPOINT_PLUGIN) of the connection to send
+                          `discover-routes` to when `code` is `TARGET_UNSUPPORTED` because the route
+                          must be rediscovered.
+                      pluginId:
+                        type: string
+                        description: Port OS plugin ID that reported the failure.
+                      pluginRouteId:
+                        type: string
+                        description: Plugin-owned route identifier involved in the failed dispatch.
+                      provider:
+                        type: string
+                        description: Third-party provider or bridge name that reported the failure.
+                      directive:
+                        type: string
+                        description: Message namespace and name or provider directive that failed.
+                      parameter:
+                        type: string
+                        description: Request parameter or capability value that caused the failure.
+                      minimum:
+                        type: number
+                        description: Minimum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                      maximum:
+                        type: number
+                        description: Maximum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                      actual:
+                        type: string
+                        description: >-
+                          String representation of the submitted value when the plugin can safely
+                          report it.
+                      currentMode:
+                        type: string
+                        description: Current endpoint mode when `code` is `NOT_SUPPORTED_IN_CURRENT_MODE`.
+                      retryAfterSeconds:
+                        type: integer
+                        minimum: 0
+                        description: Suggested retry delay for rate-limit or provider-unavailable failures.
+                      correlationId:
+                        type: string
+                        description: Provider or plugin correlation ID useful for support.
+                      providerCode:
+                        type: string
+                        description: >-
+                          The third-party provider's own error code, for support. It is opaque and
+                          provider-specific; branch on `code` and `family` instead.
+                      correlationToken:
+                        type: string
+                        description: >-
+                          Token that correlates an outcome-unknown dispatch with its eventual
+                          result.
+                      fieldErrors:
+                        type: array
+                        description: >-
+                          The request fields that were rejected, when the error is about the
+                          request's content.
+                        items:
+                          type: object
+                          description: One rejected request field of an error.
+                          additionalProperties: false
+                          required:
+                            - field
+                            - reason
+                          properties:
+                            field:
+                              type: string
+                              description: Name or JSON path of the rejected field.
+                            reason:
+                              type: string
+                              description: Why the field was rejected and what an accepted value looks like.
+                          title: ErrorFieldError
+                    additionalProperties: false
+                    title: ErrorDetails
+                example:
+                  type: ENDPOINT_UNREACHABLE
+                  family: ENDPOINT_UNAVAILABLE
+                  code: device-offline
+                  message: The device is not reachable.
+                  details:
+                    endpointId: port1:principal:example:endpoints/lamp-1
+                    pluginId: port1.plugin.hue
+                    pluginRouteId: hue-device-42
+                title: PluginDispatchError
             required:
               - associatedPluginRouteId
               - attributes
@@ -99,54 +252,464 @@ messages:
       required:
         - items
       additionalProperties: false
+  - name: batch-dispatch-results
+    description: >-
+      Per-item batch admission and replies. Reports may contain a completed subset; omitted or
+      pending items must not be treated as successful. Item IDs must be unique and belong to the
+      request.
+    directionality: out
+    schema:
+      description: >-
+        Per-item batch admission and replies. Reports may contain a completed subset; omitted or
+        pending items must not be treated as successful. Item IDs must be unique and belong to the
+        request.
+      type: object
+      additionalProperties: false
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: object
+            description: >-
+              One outcome entry correlated to the request's itemId. Missing entries remain
+              unresolved.
+            additionalProperties: false
+            required:
+              - itemId
+              - status
+            properties:
+              itemId:
+                type: string
+                minLength: 1
+                maxLength: 128
+                pattern: ^[A-Za-z0-9._:-]+$
+              status:
+                type: string
+                description: >-
+                  ACKNOWLEDGED accepts delivery only; PENDING awaits a reply; REPLIED carries it;
+                  REJECTED carries a definite failure. Missing or pending items are uncertain until
+                  timeout.
+                enum:
+                  - ACKNOWLEDGED
+                  - PENDING
+                  - REPLIED
+                  - REJECTED
+              reply:
+                type: object
+                description: >-
+                  Correlated capability reply for one batch item. The header selects the reply
+                  schema and the body is validated against it.
+                additionalProperties: false
+                required:
+                  - header
+                  - body
+                properties:
+                  header:
+                    type: object
+                    description: >-
+                      Canonical capability message identity for one batch operation or its reply.
+                      Namespace, name and version select the declared message schema used to
+                      validate that item.
+                    additionalProperties: false
+                    required:
+                      - namespace
+                      - name
+                      - version
+                    properties:
+                      namespace:
+                        type: string
+                        minLength: 1
+                        maxLength: 256
+                      name:
+                        type: string
+                        minLength: 1
+                        maxLength: 128
+                      version:
+                        type: string
+                        minLength: 1
+                        maxLength: 32
+                    title: ProviderBatchHeader
+                  body:
+                    type: object
+                    additionalProperties: true
+                title: ProviderBatchReply
+              error:
+                type: object
+                description: >
+                  Canonical Port OS plugin dispatch error. This contract is used when a plugin
+                  reports a third-party service, bridge, or device failure during message dispatch.
+                  It is inspired by Alexa-style error responses, but the type and family values are
+                  Port OS-specific.
+                required:
+                  - type
+                  - family
+                  - code
+                  - message
+                properties:
+                  type:
+                    type: string
+                    description: >
+                      Canonical machine-readable plugin dispatch error type. Plugins use these
+                      values when a third-party service, bridge, or device cannot complete a message
+                      dispatch.
+                    enum:
+                      - ENDPOINT_UNREACHABLE
+                      - BRIDGE_UNREACHABLE
+                      - CLOUD_CONTROL_DISABLED
+                      - ENDPOINT_BUSY
+                      - ENDPOINT_LOW_POWER
+                      - AUTHORIZATION_CREDENTIAL_INVALID
+                      - AUTHORIZATION_CREDENTIAL_EXPIRED
+                      - AUTHORIZATION_ACCESS_REVOKED
+                      - INSUFFICIENT_PERMISSIONS
+                      - INVALID_DIRECTIVE
+                      - INVALID_VALUE
+                      - VALUE_OUT_OF_RANGE
+                      - NOT_SUPPORTED_IN_CURRENT_MODE
+                      - MAP_NOT_ACTIVE
+                      - RATE_LIMIT_EXCEEDED
+                      - PROVIDER_SERVICE_UNAVAILABLE
+                      - PROVIDER_TIMEOUT
+                      - PROVIDER_INTERNAL_ERROR
+                  family:
+                    type: string
+                    description: >
+                      Canonical plugin dispatch error family. The family controls the default
+                      `/messages` HTTP status mapping for plugin-originated failures.
+                    enum:
+                      - REQUEST_INVALID
+                      - AUTHENTICATION
+                      - PERMISSION
+                      - ENDPOINT_NOT_FOUND
+                      - ENDPOINT_STATE_CONFLICT
+                      - ENDPOINT_UNAVAILABLE
+                      - RATE_LIMIT
+                      - PROVIDER_BAD_RESPONSE
+                      - PROVIDER_UNAVAILABLE
+                      - PROVIDER_TIMEOUT
+                  code:
+                    type: string
+                    description: Opaque plugin or provider debug code suitable for support.
+                    example: hue-bridge-timeout
+                  message:
+                    type: string
+                    description: Human-readable explanation of the plugin dispatch failure.
+                    example: The living room bridge is offline.
+                  details:
+                    type: object
+                    description: >
+                      Optional typed context for an error. Fields are additive and only populated
+                      when the error can safely expose that context to API clients.
+                    properties:
+                      endpointId:
+                        type: string
+                        description: Port OS endpoint ID involved in the failed dispatch.
+                      discoveryEndpointId:
+                        type: string
+                        description: >-
+                          Port OS provider endpoint (type ENDPOINT_PLUGIN) of the connection to send
+                          `discover-routes` to when `code` is `TARGET_UNSUPPORTED` because the route
+                          must be rediscovered.
+                      pluginId:
+                        type: string
+                        description: Port OS plugin ID that reported the failure.
+                      pluginRouteId:
+                        type: string
+                        description: Plugin-owned route identifier involved in the failed dispatch.
+                      provider:
+                        type: string
+                        description: Third-party provider or bridge name that reported the failure.
+                      directive:
+                        type: string
+                        description: Message namespace and name or provider directive that failed.
+                      parameter:
+                        type: string
+                        description: Request parameter or capability value that caused the failure.
+                      minimum:
+                        type: number
+                        description: Minimum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                      maximum:
+                        type: number
+                        description: Maximum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                      actual:
+                        type: string
+                        description: >-
+                          String representation of the submitted value when the plugin can safely
+                          report it.
+                      currentMode:
+                        type: string
+                        description: Current endpoint mode when `code` is `NOT_SUPPORTED_IN_CURRENT_MODE`.
+                      retryAfterSeconds:
+                        type: integer
+                        minimum: 0
+                        description: Suggested retry delay for rate-limit or provider-unavailable failures.
+                      correlationId:
+                        type: string
+                        description: Provider or plugin correlation ID useful for support.
+                      providerCode:
+                        type: string
+                        description: >-
+                          The third-party provider's own error code, for support. It is opaque and
+                          provider-specific; branch on `code` and `family` instead.
+                      correlationToken:
+                        type: string
+                        description: >-
+                          Token that correlates an outcome-unknown dispatch with its eventual
+                          result.
+                      fieldErrors:
+                        type: array
+                        description: >-
+                          The request fields that were rejected, when the error is about the
+                          request's content.
+                        items:
+                          type: object
+                          description: One rejected request field of an error.
+                          additionalProperties: false
+                          required:
+                            - field
+                            - reason
+                          properties:
+                            field:
+                              type: string
+                              description: Name or JSON path of the rejected field.
+                            reason:
+                              type: string
+                              description: Why the field was rejected and what an accepted value looks like.
+                          title: ErrorFieldError
+                    additionalProperties: false
+                    title: ErrorDetails
+                example:
+                  type: ENDPOINT_UNREACHABLE
+                  family: ENDPOINT_UNAVAILABLE
+                  code: device-offline
+                  message: The device is not reachable.
+                  details:
+                    endpointId: port1:principal:example:endpoints/lamp-1
+                    pluginId: port1.plugin.hue
+                    pluginRouteId: hue-device-42
+                title: PluginDispatchError
+            oneOf:
+              - type: object
+                description: >-
+                  Admits ACKNOWLEDGED or PENDING progress entries. Neither state carries a reply or
+                  error; both leave the item's final outcome unconfirmed.
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - ACKNOWLEDGED
+                      - PENDING
+                not:
+                  anyOf:
+                    - required:
+                        - reply
+                    - required:
+                        - error
+                title: ProviderBatchAdmissionConstraint
+              - type: object
+                description: >-
+                  Requires a correlated reply for a REPLIED item and excludes an item error. The
+                  reply's declared message determines the operation result.
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - REPLIED
+                required:
+                  - reply
+                not:
+                  required:
+                    - error
+                title: ProviderBatchReplyConstraint
+              - type: object
+                description: >-
+                  Requires a definite per-item error for REJECTED and excludes a reply. The other
+                  items retain their independently reported outcomes.
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - REJECTED
+                required:
+                  - error
+                not:
+                  required:
+                    - reply
+                title: ProviderBatchRejectionConstraint
+            title: ProviderBatchItemResult
   - name: batch-message-dispatch
     description: >-
-      Request to dispatch a batch of messages to a control route sent from port OS to the control
+      Request to dispatch a batch of messages to a control route sent from Port OS to the control
       routes provider
     directionality: in
     schema:
       description: >-
-        Request to dispatch a batch of messages to a control route sent from port OS to the control
+        Request to dispatch a batch of messages to a control route sent from Port OS to the control
         routes provider
       type: object
       properties:
         items:
-          type: object
-          description: A batch message dispatch item
-          properties:
-            message:
-              description: The payload of the message to dispatch to the control route provider.
-              type: object
-          required:
-            - message
-          title: BatchMessageItem
+          description: >-
+            Item IDs must be unique within this invocation. Only explicitly declared provider batch
+            runtimes accept this message.
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            description: >-
+              One independently correlated provider operation. Credentials belong to the outer
+              trusted transport envelope only.
+            required:
+              - itemId
+              - target
+              - header
+              - body
+            properties:
+              itemId:
+                type: string
+                minLength: 1
+                maxLength: 128
+                pattern: ^[A-Za-z0-9._:-]+$
+              target:
+                type: object
+                description: >-
+                  Provider-owned route selected for one batch item. The cookie and group routes
+                  carry routing context fixed for this invocation. Authorization belongs to the
+                  trusted outer transport envelope.
+                additionalProperties: false
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
+                    minLength: 1
+                    maxLength: 512
+                  cookie:
+                    type: object
+                    additionalProperties: true
+                  groupRoutes:
+                    type: array
+                    maxItems: 100
+                    items:
+                      description: >-
+                        A group route selected for this dispatch, for example a room the robot can
+                        clean, with its IS_PART_OF parent (for example the room's map) when it has
+                        one.
+                      allOf:
+                        - type: object
+                          description: >-
+                            A group route Port OS resolved for this dispatch. The plugin addresses
+                            it by its own pluginRouteId and cookie (the group route's
+                            pluginCustomMetadata).
+                          required:
+                            - id
+                            - groupId
+                            - pluginRouteId
+                          properties:
+                            id:
+                              type: string
+                              description: Typed group-route ID (…/endpoint-group-routes/…).
+                            groupId:
+                              type: string
+                              description: >-
+                                Canonical endpoint group the group route belongs to, after merge
+                                redirects.
+                            pluginRouteId:
+                              type: string
+                              description: >-
+                                The plugin's own identifier for the group route, as reported in
+                                discovery.
+                            cookie:
+                              type: object
+                              description: The group route's pluginCustomMetadata, as reported in discovery.
+                              additionalProperties: true
+                          title: MessageTargetGroupRouteReference
+                        - type: object
+                          properties:
+                            parent:
+                              $ref: >-
+                                #/properties/items/items/properties/target/properties/groupRoutes/items/allOf/0
+                title: ProviderBatchTarget
+              header:
+                type: object
+                description: >-
+                  Canonical capability message identity for one batch operation or its reply.
+                  Namespace, name and version select the declared message schema used to validate
+                  that item.
+                additionalProperties: false
+                required:
+                  - namespace
+                  - name
+                  - version
+                properties:
+                  namespace:
+                    type: string
+                    minLength: 1
+                    maxLength: 256
+                  name:
+                    type: string
+                    minLength: 1
+                    maxLength: 128
+                  version:
+                    type: string
+                    minLength: 1
+                    maxLength: 32
+                title: ProviderBatchHeader
+              body:
+                type: object
+                additionalProperties: true
+              endpoint:
+                type: object
+                description: >-
+                  Port OS endpoint context for one provider operation, including any endpoint
+                  metadata needed by the provider. Credentials and dispatch authorization are
+                  carried only by the trusted outer envelope.
+                additionalProperties: false
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
+                    minLength: 1
+                    maxLength: 512
+                  customMetadata:
+                    type: object
+                    additionalProperties: true
+                title: ProviderBatchEndpoint
+              correlationToken:
+                type: string
+                minLength: 1
+                maxLength: 256
+            title: BatchMessageItem
       required:
         - items
       additionalProperties: false
   - name: deferred-response
-    description: >-
-      Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-      and that a confirmation of the result will be sent later on.  We generate this message when
-      the device is expected to respond some time later on, and we need to wait for the result.  For
-      the default behavior, we expect to wait up to a minute to handle low powered devices.
+    description: |-
+      Acknowledges dispatch when the device is expected to return its result later.
+      A terminal response must arrive before the configured request deadline.
     directionality: out
     schema:
-      description: >-
-        Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-        and that a confirmation of the result will be sent later on.  We generate this message when
-        the device is expected to respond some time later on, and we need to wait for the result. 
-        For the default behavior, we expect to wait up to a minute to handle low powered devices.
+      description: |-
+        Acknowledges dispatch when the device is expected to return its result later.
+        A terminal response must arrive before the configured request deadline.
       type: object
       additionalProperties: false
   - name: error-dispatch
     description: >-
-      Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-      and that the result was not successful.
+      Response acknowledging that a message was dispatched. It confirms that the message was
+      dispatched and that the result was not successful.
     directionality: out
     schema:
       description: >-
-        Response to acknowledge a message was dispatched, it confirms that a message was dispatched,
-        and that the result was not successful.
+        Response acknowledging that a message was dispatched. It confirms that the message was
+        dispatched and that the result was not successful.
       type: object
       properties:
         error:
@@ -175,12 +738,12 @@ messages:
       additionalProperties: false
   - name: report-attributes
     description: >-
-      Request to report attributes of a control route sent from port OS to the control routes
+      Request to report attributes of a control route sent from Port OS to the control routes
       provider
     directionality: in
     schema:
       description: >-
-        Request to report attributes of a control route sent from port OS to the control routes
+        Request to report attributes of a control route sent from Port OS to the control routes
         provider
       type: object
       properties:
@@ -229,13 +792,13 @@ messages:
       additionalProperties: false
   - name: successful-dispatch
     description: >-
-      Response to acknowledge a message was successfully dispatched, it confirms that a message was
-      dispatched, and that the result was successful.
+      Response acknowledging that a message was successfully dispatched. It confirms that the
+      message was dispatched and that the result was successful.
     directionality: out
     schema:
       description: >-
-        Response to acknowledge a message was successfully dispatched, it confirms that a message
-        was dispatched, and that the result was successful.
+        Response acknowledging that a message was successfully dispatched. It confirms that the
+        message was dispatched and that the result was successful.
       type: object
       additionalProperties: false
 attributes: []

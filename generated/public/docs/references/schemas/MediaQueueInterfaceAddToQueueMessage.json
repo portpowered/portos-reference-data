@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/media-queue",
+  "x-name": "add-to-queue",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates.",
+  "type": "object",
+  "properties": {
+    "mediaId": {
+      "$ref": "/docs/references/schemas/MediaId.json"
+    },
+    "queueVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Opaque revision from get-queue, required when the route declares requiresQueueVersion. A conflict requires a fresh read, not automatic replay."
+    }
+  },
+  "required": [
+    "mediaId"
+  ],
+  "additionalProperties": false
+}

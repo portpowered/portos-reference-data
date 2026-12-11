@@ -1,3 +1,6 @@
+description: >-
+  Generate an embedding from an audio sample, optionally with reference text for
+  the audio.
 type: object
 required:
   - audioUrl

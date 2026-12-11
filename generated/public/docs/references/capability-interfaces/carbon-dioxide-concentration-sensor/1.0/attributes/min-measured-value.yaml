@@ -1,3 +1,4 @@
+description: The lowest carbon dioxide concentration the sensor can measure.
 type: object
 properties:
   value:

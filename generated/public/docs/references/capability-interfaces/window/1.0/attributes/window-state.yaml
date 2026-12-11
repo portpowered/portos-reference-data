@@ -1,3 +1,4 @@
+description: Whether the window is open, closed or tilted.
 type: object
 properties:
   value:

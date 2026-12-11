@@ -1,0 +1,21 @@
+{
+  "description": "The temperature the oven is set to reach. The scale is the one the device reports its setpoint in.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "string",
+      "enum": [
+        "CELSIUS",
+        "FAHRENHEIT"
+      ]
+    }
+  },
+  "required": [
+    "value",
+    "scale"
+  ],
+  "additionalProperties": false
+}

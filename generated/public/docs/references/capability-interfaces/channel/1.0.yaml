@@ -6,9 +6,10 @@ description: >-
   channel to keep the interface in step with what is playing.
 messages:
   - name: change-channel
-    description: null
+    description: Tune the device to a channel.
     directionality: in
     schema:
+      description: Tune the device to a channel.
       type: object
       properties:
         channel:
@@ -26,9 +27,10 @@ messages:
           title: ChannelInfo
       additionalProperties: false
   - name: skip-channels
-    description: null
+    description: Move forward or backward through the channel list by a number of channels.
     directionality: in
     schema:
+      description: Move forward or backward through the channel list by a number of channels.
       type: object
       required:
         - channelCount
@@ -38,8 +40,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: channel
-    description: null
+    description: The channel the device is tuned to, with its number, call sign and URI.
     schema:
+      description: The channel the device is tuned to, with its number, call sign and URI.
       type: object
       properties:
         number:

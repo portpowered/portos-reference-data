@@ -5,7 +5,10 @@ properties:
     type: array
     items:
       type: object
-      description: A control route item with associated plugin route and attributes
+      description: >-
+        A control route item with its plugin route and attributes. The optional
+        error says why not all attributes could be read, and answers every
+        requested attribute the report omits.
       properties:
         associatedPluginRouteId:
           type: string
@@ -41,12 +44,8 @@ properties:
         unavailableAttributes:
           type: array
           description: >-
-            Exact attributes freshly found unavailable by a successful
-            correlated native-group report-attributes read. Presence, including
-            an empty list, is unsupported for endpoint, capability-query,
-            proactive or uncorrelated reports. These identities carry no value
-            or sample time; omission is not an unavailable acknowledgement.
-            Upgrade consuming hosts before providers emit this field.
+            Attributes freshly found unavailable by a correlated native-group
+            report-attributes read. Unsupported for other report kinds.
           uniqueItems: true
           items:
             type: object
@@ -69,6 +68,178 @@ properties:
               - version
             additionalProperties: false
             title: AttributeSelection
+        error:
+          type: object
+          description: >
+            Canonical Port OS plugin dispatch error. This contract is used when
+            a plugin reports a third-party service, bridge, or device failure
+            during message dispatch. It is inspired by Alexa-style error
+            responses, but the type and family values are Port OS-specific.
+          required:
+            - type
+            - family
+            - code
+            - message
+          properties:
+            type:
+              type: string
+              description: >
+                Canonical machine-readable plugin dispatch error type. Plugins
+                use these values when a third-party service, bridge, or device
+                cannot complete a message dispatch.
+              enum:
+                - ENDPOINT_UNREACHABLE
+                - BRIDGE_UNREACHABLE
+                - CLOUD_CONTROL_DISABLED
+                - ENDPOINT_BUSY
+                - ENDPOINT_LOW_POWER
+                - AUTHORIZATION_CREDENTIAL_INVALID
+                - AUTHORIZATION_CREDENTIAL_EXPIRED
+                - AUTHORIZATION_ACCESS_REVOKED
+                - INSUFFICIENT_PERMISSIONS
+                - INVALID_DIRECTIVE
+                - INVALID_VALUE
+                - VALUE_OUT_OF_RANGE
+                - NOT_SUPPORTED_IN_CURRENT_MODE
+                - MAP_NOT_ACTIVE
+                - RATE_LIMIT_EXCEEDED
+                - PROVIDER_SERVICE_UNAVAILABLE
+                - PROVIDER_TIMEOUT
+                - PROVIDER_INTERNAL_ERROR
+            family:
+              type: string
+              description: >
+                Canonical plugin dispatch error family. The family controls the
+                default `/messages` HTTP status mapping for plugin-originated
+                failures.
+              enum:
+                - REQUEST_INVALID
+                - AUTHENTICATION
+                - PERMISSION
+                - ENDPOINT_NOT_FOUND
+                - ENDPOINT_STATE_CONFLICT
+                - ENDPOINT_UNAVAILABLE
+                - RATE_LIMIT
+                - PROVIDER_BAD_RESPONSE
+                - PROVIDER_UNAVAILABLE
+                - PROVIDER_TIMEOUT
+            code:
+              type: string
+              description: Opaque plugin or provider debug code suitable for support.
+              example: hue-bridge-timeout
+            message:
+              type: string
+              description: Human-readable explanation of the plugin dispatch failure.
+              example: The living room bridge is offline.
+            details:
+              type: object
+              description: >
+                Optional typed context for an error. Fields are additive and
+                only populated when the error can safely expose that context to
+                API clients.
+              properties:
+                endpointId:
+                  type: string
+                  description: Port OS endpoint ID involved in the failed dispatch.
+                discoveryEndpointId:
+                  type: string
+                  description: >-
+                    Port OS provider endpoint (type ENDPOINT_PLUGIN) of the
+                    connection to send `discover-routes` to when `code` is
+                    `TARGET_UNSUPPORTED` because the route must be rediscovered.
+                pluginId:
+                  type: string
+                  description: Port OS plugin ID that reported the failure.
+                pluginRouteId:
+                  type: string
+                  description: >-
+                    Plugin-owned route identifier involved in the failed
+                    dispatch.
+                provider:
+                  type: string
+                  description: >-
+                    Third-party provider or bridge name that reported the
+                    failure.
+                directive:
+                  type: string
+                  description: >-
+                    Message namespace and name or provider directive that
+                    failed.
+                parameter:
+                  type: string
+                  description: >-
+                    Request parameter or capability value that caused the
+                    failure.
+                minimum:
+                  type: number
+                  description: Minimum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                maximum:
+                  type: number
+                  description: Maximum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+                actual:
+                  type: string
+                  description: >-
+                    String representation of the submitted value when the plugin
+                    can safely report it.
+                currentMode:
+                  type: string
+                  description: >-
+                    Current endpoint mode when `code` is
+                    `NOT_SUPPORTED_IN_CURRENT_MODE`.
+                retryAfterSeconds:
+                  type: integer
+                  minimum: 0
+                  description: >-
+                    Suggested retry delay for rate-limit or provider-unavailable
+                    failures.
+                correlationId:
+                  type: string
+                  description: Provider or plugin correlation ID useful for support.
+                providerCode:
+                  type: string
+                  description: >-
+                    The third-party provider's own error code, for support. It
+                    is opaque and provider-specific; branch on `code` and
+                    `family` instead.
+                correlationToken:
+                  type: string
+                  description: >-
+                    Token that correlates an outcome-unknown dispatch with its
+                    eventual result.
+                fieldErrors:
+                  type: array
+                  description: >-
+                    The request fields that were rejected, when the error is
+                    about the request's content.
+                  items:
+                    type: object
+                    description: One rejected request field of an error.
+                    additionalProperties: false
+                    required:
+                      - field
+                      - reason
+                    properties:
+                      field:
+                        type: string
+                        description: Name or JSON path of the rejected field.
+                      reason:
+                        type: string
+                        description: >-
+                          Why the field was rejected and what an accepted value
+                          looks like.
+                    title: ErrorFieldError
+              additionalProperties: false
+              title: ErrorDetails
+          example:
+            type: ENDPOINT_UNREACHABLE
+            family: ENDPOINT_UNAVAILABLE
+            code: device-offline
+            message: The device is not reachable.
+            details:
+              endpointId: port1:principal:example:endpoints/lamp-1
+              pluginId: port1.plugin.hue
+              pluginRouteId: hue-device-42
+          title: PluginDispatchError
       required:
         - associatedPluginRouteId
         - attributes

@@ -1,3 +1,6 @@
+description: >-
+  The air quality index the device reports, with the standard the value is
+  measured in.
 type: object
 properties:
   value:

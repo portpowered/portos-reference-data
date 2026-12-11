@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Evaluated single-group mutation. HTTP 200 can carry NOT_APPLIED and errors after a provider attempt; inspect status. Request-level failures use the standard HTTP error. Failed customer intent is not committed, but valid provider truth and this terminal response are retained.",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "providerDispatches",
+    "errors"
+  ],
+  "properties": {
+    "status": {
+      "$ref": "/docs/references/schemas/EndpointGroupsManageResultStatus.json"
+    },
+    "providerDispatches": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/EndpointGroupProviderDispatch.json"
+      }
+    },
+    "group": {
+      "$ref": "/docs/references/schemas/EndpointGroupEtagReference.json"
+    },
+    "deletedGroupId": {
+      "type": "string",
+      "description": "Deleted group ID on an applied delete."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/Error.json"
+      }
+    }
+  }
+}

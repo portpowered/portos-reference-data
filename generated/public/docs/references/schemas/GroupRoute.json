@@ -1,10 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "A provider-reported group route (for example a vacuum map or room, a lighting room or a speaker group) as carried by discovery. It is shared by the route-discovery report message and `SynchronizationRequest.groupRoutes` so both decode to the same model.\n",
+  "description": "A provider-reported group route (for example a vacuum map or room, a lighting room or a speaker group) as carried by discovery.",
   "required": [
     "pluginRouteId",
-    "name"
+    "name",
+    "pluginProfileId",
+    "ontologicalTypes",
+    "interfaces",
+    "memberPluginRouteIds"
   ],
   "properties": {
     "pluginProfileId": {
@@ -40,12 +44,12 @@
       "items": {
         "type": "string"
       },
-      "description": "List of plugin route IDs that are members of this group route"
+      "description": "Full current native membership; an empty array explicitly reports an empty route."
     },
     "pluginCustomMetadata": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Private plugin metadata (native map, segment or cloud room addressing) returned to the plugin on dispatch; never exposed as application data.\n"
+      "description": "Private plugin metadata returned to the plugin on dispatch, never exposed as application data. A SPATIAL route can carry its geometry attribute here."
     }
   },
   "additionalProperties": false

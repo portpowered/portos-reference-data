@@ -6,9 +6,10 @@ description: >-
   connected controls expressed as a proportional level.
 messages:
   - name: adjust-percentage
-    description: null
+    description: Raise or lower the percentage by an amount relative to its current value.
     directionality: in
     schema:
+      description: Raise or lower the percentage by an amount relative to its current value.
       type: object
       required:
         - percentageDelta
@@ -17,9 +18,10 @@ messages:
           type: number
       additionalProperties: false
   - name: set-percentage
-    description: null
+    description: Set the percentage to a specific value.
     directionality: in
     schema:
+      description: Set the percentage to a specific value.
       type: object
       required:
         - percentage
@@ -29,8 +31,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: percentage
-    description: null
+    description: The percentage the device is set to.
     schema:
+      description: The percentage the device is set to.
       type: object
       properties:
         value:

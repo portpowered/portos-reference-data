@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Stop the camera's live video stream.",
   "type": "object",
   "additionalProperties": false
 }

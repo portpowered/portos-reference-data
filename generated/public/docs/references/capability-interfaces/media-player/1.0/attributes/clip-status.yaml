@@ -1,9 +1,7 @@
 description: >-
-  Latest admitted vendor observation for the latest physical-player clip
-  attempt. This is separate from ordinary group playback. Missing, expired or
-  revoked observations are unavailable, never inferred completion. Command
-  acceptance alone supplies no value; physical clips do not support pause or
-  resume.
+  Latest vendor observation for the latest clip attempt on the physical player,
+  separate from group playback. Unavailable when missing or expired; completion
+  is never inferred.
 type: object
 properties:
   value:
@@ -45,10 +43,8 @@ properties:
       provenance:
         type: object
         description: >-
-          Assurance of passive Sonos telemetry. Header authentication, exact
-          issued-command correlation and ordering do not authenticate the event
-          body. This is never proof of audible delivery or authority for
-          automatic controls.
+          Assurance of passive Sonos telemetry. The body is not authenticated,
+          so it is never proof of audible delivery.
         properties:
           integration:
             type: string

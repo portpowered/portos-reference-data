@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "targetId",
+    "routeId"
+  ],
+  "properties": {
+    "targetId": {
+      "type": "string"
+    },
+    "routeId": {
+      "type": "string"
+    },
+    "message": {
+      "$ref": "/docs/references/schemas/CapabilityResponseMessage.json"
+    }
+  }
+}

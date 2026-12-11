@@ -1,0 +1,6 @@
+{
+  "description": "List available calendars.",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "CalendarProviderInterfaceListCalendarsMessage"
+}

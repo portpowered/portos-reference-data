@@ -1,0 +1,27 @@
+description: >-
+  Start a conversation on the device, with initialText as the user's first turn
+  or by waiting for someone in the room to speak. Refused while busy, muted or
+  disabled.
+type: object
+required:
+  - reason
+properties:
+  initialText:
+    type: string
+    minLength: 1
+    maxLength: 2000
+    description: The user's first turn, answered as if spoken in the room.
+  listen:
+    type: boolean
+    default: true
+    description: >-
+      Whether the session keeps listening for follow-up turns. false ends the
+      session after the first reply, with reason COMPLETED.
+  reason:
+    type: string
+    minLength: 1
+    maxLength: 200
+    description: >-
+      Why the agent starts the session, for the device's audit log. It is never
+      spoken.
+additionalProperties: false

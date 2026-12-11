@@ -1,9 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subscription"
+  ],
   "properties": {
     "subscription": {
-      "$ref": "/docs/references/schemas/Subscription.json"
+      "$ref": "/docs/references/schemas/SubscriptionInput.json"
     }
   }
 }

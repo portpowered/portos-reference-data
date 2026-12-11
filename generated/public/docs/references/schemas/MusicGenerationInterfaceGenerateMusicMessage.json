@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/music-generation",
+  "x-name": "generate-music",
+  "x-version": "1.0",
+  "x-type": "message",
+  "x-directionality": "in",
+  "description": "Generates a piece of music from a prompt and optional lyrics, genres and vocal gender. Fields the model does not support are rejected; the model catalog says which it supports.",
+  "type": "object",
+  "required": [
+    "model"
+  ],
+  "properties": {
+    "model": {
+      "type": "string",
+      "description": "Model identifier from the model catalog (query-models). An unknown model is rejected."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Describes the music: mood, instrumentation, tempo and, for models without a lyrics field, the lyrics. Required unless the model takes lyrics and they are given."
+    },
+    "lyrics": {
+      "type": "string",
+      "description": "Lyrics to sing, for models whose catalog entry supports a separate lyrics field"
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Genres from the model catalog list"
+    },
+    "vocalGender": {
+      "$ref": "/docs/references/schemas/VocalGender.json"
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Target length in seconds, for models whose catalog entry supports a duration"
+    },
+    "responseFormat": {
+      "$ref": "/docs/references/schemas/BinaryResponseFormat.json"
+    }
+  },
+  "additionalProperties": false
+}

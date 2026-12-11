@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: network-throughput
-    description: null
+    description: The quality of the device's network connection and its throughput in bits per second.
     schema:
+      description: The quality of the device's network connection and its throughput in bits per second.
       type: object
       properties:
         quality:
@@ -17,8 +18,13 @@ attributes:
           type: integer
       additionalProperties: false
   - name: radio-diagnostics
-    description: null
+    description: >-
+      Signal measurements from the device's radios, such as signal strength (RSSI) and
+      signal-to-noise ratio.
     schema:
+      description: >-
+        Signal measurements from the device's radios, such as signal strength (RSSI) and
+        signal-to-noise ratio.
       type: object
       properties:
         values:
@@ -38,8 +44,9 @@ attributes:
         - values
       additionalProperties: false
   - name: reachability
-    description: null
+    description: Whether Port OS can currently reach the device (OK or UNREACHABLE).
     schema:
+      description: Whether Port OS can currently reach the device (OK or UNREACHABLE).
       type: object
       properties:
         value:

@@ -1,3 +1,4 @@
+description: Select an equalizer preset.
 type: object
 required:
   - mode

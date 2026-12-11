@@ -6,81 +6,223 @@ description: >-
   turning, and duration fields to request movement from a connected device.
 messages:
   - name: end-session
-    description: null
+    description: >-
+      Leave remote control and return the device to normal operation. A robot vacuum stays where it
+      stopped and does not dock on its own.
     directionality: in
     schema:
+      description: >-
+        Leave remote control and return the device to normal operation. A robot vacuum stays where
+        it stopped and does not dock on its own.
       type: object
       additionalProperties: false
   - name: move
-    description: null
+    description: >-
+      Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait
+      for its result, which carries the measured pose, distance and turn.
     directionality: in
     schema:
+      description: >-
+        Drive at a forward speed and turning rate for a set duration. Send one move at a time and
+        wait for its result, which carries the measured pose, distance and turn.
       type: object
       properties:
         velocity:
           type: number
-          description: Forward/backward speed
+          description: Speed in metres per second. Positive drives forward, negative reverses.
         omega:
           type: number
-          description: Angular velocity for turning
+          description: >-
+            Turning rate in radians per second. Positive turns left (counter-clockwise seen from
+            above), negative turns right.
         duration:
           type: integer
-          description: Duration in milliseconds
+          description: >-
+            How long to hold this velocity and omega, in milliseconds. A multiple of
+            durationIncrement between minDuration and maxDuration in the route's remote-control
+            configuration.
         seqNum:
           type: integer
-          description: Sequence number for ordering move commands
+          description: >-
+            Sequence number for ordering moves. Starts at 1 after start-session and increases by one
+            on each move; it keeps counting when the device has dropped remote control and the next
+            move re-enters it.
       required:
         - velocity
         - omega
         - duration
         - seqNum
       additionalProperties: false
+  - name: move-response
+    description: >-
+      Outcome of a move that was carried out, measured from the device's pose before and after: the
+      new pose, the straight-line distance and the signed turn.
+    directionality: out
+    schema:
+      description: >-
+        Outcome of a move that was carried out, measured from the device's pose before and after:
+        the new pose, the straight-line distance and the signed turn.
+      type: object
+      required:
+        - pose
+        - distanceMetres
+        - turnedDegrees
+      properties:
+        pose:
+          description: >-
+            Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point
+            of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted
+            when unknown.
+          type: object
+          required:
+            - point
+            - relativeToGroupRouteId
+            - observedAt
+          properties:
+            point:
+              type: object
+              description: GeoJSON-like point
+              required:
+                - type
+                - coordinates
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - Point
+                coordinates:
+                  type: array
+                  description: A position as [x, y] or [x, y, z] in the frame's coordinate system
+                  minItems: 2
+                  maxItems: 3
+                  items:
+                    type: number
+              additionalProperties: false
+              title: SpatialPoint
+            heading:
+              type: number
+              format: float
+              minimum: 0
+              maximum: 360
+              description: >-
+                Direction the device faces in degrees from 0 to 360. 0 is the frame's positive x
+                axis and the angle grows counter-clockwise. Omitted when unknown, such as when
+                docked.
+            relativeToGroupRouteId:
+              type: string
+              description: >-
+                Provider group route whose coordinate system the point uses. Poses and geometries
+                with equal values share a frame; different values must not be compared.
+            containedInRoomGroupId:
+              type: string
+              description: >-
+                Id of the room group that contains point, the same id group_query returns. Omitted
+                when the point is in no mapped room or the caller cannot read the room group.
+            containedInRoomGroupRouteId:
+              type: string
+              description: >-
+                Provider to host only: the provider's route id of the containing room. The host
+                replaces it with containedInRoomGroupId, so callers never receive it.
+            observedAt:
+              type: string
+              format: date-time
+              description: When the provider observed this pose
+          additionalProperties: false
+          title: SpatialInterfacePoseAttribute
+        distanceMetres:
+          type: number
+          format: float
+          minimum: 0
+          description: >-
+            Straight-line distance in metres between the pose before the move and the pose after it.
+            It is displacement, not path length, so a move that drives out and back reads near zero.
+        turnedDegrees:
+          type: number
+          format: float
+          minimum: -270
+          maximum: 270
+          description: >-
+            Signed heading change in degrees in the direction the move commanded. Positive is a left
+            (counter-clockwise) turn, negative a right turn.
+      additionalProperties: false
   - name: start-session
-    description: null
+    description: >-
+      Put the device into remote control so it accepts move messages, driving a docked device off
+      its dock. Returns once the device is under remote control and standing still.
     directionality: in
     schema:
+      description: >-
+        Put the device into remote control so it accepts move messages, driving a docked device off
+        its dock. Returns once the device is under remote control and standing still.
       type: object
       additionalProperties: false
   - name: stop-session
-    description: null
+    description: >-
+      Halt the device's motion but stay in remote control, so more moves can follow. Unlike
+      end-session, which leaves remote control.
     directionality: in
     schema:
+      description: >-
+        Halt the device's motion but stay in remote control, so more moves can follow. Unlike
+        end-session, which leaves remote control.
       type: object
       additionalProperties: false
-  - name: unary-move
-    description: null
-    directionality: in
+attributes:
+  - name: session
+    description: >-
+      Whether the device is under remote control. ACTIVE means it accepts move messages now. A
+      session turns INACTIVE after about 30 s without a move; the next move re-enters it.
     schema:
+      description: >-
+        Whether the device is under remote control. ACTIVE means it accepts move messages now. A
+        session turns INACTIVE after about 30 s without a move; the next move re-enters it.
       type: object
       properties:
-        instructions:
-          type: array
-          description: Ordered list of movement instructions to execute in sequence
-          items:
-            type: object
-            description: A movement instruction for remote control
-            properties:
-              velocity:
-                type: number
-                description: Forward/backward speed
-              omega:
-                type: number
-                description: Angular velocity for turning
-              duration:
-                type: integer
-                description: Duration in milliseconds
-            required:
-              - velocity
-              - omega
-              - duration
-            additionalProperties: false
-            title: MovementInstruction
-          minItems: 1
+        value:
+          type: string
+          enum:
+            - ACTIVE
+            - INACTIVE
+          description: >-
+            ACTIVE when the device is under remote control and accepts move messages now; INACTIVE
+            when it does not.
       required:
-        - instructions
+        - value
       additionalProperties: false
-attributes: []
-configuration: null
+configuration:
+  description: >-
+    Remote control starts and ends control sessions and sends movement instructions. Use velocity,
+    turning, and duration fields to request movement from a connected device.
+  type: object
+  properties:
+    minVelocity:
+      type: number
+      description: Lowest accepted move velocity in metres per second. Negative values reverse.
+    maxVelocity:
+      type: number
+      description: Highest accepted move velocity in metres per second.
+    minOmega:
+      type: number
+      description: >-
+        Lowest accepted move omega in radians per second. Negative values turn right (clockwise seen
+        from above).
+    maxOmega:
+      type: number
+      description: >-
+        Highest accepted move omega in radians per second. Positive values turn left
+        (counter-clockwise seen from above).
+    minDuration:
+      type: integer
+      description: Shortest accepted move duration in milliseconds.
+    maxDuration:
+      type: integer
+      description: Longest accepted move duration in milliseconds.
+    durationIncrement:
+      type: integer
+      description: >-
+        Granularity of move durations in milliseconds. A move duration must be a whole multiple of
+        it.
+  additionalProperties: false
 authorization:
   configuration: endpoint:read
   attributes: endpoint:read

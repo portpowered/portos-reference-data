@@ -1,0 +1,15 @@
+{
+  "description": "The id of the active session. Not reported while no session is active.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

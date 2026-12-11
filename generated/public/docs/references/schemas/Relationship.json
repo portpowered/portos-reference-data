@@ -5,12 +5,17 @@
   "additionalProperties": false,
   "required": [
     "id",
+    "etag",
     "ownerId",
     "type",
     "source",
     "target"
   ],
   "properties": {
+    "etag": {
+      "type": "string",
+      "description": "Opaque strong version of this graph-owned relationship."
+    },
     "id": {
       "type": "string",
       "description": "The Port OS relationship ID."

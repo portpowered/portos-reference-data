@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "client_id",
+    "client_name",
+    "redirect_uri",
+    "resource",
+    "scopes"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "redirect_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "resource": {
+      "type": "string",
+      "format": "uri"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

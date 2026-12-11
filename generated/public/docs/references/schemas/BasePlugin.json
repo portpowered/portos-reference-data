@@ -3,9 +3,24 @@
   "type": "object",
   "required": [
     "id",
-    "type"
+    "type",
+    "etag"
   ],
   "properties": {
+    "etag": {
+      "type": "string",
+      "readOnly": true,
+      "description": "Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion."
+    },
+    "manifestDocument": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/PluginManifestDocument.json"
+        }
+      ],
+      "readOnly": true,
+      "description": "The admitted public declaration for a registered external plugin; no credentials or executable implementation are included."
+    },
     "id": {
       "type": "string",
       "description": "The unique identifier for the plugin"

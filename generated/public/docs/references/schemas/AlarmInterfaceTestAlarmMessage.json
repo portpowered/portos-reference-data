@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Run the alarm self-test so you can confirm the siren works. Requires an endpoint that supports alarm testing.",
   "type": "object",
   "additionalProperties": false
 }

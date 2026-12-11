@@ -1,3 +1,6 @@
+description: >-
+  Set the target temperature, or the lower and upper setpoints when the
+  thermostat works to a range.
 type: object
 properties:
   targetSetpoint:

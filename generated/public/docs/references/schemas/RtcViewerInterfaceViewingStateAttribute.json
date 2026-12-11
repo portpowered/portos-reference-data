@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/rtc-viewer",
+  "x-name": "viewing-state",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "Whether the viewer is playing a session now.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "CONNECTING",
+        "PLAYING"
+      ],
+      "x-enum-varnames": [
+        "RtcViewerStateIdle",
+        "RtcViewerStateConnecting",
+        "RtcViewerStatePlaying"
+      ],
+      "description": "IDLE: nothing plays. CONNECTING: answered, waiting for media. PLAYING: media is on screen."
+    },
+    "viewId": {
+      "type": "string",
+      "description": "The view in progress; absent when IDLE."
+    }
+  },
+  "required": [
+    "state"
+  ],
+  "additionalProperties": false
+}

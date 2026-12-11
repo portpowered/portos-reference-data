@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-namespace": "port1/systems/zero/capability-interfaces/scene",
+  "x-name": "active-scene",
+  "x-version": "1.0",
+  "x-type": "attribute-definition",
+  "description": "The scene currently active on this group or endpoint. sceneId is omitted when no scene is active.",
+  "type": "object",
+  "properties": {
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the active scene, one of the available-scenes ids"
+    }
+  },
+  "additionalProperties": false
+}

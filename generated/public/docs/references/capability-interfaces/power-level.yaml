@@ -6,9 +6,10 @@ description: >-
   device supports more than a simple on/off control.
 messages:
   - name: adjust-power-level
-    description: null
+    description: Raise or lower the power level by an amount relative to its current value.
     directionality: in
     schema:
+      description: Raise or lower the power level by an amount relative to its current value.
       type: object
       required:
         - powerLevelDelta
@@ -17,9 +18,10 @@ messages:
           type: number
       additionalProperties: false
   - name: set-power-level
-    description: null
+    description: Set the power level to a specific value.
     directionality: in
     schema:
+      description: Set the power level to a specific value.
       type: object
       required:
         - powerLevel
@@ -29,8 +31,9 @@ messages:
       additionalProperties: false
 attributes:
   - name: power-level
-    description: null
+    description: The power level the device is set to.
     schema:
+      description: The power level the device is set to.
       type: object
       properties:
         value:

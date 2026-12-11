@@ -1,0 +1,23 @@
+description: Available calendars.
+type: object
+additionalProperties: false
+required:
+  - calendars
+properties:
+  calendars:
+    type: array
+    items:
+      description: A calendar available from a calendar provider.
+      type: object
+      additionalProperties: false
+      required:
+        - calendarId
+        - title
+      properties:
+        calendarId:
+          type: string
+          minLength: 1
+        title:
+          type: string
+      title: Calendar
+title: CalendarProviderInterfaceListCalendarsResponseMessage

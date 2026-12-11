@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "x-go-type": "MessageEndpoint",
+  "description": "Endpoint identity associated with a provider event, without private authorization context.",
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Endpoint associated with this provider event."
+    }
+  }
+}

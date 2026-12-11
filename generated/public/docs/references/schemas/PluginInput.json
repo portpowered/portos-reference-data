@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Complete writable custom plugin registration. Omit id to create a server-owned identity; an existing id selects full replacement protected by If-Match. Runtime, owner and presentation fields are never writable.",
+  "required": [
+    "type"
+  ],
+  "oneOf": [
+    {
+      "$ref": "/docs/references/schemas/WebservicePluginInputConstraint.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ApplePushNotificationPluginInputConstraint.json"
+    }
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Existing canonical plugin identifier for replacement; omit on creation.",
+      "pattern": "^port1/[^/]+/[^/]+/plugins/[^/]+$"
+    },
+    "type": {
+      "$ref": "/docs/references/schemas/PluginType.json"
+    },
+    "name": {
+      "$ref": "/docs/references/schemas/TypeValue.json"
+    },
+    "supportsEventSubscription": {
+      "type": "boolean",
+      "description": "Whether this service accepts event subscriptions."
+    },
+    "routingIdentifier": {
+      "type": "string",
+      "description": "Complete service dispatch URL for a webservice plugin."
+    },
+    "oauthConnectionData": {
+      "$ref": "/docs/references/schemas/PluginOAuthConnectionInput.json"
+    },
+    "bundleId": {
+      "type": "string",
+      "description": "APNS application bundle identifier."
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "DEVELOPMENT",
+        "PRODUCTION"
+      ],
+      "description": "APNS delivery environment."
+    },
+    "teamId": {
+      "type": "string",
+      "description": "APNS team identifier."
+    },
+    "keyId": {
+      "type": "string",
+      "description": "APNS public signing key identifier."
+    },
+    "topic": {
+      "type": "string",
+      "description": "APNS application topic."
+    }
+  }
+}

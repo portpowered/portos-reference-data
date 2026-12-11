@@ -1,4 +1,5 @@
 {
+  "description": "Ask the device to report its current air quality reading.",
   "type": "object",
   "additionalProperties": false
 }

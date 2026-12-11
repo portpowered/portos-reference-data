@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Start the tracker's locator signal so you can find it.",
   "type": "object",
   "additionalProperties": false
 }

@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: max-measured-value
-    description: null
+    description: The highest carbon dioxide concentration the sensor can measure.
     schema:
+      description: The highest carbon dioxide concentration the sensor can measure.
       type: object
       properties:
         value:
@@ -18,8 +19,9 @@ attributes:
         - value
       additionalProperties: false
   - name: measured-value
-    description: null
+    description: The carbon dioxide concentration the sensor measures, with its unit.
     schema:
+      description: The carbon dioxide concentration the sensor measures, with its unit.
       type: object
       properties:
         value:
@@ -59,8 +61,9 @@ attributes:
         - unit
       additionalProperties: false
   - name: min-measured-value
-    description: null
+    description: The lowest carbon dioxide concentration the sensor can measure.
     schema:
+      description: The lowest carbon dioxide concentration the sensor can measure.
       type: object
       properties:
         value:

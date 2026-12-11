@@ -1,0 +1,13 @@
+{
+  "description": "The equalizer preset the device is using.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "value"
+  ],
+  "additionalProperties": false
+}

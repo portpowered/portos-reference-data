@@ -5,29 +5,187 @@ description: >-
   Pet feeders accept a command to trigger a feed. Use the command to start a feeding action from an
   interface or automation.
 messages:
-  - name: trigger-feed
-    description: null
+  - name: set-call-repetitions
+    description: >-
+      Set how many times the feeder plays its recorded voice prompt when it feeds. 0 turns the
+      prompt off.
     directionality: in
     schema:
+      description: >-
+        Set how many times the feeder plays its recorded voice prompt when it feeds. 0 turns the
+        prompt off.
+      type: object
+      properties:
+        repetitions:
+          type: integer
+          description: Number of times the voice prompt plays per feeding (0-10).
+          minimum: 0
+          maximum: 10
+      required:
+        - repetitions
+      additionalProperties: false
+  - name: set-slow-feed
+    description: >-
+      Turn slow feeding on or off. A slow-feeding feeder dispenses each serving gradually so the pet
+      eats more slowly.
+    directionality: in
+    schema:
+      description: >-
+        Turn slow feeding on or off. A slow-feeding feeder dispenses each serving gradually so the
+        pet eats more slowly.
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          description: true turns slow feeding on, false turns it off.
+      required:
+        - enabled
+      additionalProperties: false
+  - name: trigger-feed
+    description: Dispense food for the pet now. Without an amount the feeder dispenses its own default serving.
+    directionality: in
+    schema:
+      description: >-
+        Dispense food for the pet now. Without an amount the feeder dispenses its own default
+        serving.
       type: object
       properties:
         feedAmount:
           type: integer
-          description: Amount of food to feed the pet
+          description: >-
+            Amount of food to dispense, in unit. A feeder may accept less than 100; it refuses a
+            larger amount rather than dispensing less.
           minimum: 1
           maximum: 100
         unit:
           type: string
-          description: Unit of food to feed the pet
+          description: >-
+            Unit of feedAmount. PORTIONS are the feeder's own servings and the default. Units
+            outside the route's supportedUnits are refused.
           enum:
+            - PORTIONS
             - CUPS
             - GRAMS
             - POUNDS
             - OUNCES
-          default: CUPS
       additionalProperties: false
-attributes: []
-configuration: null
+attributes:
+  - name: call-repetitions
+    description: >-
+      How many times the feeder plays its recorded voice prompt when it feeds. 0 means the prompt is
+      off.
+    schema:
+      description: >-
+        How many times the feeder plays its recorded voice prompt when it feeds. 0 means the prompt
+        is off.
+      type: object
+      properties:
+        value:
+          type: integer
+          description: Voice prompt plays per feeding (0-10).
+          minimum: 0
+          maximum: 10
+      required:
+        - value
+      additionalProperties: false
+  - name: feed-state
+    description: Whether the feeder is dispensing food now.
+    schema:
+      description: Whether the feeder is dispensing food now.
+      type: object
+      properties:
+        value:
+          type: string
+          description: Feeding status.
+          enum:
+            - STANDBY
+            - FEEDING
+            - FED
+      required:
+        - value
+      additionalProperties: false
+  - name: food-level
+    description: How full the feeder's food container is, as a percentage from 0 (empty) to 100 (full).
+    schema:
+      description: How full the feeder's food container is, as a percentage from 0 (empty) to 100 (full).
+      type: object
+      properties:
+        percent:
+          type: integer
+          description: Remaining food as a percentage of the container (0-100).
+          minimum: 0
+          maximum: 100
+      required:
+        - percent
+      additionalProperties: false
+  - name: food-weight
+    description: The weight of food remaining in the feeder, in grams.
+    schema:
+      description: The weight of food remaining in the feeder, in grams.
+      type: object
+      properties:
+        grams:
+          type: integer
+          description: Remaining food in grams.
+          minimum: 0
+          maximum: 100000
+      required:
+        - grams
+      additionalProperties: false
+  - name: last-feed
+    description: The amount of food the feeder reported dispensing at its last feeding.
+    schema:
+      description: The amount of food the feeder reported dispensing at its last feeding.
+      type: object
+      properties:
+        amount:
+          type: integer
+          description: Amount dispensed, in unit. 0 means the last feeding dispensed nothing.
+          minimum: 0
+          maximum: 100
+        unit:
+          type: string
+          description: Unit of amount. PORTIONS are the feeder's own measured servings.
+          enum:
+            - PORTIONS
+            - CUPS
+            - GRAMS
+            - POUNDS
+            - OUNCES
+      required:
+        - amount
+        - unit
+      additionalProperties: false
+  - name: slow-feed
+    description: Whether slow feeding is on.
+    schema:
+      description: Whether slow feeding is on.
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          description: true when the feeder dispenses each serving gradually.
+      required:
+        - enabled
+      additionalProperties: false
+configuration:
+  type: object
+  properties:
+    supportedUnits:
+      type: array
+      description: Units trigger-feed accepts on this feeder. Omitted means every unit.
+      items:
+        type: string
+        enum:
+          - PORTIONS
+          - CUPS
+          - GRAMS
+          - POUNDS
+          - OUNCES
+  additionalProperties: false
+  description: >-
+    Pet feeders accept a command to trigger a feed. Use the command to start a feeding action from
+    an interface or automation.
 authorization:
   configuration: endpoint:read
   attributes: endpoint:read

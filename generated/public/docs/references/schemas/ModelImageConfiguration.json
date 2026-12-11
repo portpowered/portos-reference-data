@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Image generation configuration.",
+  "properties": {
+    "aspectRatios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Accepted values of `aspectRatio`, written as width:height."
+    },
+    "arbitraryAspectRatio": {
+      "type": "boolean",
+      "description": "True when any width:height ratio is accepted, not only `aspectRatios`."
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "$ref": "/docs/references/schemas/ImageResolution.json"
+      },
+      "description": "Accepted values of `resolution`."
+    },
+    "defaultAspectRatio": {
+      "type": "string",
+      "description": "The ratio the vendor uses when `aspectRatio` is omitted, when it documents one."
+    }
+  },
+  "additionalProperties": false
+}

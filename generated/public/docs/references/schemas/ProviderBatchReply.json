@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Correlated capability reply for one batch item. The header selects the reply schema and the body is validated against it.",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "body"
+  ],
+  "properties": {
+    "header": {
+      "$ref": "/docs/references/schemas/ProviderBatchHeader.json"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

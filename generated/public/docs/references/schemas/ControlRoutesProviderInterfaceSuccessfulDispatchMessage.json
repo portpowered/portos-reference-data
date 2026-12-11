@@ -5,7 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "out",
-  "description": "Response to acknowledge a message was successfully dispatched, it confirms that a message was dispatched, and that the result was successful.",
+  "description": "Response acknowledging that a message was successfully dispatched. It confirms that the message was dispatched and that the result was successful.",
   "type": "object",
   "additionalProperties": false
 }

@@ -1,0 +1,16 @@
+{
+  "description": "Read the body of an individual note.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "noteId"
+  ],
+  "properties": {
+    "noteId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Note identifier from list-notes."
+    }
+  },
+  "title": "NotesProviderInterfaceGetNoteMessage"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Registration display identity bound to a valid pending authorization request. Display names are client claims, not a verification badge.",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "client_name"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "The registered OAuth client identifier."
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Display name captured from the client registration, including CIMD metadata."
+    }
+  }
+}

@@ -31,7 +31,16 @@
     "etag": {
       "type": "string",
       "minLength": 1,
-      "description": "The group etag the client last read. When an earlier operation in the same request changes this group, send the etag that operation reports instead: every operation that changes the group advances its etag by one, and one that changes nothing keeps it.\n"
+      "description": "The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.\n"
+    },
+    "providerSync": {
+      "allOf": [
+        {
+          "$ref": "/docs/references/schemas/EndpointGroupProviderSync.json"
+        }
+      ],
+      "default": "BEST_EFFORT",
+      "description": "Provider synchronization policy; defaults to BEST_EFFORT."
     }
   }
 }

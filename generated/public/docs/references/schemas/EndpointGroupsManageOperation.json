@@ -22,6 +22,12 @@
     },
     {
       "$ref": "/docs/references/schemas/EndpointGroupsSetEnablementOperation.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/EndpointGroupsMoveMemberOperation.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/EndpointGroupsSetGroupRouteEnablementOperation.json"
     }
   ],
   "discriminator": {
@@ -33,7 +39,9 @@
       "ADD_MEMBERS": "/docs/references/schemas/EndpointGroupsAddMembersOperation.json",
       "REMOVE_MEMBERS": "/docs/references/schemas/EndpointGroupsRemoveMembersOperation.json",
       "MERGE_INTO": "/docs/references/schemas/EndpointGroupsMergeIntoOperation.json",
-      "SET_ENABLEMENT": "/docs/references/schemas/EndpointGroupsSetEnablementOperation.json"
+      "SET_ENABLEMENT": "/docs/references/schemas/EndpointGroupsSetEnablementOperation.json",
+      "MOVE_MEMBER": "/docs/references/schemas/EndpointGroupsMoveMemberOperation.json",
+      "SET_GROUP_ROUTE_ENABLEMENT": "/docs/references/schemas/EndpointGroupsSetGroupRouteEnablementOperation.json"
     }
   }
 }

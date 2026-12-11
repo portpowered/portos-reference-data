@@ -1,4 +1,5 @@
 {
+  "description": "Tune the device to a channel.",
   "type": "object",
   "properties": {
     "channel": {

@@ -1,3 +1,4 @@
+description: The soil moisture the sensor measures, with its unit.
 type: object
 properties:
   value:

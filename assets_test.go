@@ -52,4 +52,7 @@ func TestEmbeddedReleaseMatchesManifest(t *testing.T) {
 	if _, err := fs.ReadFile(Files(), "docs/private-design.md"); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatal("unknown public path must be absent")
 	}
+	if _, err := fs.Stat(Files(), "devices"); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatal("the device catalog must not be embedded")
+	}
 }

@@ -1,0 +1,25 @@
+description: The scenes that can be activated on this group or endpoint
+type: object
+properties:
+  scenes:
+    type: array
+    description: Every scene the provider offers here, in provider order
+    items:
+      type: object
+      description: A scene that can be activated
+      properties:
+        id:
+          type: string
+          minLength: 1
+          description: Scene identifier to pass to the activate message
+        name:
+          type: string
+          description: Human readable scene name
+      required:
+        - id
+        - name
+      additionalProperties: false
+      title: SceneInfo
+required:
+  - scenes
+additionalProperties: false

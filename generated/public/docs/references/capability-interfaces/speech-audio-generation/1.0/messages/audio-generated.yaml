@@ -1,6 +1,6 @@
 description: >-
   The speech audio synthesized by generate-speech, as a short-lived URL or
-  inline base64 according to the request's responseFormat
+  inline base64 according to the request's responseFormat.
 type: object
 required:
   - audio
@@ -8,13 +8,9 @@ properties:
   audio:
     type: object
     description: >-
-      One binary media result (audio or image). Exactly one of `data` (base64,
-      inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is
-      present; the host rejects a result that carries both or neither. A plugin
-      may return the vendor's fetchable `url` without `expiresAt`; the host
-      always fetches it, republishes or inlines the bytes as the caller's
-      `responseFormat` asks, and fills `byteLength`, so callers never see a
-      vendor URL.
+      One binary media result (audio, image or video). Exactly one of `data`
+      (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is
+      present.
     properties:
       mimeType:
         type: string
@@ -27,6 +23,7 @@ properties:
           - image/png
           - image/jpeg
           - image/webp
+          - video/mp4
         example: audio/mpeg
       byteLength:
         type: integer

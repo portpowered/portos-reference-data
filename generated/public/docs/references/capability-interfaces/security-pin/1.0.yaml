@@ -22,7 +22,7 @@ messages:
         pin:
           type: string
           writeOnly: true
-          description: Credential preserved as a string. Redact from diagnostics and persisted history.
+          description: The code entered on the keypad. Leading zeros are kept.
         kind:
           type: string
           enum:
@@ -53,23 +53,19 @@ messages:
         id:
           type: string
           minLength: 1
-          description: Opaque record ID; never the PIN value.
+          description: The PIN record to delete.
       required:
         - id
       additionalProperties: false
   - name: pin-operation-result
     description: >-
-      Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not
-      dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the
-      requested ID. FAILED requires a safe code; other statuses forbid code. Never include
-      credentials or raw vendor errors.
+      Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion; FAILED
+      carries a safe code. Never includes credentials or raw vendor errors.
     directionality: out
     schema:
       description: >-
-        Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not
-        dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the
-        requested ID. FAILED requires a safe code; other statuses forbid code. Never include
-        credentials or raw vendor errors.
+        Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion;
+        FAILED carries a safe code. Never includes credentials or raw vendor errors.
       type: object
       properties:
         correlationToken:
@@ -160,17 +156,13 @@ messages:
       additionalProperties: false
   - name: query-operation
     description: >-
-      Retrieve an endpoint-scoped PIN operation result by its original correlation token. Enforce
-      caller and endpoint ownership. Return pin-operation-result, preserving the original operation
-      correlation token in its payload and using this query's correlation token in the response
-      header.
+      Retrieve the result of a PIN operation by its original correlation token. Replies with
+      pin-operation-result; only the owning caller and endpoint can read it.
     directionality: in
     schema:
       description: >-
-        Retrieve an endpoint-scoped PIN operation result by its original correlation token. Enforce
-        caller and endpoint ownership. Return pin-operation-result, preserving the original
-        operation correlation token in its payload and using this query's correlation token in the
-        response header.
+        Retrieve the result of a PIN operation by its original correlation token. Replies with
+        pin-operation-result; only the owning caller and endpoint can read it.
       type: object
       properties:
         correlationToken:
@@ -181,15 +173,13 @@ messages:
       additionalProperties: false
   - name: query-pins
     description: >-
-      Query a bounded endpoint-scoped PIN record page. Requires message-send permission.
-      Continuations bind caller, endpoint and page size; return pin-records-report with the request
-      correlation token in its header.
+      Query a bounded page of the endpoint's PIN records. Requires message-send permission. Replies
+      with pin-records-report.
     directionality: in
     schema:
       description: >-
-        Query a bounded endpoint-scoped PIN record page. Requires message-send permission.
-        Continuations bind caller, endpoint and page size; return pin-records-report with the
-        request correlation token in its header.
+        Query a bounded page of the endpoint's PIN records. Requires message-send permission.
+        Replies with pin-records-report.
       type: object
       properties:
         maxResults:
@@ -215,13 +205,13 @@ messages:
         id:
           type: string
           minLength: 1
-          description: Opaque record ID, resolved only within the authorized endpoint.
+          description: The PIN record to change.
         name:
           type: string
         pin:
           type: string
           writeOnly: true
-          description: Credential preserved as a string. Redact from diagnostics and persisted history.
+          description: The code entered on the keypad. Leading zeros are kept.
         validFrom:
           type: string
           format: date-time

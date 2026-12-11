@@ -7,8 +7,9 @@ description: >-
 messages: []
 attributes:
   - name: lock-state
-    description: null
+    description: Whether the window's lock is engaged.
     schema:
+      description: Whether the window's lock is engaged.
       type: object
       properties:
         value:
@@ -20,8 +21,9 @@ attributes:
         - value
       additionalProperties: false
   - name: window-state
-    description: null
+    description: Whether the window is open, closed or tilted.
     schema:
+      description: Whether the window is open, closed or tilted.
       type: object
       properties:
         value:

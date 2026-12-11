@@ -1,1 +1,35 @@
-null
+{
+  "description": "Remote control starts and ends control sessions and sends movement instructions. Use velocity, turning, and duration fields to request movement from a connected device.",
+  "type": "object",
+  "properties": {
+    "minVelocity": {
+      "type": "number",
+      "description": "Lowest accepted move velocity in metres per second. Negative values reverse."
+    },
+    "maxVelocity": {
+      "type": "number",
+      "description": "Highest accepted move velocity in metres per second."
+    },
+    "minOmega": {
+      "type": "number",
+      "description": "Lowest accepted move omega in radians per second. Negative values turn right (clockwise seen from above)."
+    },
+    "maxOmega": {
+      "type": "number",
+      "description": "Highest accepted move omega in radians per second. Positive values turn left (counter-clockwise seen from above)."
+    },
+    "minDuration": {
+      "type": "integer",
+      "description": "Shortest accepted move duration in milliseconds."
+    },
+    "maxDuration": {
+      "type": "integer",
+      "description": "Longest accepted move duration in milliseconds."
+    },
+    "durationIncrement": {
+      "type": "integer",
+      "description": "Granularity of move durations in milliseconds. A move duration must be a whole multiple of it."
+    }
+  },
+  "additionalProperties": false
+}

@@ -5,7 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
-  "description": "The initiate session with offer message is used to initiate an RTC session between the client and an endpoint.  The offer is expected to be a standard RTC SDP (standard description protocol) offer. The offer must contain all ICE candidates for the session to be established.",
+  "description": "Initiates an RTC session between a client and an endpoint with a standard RTC SDP offer.\nThe offer must contain all ICE candidates for the session to be established.",
   "type": "object",
   "required": [
     "sessionId",
@@ -30,9 +30,18 @@
         "$ref": "/docs/references/schemas/RtcSessionAuthorization.json"
       }
     },
+    "sessionMode": {
+      "type": "string",
+      "description": "SINGLE_PEER (default) connects the caller to the endpoint. SHARED joins its shared session (the route must list SHARED in sessionModes); keep the request's hold open while attached.",
+      "enum": [
+        "SINGLE_PEER",
+        "SHARED"
+      ],
+      "default": "SINGLE_PEER"
+    },
     "sessionDuration": {
       "type": "integer",
-      "description": "The duration of the session in seconds. If not provided, the default is 60 seconds. If provided, the session will be terminated after the duration has elapsed. To reestablish the session, the client must initiate a new session with a new offer.",
+      "description": "Session length in seconds, after which the session ends. Defaults to 60 for SINGLE_PEER, or the shared session's remaining lifetime for SHARED.",
       "minimum": 1,
       "maximum": 3600,
       "default": 60,

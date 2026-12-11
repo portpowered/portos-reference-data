@@ -1,4 +1,5 @@
 {
+  "description": "Raise or lower the gain of equalizer bands relative to their current values.",
   "type": "object",
   "required": [
     "bands"

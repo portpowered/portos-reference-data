@@ -5,10 +5,67 @@ description: >-
   Media players select media by its Port OS media ID, play supplied audio or a URI, and control
   playback. Read playback state and use only the commands supported by the connected player.
 messages:
+  - name: add-images
+    description: >-
+      Add base64 images to the slideshow started by show-images, keeping its settings. Refused when
+      no slideshow shows or it would pass 30 images.
+    directionality: in
+    schema:
+      description: >-
+        Add base64 images to the slideshow started by show-images, keeping its settings. Refused
+        when no slideshow shows or it would pass 30 images.
+      type: object
+      properties:
+        images:
+          type: array
+          minItems: 1
+          maxItems: 30
+          description: The images to add, in the order they show.
+          items:
+            type: object
+            description: An image to show on an endpoint with a screen.
+            properties:
+              data:
+                type: string
+                format: byte
+                minLength: 4
+                maxLength: 6990508
+                pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
+                description: >-
+                  Base64 encoded image, at most 5 MiB decoded. A whole request is at most 16 MiB, so
+                  a slideshow of 30 sends screen-sized images (about 300 KB each), not camera
+                  originals.
+                example: /9j/4AAQSkZJRg==
+              mimeType:
+                type: string
+                pattern: ^image/[a-zA-Z0-9.+-]+$
+                description: >-
+                  The image MIME type. The endpoint's supportedImageMimeTypes lists the ones it
+                  shows.
+                example: image/jpeg
+            required:
+              - data
+              - mimeType
+            additionalProperties: false
+            title: PlayableImage
+        position:
+          type: integer
+          minimum: 1
+          maximum: 30
+          description: >-
+            The 1-based slideshow position the first added image takes; the images at and after it
+            move back. Omitted, or past the end, appends the images.
+      required:
+        - images
+      additionalProperties: false
+      title: MediaPlayerInterfaceAddImagesMessage
   - name: audio
-    description: null
+    description: Audio data the player sends, with the stream ID, sequence, and whether it is the final chunk.
     directionality: out
     schema:
+      description: >-
+        Audio data the player sends, with the stream ID, sequence, and whether it is the final
+        chunk.
       type: object
       properties:
         audioData:
@@ -21,7 +78,7 @@ messages:
           default: false
         sequenceId:
           type: integer
-          description: Number of audio channels
+          description: Sequence ID for this audio stream
         streamId:
           type: string
           description: Audio stream ID
@@ -44,9 +101,14 @@ messages:
           minimum: 0
       additionalProperties: false
   - name: audio-stream
-    description: null
+    description: >-
+      A chunk of an audio stream the player sends, with its stream ID and sequence, and whether it
+      is the final chunk.
     directionality: out
     schema:
+      description: >-
+        A chunk of an audio stream the player sends, with its stream ID and sequence, and whether it
+        is the final chunk.
       type: object
       properties:
         streamId:
@@ -86,31 +148,48 @@ messages:
       type: object
       additionalProperties: false
   - name: next
-    description: null
+    description: Skip to the next item.
     directionality: in
     schema:
+      description: Skip to the next item.
       type: object
       additionalProperties: false
   - name: pause
-    description: null
+    description: Pause playback.
     directionality: in
     schema:
+      description: Pause playback.
       type: object
       additionalProperties: false
   - name: play-audio
     description: >-
-      Play a base64 encoded audio object on the endpoint. Requires audio output support; RTSP or SDP
-      alone does not establish playback support.
+      Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url
+      of audio the host already holds. Requires audio output support.
     directionality: in
     schema:
       description: >-
-        Play a base64 encoded audio object on the endpoint. Requires audio output support; RTSP or
-        SDP alone does not establish playback support.
+        Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media
+        url of audio the host already holds. Requires audio output support.
       type: object
       properties:
         audio:
           type: object
-          description: An audio object to play on an endpoint with audio output.
+          description: >-
+            Audio to play on an endpoint with audio output: either base64 `data` with `mimeType`, or
+            a `url` that this Port OS host issued and has not expired, such as `audio.url` from
+            generate-speech.
+          oneOf:
+            - required:
+                - data
+                - mimeType
+            - required:
+                - url
+              not:
+                anyOf:
+                  - required:
+                      - data
+                  - required:
+                      - mimeType
           properties:
             data:
               type: string
@@ -118,26 +197,49 @@ messages:
               minLength: 4
               maxLength: 13981016
               pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
-              description: Base64 encoded audio, at most 10 MiB decoded.
+              description: >-
+                Base64 encoded audio, at most 10 MiB decoded. Send with `mimeType`, and never with
+                `url`.
               example: UklGRg==
             mimeType:
               type: string
               pattern: ^audio/[a-zA-Z0-9.+-]+$
-              description: The audio MIME type, such as audio/wav or audio/mpeg.
+              description: >-
+                The audio MIME type of `data`, such as audio/wav or audio/mpeg. Omit it with `url`;
+                the hosted media states its own type.
               example: audio/wav
-          required:
-            - data
-            - mimeType
+            url:
+              type: string
+              minLength: 1
+              maxLength: 2048
+              description: >-
+                A Port OS media URL, valid until its `expiresAt`, such as `audio.url` from
+                `speech-audio-generation/generate-speech`. The audio behind it must be at most 10
+                MiB. Send it without `data` and `mimeType`.
+              example: >-
+                https://portos.example/media/audio/5d0b0f5e-2c0e-4e6b-8f43-7a36f0e0a1aa.1780000000.mp3.0123abcd
           additionalProperties: false
           title: PlayableAudio
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: >-
+            Optional name an endpoint may show as now-playing name; endpoints without a display
+            ignore it.
       required:
         - audio
       additionalProperties: false
       title: MediaPlayerInterfacePlayAudioMessage
   - name: play-media
-    description: null
+    description: >-
+      Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the app
+      is playing it; confirm with a fresh read of the media-player state.
     directionality: in
     schema:
+      description: >-
+        Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the
+        app is playing it; confirm with a fresh read of the media-player state.
       type: object
       properties:
         mediaId:
@@ -147,32 +249,34 @@ messages:
           example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
           pattern: >-
             ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
-          description: >
-            Exact provider resource identity. The canonical form is
-            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id,
-            with no URI version. Spotify emits audio track, playlist, album, artist, show and
-            episode identities. The prior authority remains readable. YouTube and YouTube Music
-            share provider youtube, with video/video and video/channel resource kinds. Copy an ID
-            returned by search or library discovery; do not send a search phrase as an ID. See
-            https://portoperatingsystem.com/docs/media.
+          description: >-
+            Exact provider resource identity,
+            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+            Copy it from search or library discovery; never send a search phrase.
       required:
         - mediaId
       additionalProperties: false
   - name: play
-    description: null
+    description: Start or resume playback.
     directionality: in
     schema:
+      description: Start or resume playback.
       type: object
       additionalProperties: false
   - name: play-uri
-    description: null
+    description: >-
+      Play route-supported public HTTPS audio without transcoding or catalog-page resolution.
+      Delivery does not prove audible playback.
     directionality: in
     schema:
+      description: >-
+        Play route-supported public HTTPS audio without transcoding or catalog-page resolution.
+        Delivery does not prove audible playback.
       type: object
       properties:
         uri:
           type: string
-          description: Public HTTPS URI of the audio to play
+          description: Public HTTPS audio URI without credentials.
           format: uri
           minLength: 1
         title:
@@ -180,14 +284,13 @@ messages:
           description: Optional title for display or logging purposes
         sourceType:
           description: >-
-            URI transport semantics. Omission retains FILE behavior. LIVE_STREAM requires explicit
-            live source support on the selected route; it must not be interpreted as a finite clip.
+            FILE by default. LIVE_STREAM requires declared live support, with separate formats; it
+            is not a finite clip.
           allOf:
             - type: string
               description: >-
                 Transport source kind for play-uri. FILE is finite externally hosted audio;
-                LIVE_STREAM is continuous live audio and requires explicit route support. Neither
-                value resolves a catalog provider identity.
+                LIVE_STREAM is continuous live audio and needs explicit route support.
               enum:
                 - FILE
                 - LIVE_STREAM
@@ -199,16 +302,132 @@ messages:
       required:
         - uri
       additionalProperties: false
-  - name: previous
-    description: null
+  - name: play-video
+    description: >-
+      Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires a
+      supportedVideoMimeTypes entry for the video's mimeType.
     directionality: in
     schema:
+      description: >-
+        Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires
+        a supportedVideoMimeTypes entry for the video's mimeType.
+      type: object
+      properties:
+        video:
+          type: object
+          description: A video object to play on an endpoint with a screen.
+          properties:
+            data:
+              type: string
+              format: byte
+              minLength: 4
+              maxLength: 13981016
+              pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
+              description: Base64 encoded video, at most 10 MiB decoded.
+              example: AAAAIGZ0eXBpc29t
+            mimeType:
+              type: string
+              pattern: ^video/[a-zA-Z0-9.+-]+$
+              description: The video MIME type. The endpoint's supportedVideoMimeTypes lists the ones it plays.
+              example: video/mp4
+          required:
+            - data
+            - mimeType
+          additionalProperties: false
+          title: PlayableVideo
+        loop:
+          type: boolean
+          default: false
+          description: Repeat the video until it is paused or stopped. False plays it once.
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Optional name shown as now-playing name, so a state read can tell which video plays.
+      required:
+        - video
+      additionalProperties: false
+      title: MediaPlayerInterfacePlayVideoMessage
+  - name: playback-result
+    description: >-
+      State of the endpoint's own player right after play-video, play-audio, show-images, add-images
+      or remove-images took effect, for endpoints that reply to those commands.
+    directionality: out
+    schema:
+      description: >-
+        State of the endpoint's own player right after play-video, play-audio, show-images,
+        add-images or remove-images took effect, for endpoints that reply to those commands.
+      type: object
+      properties:
+        playbackState:
+          type: string
+          description: The current playback state
+          enum:
+            - PLAYING
+            - PAUSED
+            - STOPPED
+            - LOADING
+            - ERROR
+        name:
+          type: string
+          description: The now-playing name, such as the slideshow title.
+        queuePosition:
+          type: integer
+          minimum: 1
+          description: The 1-based position of the current item in the queue, such as the image on screen.
+        queueLength:
+          type: integer
+          minimum: 1
+          description: How many items the queue holds, such as the images in the slideshow.
+        secondsPerImage:
+          type: integer
+          minimum: 2
+          maximum: 60
+          description: How long each image of a slideshow shows.
+        loop:
+          type: boolean
+          description: Whether the slideshow or video starts over after its last item.
+      required:
+        - playbackState
+      additionalProperties: false
+      title: MediaPlayerInterfacePlaybackResultMessage
+  - name: previous
+    description: Go back to the previous item.
+    directionality: in
+    schema:
+      description: Go back to the previous item.
       type: object
       additionalProperties: false
-  - name: rewind
-    description: null
+  - name: remove-images
+    description: >-
+      Remove images from the show-images slideshow by their 1-based positions. Refused when no
+      slideshow shows or a position is past its end; removing every image stops it.
     directionality: in
     schema:
+      description: >-
+        Remove images from the show-images slideshow by their 1-based positions. Refused when no
+        slideshow shows or a position is past its end; removing every image stops it.
+      type: object
+      properties:
+        positions:
+          type: array
+          minItems: 1
+          maxItems: 30
+          uniqueItems: true
+          description: The 1-based positions of the images to remove, all counted before any is removed.
+          items:
+            type: integer
+            minimum: 1
+            maximum: 30
+      required:
+        - positions
+      additionalProperties: false
+      title: MediaPlayerInterfaceRemoveImagesMessage
+  - name: rewind
+    description: Rewind the current item.
+    directionality: in
+    schema:
+      description: Rewind the current item.
       type: object
       additionalProperties: false
   - name: search-and-play
@@ -261,9 +480,10 @@ messages:
         - query
       additionalProperties: false
   - name: seek
-    description: null
+    description: Jump to a position in the current item, in milliseconds.
     directionality: in
     schema:
+      description: Jump to a position in the current item, in milliseconds.
       type: object
       properties:
         positionMilliseconds:
@@ -273,10 +493,73 @@ messages:
       required:
         - positionMilliseconds
       additionalProperties: false
-  - name: skip-backward
-    description: null
+  - name: show-images
+    description: >-
+      Show base64 images as a slideshow on the endpoint's screen, replacing what its own player
+      plays. Requires a supportedImageMimeTypes entry for every image's mimeType.
     directionality: in
     schema:
+      description: >-
+        Show base64 images as a slideshow on the endpoint's screen, replacing what its own player
+        plays. Requires a supportedImageMimeTypes entry for every image's mimeType.
+      type: object
+      properties:
+        images:
+          type: array
+          minItems: 1
+          maxItems: 30
+          description: The images in the order they show.
+          items:
+            type: object
+            description: An image to show on an endpoint with a screen.
+            properties:
+              data:
+                type: string
+                format: byte
+                minLength: 4
+                maxLength: 6990508
+                pattern: ^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$
+                description: >-
+                  Base64 encoded image, at most 5 MiB decoded. A whole request is at most 16 MiB, so
+                  a slideshow of 30 sends screen-sized images (about 300 KB each), not camera
+                  originals.
+                example: /9j/4AAQSkZJRg==
+              mimeType:
+                type: string
+                pattern: ^image/[a-zA-Z0-9.+-]+$
+                description: >-
+                  The image MIME type. The endpoint's supportedImageMimeTypes lists the ones it
+                  shows.
+                example: image/jpeg
+            required:
+              - data
+              - mimeType
+            additionalProperties: false
+            title: PlayableImage
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Optional name shown as now-playing name, so a state read can tell which slideshow shows.
+        secondsPerImage:
+          type: integer
+          minimum: 2
+          maximum: 60
+          default: 8
+          description: How long each image shows before the next.
+        loop:
+          type: boolean
+          default: false
+          description: Start over after the last image. False stops paused on the last image.
+      required:
+        - images
+      additionalProperties: false
+      title: MediaPlayerInterfaceShowImagesMessage
+  - name: skip-backward
+    description: Skip backward in the current item by a number of milliseconds.
+    directionality: in
+    schema:
+      description: Skip backward in the current item by a number of milliseconds.
       type: object
       properties:
         deltaPositionMilliseconds:
@@ -285,9 +568,10 @@ messages:
           minimum: 0
       additionalProperties: false
   - name: skip-forward
-    description: null
+    description: Skip forward in the current item by a number of milliseconds.
     directionality: in
     schema:
+      description: Skip forward in the current item by a number of milliseconds.
       type: object
       properties:
         deltaPositionMilliseconds:
@@ -296,49 +580,39 @@ messages:
           minimum: 0
       additionalProperties: false
   - name: start-over
-    description: null
+    description: Restart the current item from the beginning.
     directionality: in
     schema:
+      description: Restart the current item from the beginning.
       type: object
       additionalProperties: false
   - name: stop
-    description: null
+    description: Stop playback.
     directionality: in
     schema:
+      description: Stop playback.
       type: object
       additionalProperties: false
   - name: transfer-playback
     description: >-
-      Move the current playback session of the destination route's connected provider account to
-      this one destination, preserving playing or paused state and media context. Select an
-      advertised destination route. This affects that account's current session; it does not copy
-      media, restart playback, transfer between providers or accounts, or fan out to group members.
-      Read fresh source and destination state before and after dispatch to verify the move. An
-      unavailable target requires an explicit choice of another destination.
+      Move the destination route's current playback session, with its playing or paused state and
+      media context, to this destination. Does not copy media or cross providers or accounts.
     directionality: in
     schema:
       description: >-
-        Move the current playback session of the destination route's connected provider account to
-        this one destination, preserving playing or paused state and media context. Select an
-        advertised destination route. This affects that account's current session; it does not copy
-        media, restart playback, transfer between providers or accounts, or fan out to group
-        members. Read fresh source and destination state before and after dispatch to verify the
-        move. An unavailable target requires an explicit choice of another destination.
+        Move the destination route's current playback session, with its playing or paused state and
+        media context, to this destination. Does not copy media or cross providers or accounts.
       type: object
       additionalProperties: false
 attributes:
   - name: clip-status
     description: >-
-      Latest admitted vendor observation for the latest physical-player clip attempt. This is
-      separate from ordinary group playback. Missing, expired or revoked observations are
-      unavailable, never inferred completion. Command acceptance alone supplies no value; physical
-      clips do not support pause or resume.
+      Latest vendor observation for the latest clip attempt on the physical player, separate from
+      group playback. Unavailable when missing or expired; completion is never inferred.
     schema:
       description: >-
-        Latest admitted vendor observation for the latest physical-player clip attempt. This is
-        separate from ordinary group playback. Missing, expired or revoked observations are
-        unavailable, never inferred completion. Command acceptance alone supplies no value; physical
-        clips do not support pause or resume.
+        Latest vendor observation for the latest clip attempt on the physical player, separate from
+        group playback. Unavailable when missing or expired; completion is never inferred.
       type: object
       properties:
         value:
@@ -378,9 +652,8 @@ attributes:
             provenance:
               type: object
               description: >-
-                Assurance of passive Sonos telemetry. Header authentication, exact issued-command
-                correlation and ordering do not authenticate the event body. This is never proof of
-                audible delivery or authority for automatic controls.
+                Assurance of passive Sonos telemetry. The body is not authenticated, so it is never
+                proof of audible delivery.
               properties:
                 integration:
                   type: string
@@ -434,10 +707,8 @@ attributes:
             nativeIdentity:
               type: object
               description: >-
-                Observed Sonos music-service coordinates for the current item, scoped to the
-                reporting route and authorized connection. This identity is not a portable catalog
-                ID, playable URL or authorization to play content. Preserve opaque values exactly;
-                do not decode or log them.
+                Observed Sonos music-service coordinates for the current item. Not a portable
+                catalog ID or playable URL; keep the opaque values exactly as reported.
               required:
                 - integration
                 - objectId
@@ -517,31 +788,69 @@ attributes:
           example: portos-media://portoperatingsystem.com/spotify/audio/track/Ab123
           pattern: >-
             ^(portos-media://(portpowered[.]com|portoperatingsystem[.]com)/[a-z][a-z0-9_-]*/(audio|video|image)/[a-z][a-z0-9_-]*/([^/?#\s]|%[0-9A-Fa-f]{2})+|https?://[^\s]+|portos://[^\s]+)$
-          description: >
-            Exact provider resource identity. The canonical form is
-            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id,
-            with no URI version. Spotify emits audio track, playlist, album, artist, show and
-            episode identities. The prior authority remains readable. YouTube and YouTube Music
-            share provider youtube, with video/video and video/channel resource kinds. Copy an ID
-            returned by search or library discovery; do not send a search phrase as an ID. See
-            https://portoperatingsystem.com/docs/media.
+          description: >-
+            Exact provider resource identity,
+            portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id.
+            Copy it from search or library discovery; never send a search phrase.
         contextMediaId:
           $ref: '#/properties/mediaId'
         name:
           type: string
+        provider:
+          description: >-
+            Media service holding the active session, when the route can name it. Omitted when the
+            app is not a known service; use appId then.
+          allOf:
+            - type: string
+              description: >-
+                Media service identifier. A provider enum value does not imply that every endpoint
+                supports that service; use the endpoint's advertised provider lists.
+              enum:
+                - SPOTIFY
+                - AMAZON_MUSIC
+                - APPLE_MUSIC
+                - AUDIBLE
+                - TUNE_IN
+                - PANDORA
+                - IHEART_RADIO
+                - SIRIUSXM
+                - DEEZER
+                - TIDAL
+                - YOUTUBE
+                - NETFLIX
+                - PRIME_VIDEO
+                - DAILYMOTION
+        appId:
+          type: string
+          minLength: 1
+          description: >-
+            Device-native identifier of the app that holds the session, such as an Android package
+            name (com.google.android.youtube.tv). Opaque; compare for equality only.
         positionMs:
           description: >-
-            Provider-observed position within the current media item in milliseconds. Omitted when
-            unknown. Compare fresh observations with media identity and playback state; a track
-            transition does not prove continuity.
+            Provider-observed position within the current media item, in milliseconds. Omitted when
+            unknown.
           type: integer
           minimum: 0
+        queuePosition:
+          description: >-
+            1-based position of the current item in the session's queue, such as the image a
+            show-images slideshow shows. Omitted when the session has no queue the route can read.
+          type: integer
+          minimum: 1
+        queueLength:
+          description: >-
+            Number of items in the session's queue, such as the images of a show-images slideshow.
+            Omitted when the session has no queue the route can read.
+          type: integer
+          minimum: 1
       required:
         - active
       additionalProperties: false
   - name: playback-speed
-    description: null
+    description: The playback speed as a multiplier, where 1.0 is normal speed.
     schema:
+      description: The playback speed as a multiplier, where 1.0 is normal speed.
       type: object
       properties:
         value:
@@ -553,8 +862,9 @@ attributes:
         - value
       additionalProperties: false
   - name: playback-state
-    description: null
+    description: Whether the player is playing, paused or stopped.
     schema:
+      description: Whether the player is playing, paused or stopped.
       type: object
       properties:
         value:
@@ -577,9 +887,7 @@ configuration:
   properties:
     supportedMediaResources:
       type: array
-      description: >-
-        Exact play-media URI combinations accepted by this route. Member or endpoint unions do not
-        imply support by every route.
+      description: Accepted play-media URIs for this route only, not member or endpoint unions.
       items:
         title: SupportedMediaResource
         description: A provider, media type and resource-kind combination accepted by a control route.
@@ -608,9 +916,7 @@ configuration:
     supportedAudioProviders:
       type: array
       uniqueItems: true
-      description: >-
-        Audio services accepted by search-and-play on this endpoint. These describe command support,
-        not active subscriptions.
+      description: Search-and-play audio services, not active subscriptions.
       items:
         type: string
         description: >-
@@ -634,9 +940,7 @@ configuration:
     supportedVideoProviders:
       type: array
       uniqueItems: true
-      description: >-
-        Video services accepted by search-and-play on this endpoint. These describe command support,
-        not installed applications or active subscriptions.
+      description: Search-and-play video services, not installed apps/subscriptions.
       items:
         $ref: '#/properties/supportedAudioProviders/items'
     defaultAudioProvider:
@@ -658,7 +962,6 @@ configuration:
           - STOPPED
           - LOADING
           - ERROR
-      description: Supported playback states
     supportedPlaybackSpeeds:
       type: array
       items:
@@ -690,7 +993,6 @@ configuration:
           - VIDEO
           - IMAGE
           - PLAYLIST
-      description: List of supported media types
     supportedFormats:
       type: array
       items:
@@ -707,7 +1009,9 @@ configuration:
           - JPG
           - PNG
           - GIF
-      description: List of supported media formats
+      description: >-
+        Formats the route accepts per command. FILE and LIVE_STREAM can differ; see
+        supportedMediaResources and the per-command MIME type lists.
     maxPlaylistSize:
       type: integer
       description: Maximum number of items in a playlist
@@ -728,15 +1032,13 @@ configuration:
       type: array
       uniqueItems: true
       description: >-
-        Exact source kinds accepted by play-uri on this route. With URI support, omission admits
-        FILE only; an empty list admits none. LIVE_STREAM must be explicitly listed. This does not
-        resolve provider catalog identities.
+        Source kinds play-uri accepts on this route. Omitted admits FILE only; an empty list admits
+        none. LIVE_STREAM must be listed explicitly.
       items:
         type: string
         description: >-
           Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is
-          continuous live audio and requires explicit route support. Neither value resolves a
-          catalog provider identity.
+          continuous live audio and needs explicit route support.
         enum:
           - FILE
           - LIVE_STREAM
@@ -745,6 +1047,22 @@ configuration:
       description: >-
         Audio MIME types accepted by play-audio. Advertise play-audio only when audio output is
         supported.
+      items:
+        type: string
+    supportedVideoMimeTypes:
+      type: array
+      uniqueItems: true
+      description: >-
+        Video MIME types accepted by play-video. Advertise play-video only when the endpoint has a
+        screen that plays them.
+      items:
+        type: string
+    supportedImageMimeTypes:
+      type: array
+      uniqueItems: true
+      description: >-
+        Image MIME types accepted by show-images and add-images. Advertise those messages only when
+        the endpoint has a screen that shows them.
       items:
         type: string
     maxAudioDurationSeconds:
@@ -760,10 +1078,8 @@ configuration:
         - CLIP
         - QUEUE
       description: >-
-        CLIP means finite immediate play-audio playback, which may interrupt or duck current
-        content. QUEUE means finite controllable play-audio playback that replaces the current
-        playback session. Neither mode appends to an existing queue, resolves a provider track, or
-        establishes a live stream.
+        How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current
+        content; QUEUE is controllable finite playback that replaces the current session.
   additionalProperties: false
   title: MediaPlayerInterfaceConfiguration
 authorization:

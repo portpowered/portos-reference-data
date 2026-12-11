@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.",
   "type": "object",
   "additionalProperties": false
 }

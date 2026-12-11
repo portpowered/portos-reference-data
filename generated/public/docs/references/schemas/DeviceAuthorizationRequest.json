@@ -13,6 +13,12 @@
       "type": "string",
       "description": "Space-separated list of scopes requested by the client",
       "example": "read write"
+    },
+    "resource": {
+      "type": "string",
+      "format": "uri",
+      "description": "The protected resource the token is for (RFC 8707), such as this server's MCP endpoint. A device authorization with a resource redeems for the same resource-bound access token the authorization code grant mints. It must name a protected resource of this server, or the request fails with invalid_target.",
+      "example": "https://api.portoperatingsystem.com/mcp"
     }
   }
 }

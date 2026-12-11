@@ -5,6 +5,7 @@
   "x-version": "1.0",
   "x-type": "message",
   "x-directionality": "in",
+  "description": "Move the covering to a tilt position, in hundredths of a percent where 10000 is 100%.",
   "type": "object",
   "properties": {
     "tiltPercent100thsValue": {

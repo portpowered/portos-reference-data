@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Writable provider relationship kind. MEMBER_OF is an output-only projection maintained by group resolution; native membership is reported through GroupRoute.memberPluginRouteIds.",
+  "enum": [
+    "IS_PART_OF",
+    "CAN_CONTROL",
+    "LOCATED_IN"
+  ],
+  "x-enum-varnames": [
+    "PluginDiscoveryRelationshipTypeIsPartOf",
+    "PluginDiscoveryRelationshipTypeCanControl",
+    "PluginDiscoveryRelationshipTypeLocatedIn"
+  ]
+}

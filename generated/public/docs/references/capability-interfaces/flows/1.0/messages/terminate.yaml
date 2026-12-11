@@ -1,3 +1,4 @@
+description: Stop a running flow, optionally gracefully and with cleanup.
 type: object
 properties:
   flowId:

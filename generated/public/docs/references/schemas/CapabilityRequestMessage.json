@@ -22,6 +22,12 @@
       "$ref": "/docs/references/schemas/ApplicationLauncherInterfaceStopApplicationMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/AssistantSessionInterfaceEndSessionMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/AssistantSessionInterfaceStartSessionMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/AuthorizationInterfaceRefreshTokensMessageEnvelope.json"
     },
     {
@@ -49,19 +55,28 @@
       "$ref": "/docs/references/schemas/BrightnessInterfaceSetBrightnessMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/CalendarProviderInterfaceListCalendarsMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/CalendarProviderInterfaceListEventsMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/CameraInterfaceGetEventImageMessageEnvelope.json"
     },
     {
-      "$ref": "/docs/references/schemas/CameraInterfacePtzControlMessageEnvelope.json"
+      "$ref": "/docs/references/schemas/CameraInterfaceMovePtzMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/CameraInterfaceSetMotionDetectionMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/CameraInterfaceStartStreamingMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/CameraInterfaceStepPtzMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/CameraInterfaceStopPtzMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/CameraInterfaceStopStreamingMessageEnvelope.json"
@@ -86,6 +101,9 @@
     },
     {
       "$ref": "/docs/references/schemas/ColorTemperatureInterfaceSetColorTemperatureMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ColorTemperatureInterfaceSetRelativeColorTemperatureMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/ContactsProviderInterfaceListContactsMessageEnvelope.json"
@@ -119,6 +137,9 @@
     },
     {
       "$ref": "/docs/references/schemas/EqualizerInterfaceSetModeMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/FacialExpressionInterfaceShowExpressionMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/FanControlInterfaceSetModeMessageEnvelope.json"
@@ -160,6 +181,24 @@
       "$ref": "/docs/references/schemas/FlowsInterfaceTerminateMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceCloseSurfaceMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceGetComponentsMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceGetSurfaceMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceShowSurfaceMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/GenerativeUiInterfaceUpdateSurfaceMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ImageGenerationInterfaceGenerateImageMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/InputInterfaceNavigateInputMessageEnvelope.json"
     },
     {
@@ -176,6 +215,9 @@
     },
     {
       "$ref": "/docs/references/schemas/LockInterfaceUnlockMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaPlayerInterfaceAddImagesMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceFastForwardMessageEnvelope.json"
@@ -199,7 +241,13 @@
       "$ref": "/docs/references/schemas/MediaPlayerInterfacePlayUriMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/MediaPlayerInterfacePlayVideoMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/MediaPlayerInterfacePreviousMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaPlayerInterfaceRemoveImagesMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceRewindMessageEnvelope.json"
@@ -209,6 +257,9 @@
     },
     {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceSeekMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaPlayerInterfaceShowImagesMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaPlayerInterfaceSkipBackwardMessageEnvelope.json"
@@ -253,10 +304,34 @@
       "$ref": "/docs/references/schemas/MediaPlaylistInterfaceUnfollowPlaylistMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/MediaQueueInterfaceAddToQueueMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaQueueInterfaceGetQueueMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MediaQueueInterfacePlayQueueMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/MediaSearchInterfaceGetMediaMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/MediaSearchInterfaceSearchMediaMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/ModelCatalogInterfaceQueryModelsMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/MusicGenerationInterfaceGenerateMusicMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceGetNoteMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceListNoteFoldersMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/NotesProviderInterfaceListNotesMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/NotificationInterfaceNotificationScheduleMessageEnvelope.json"
@@ -265,10 +340,22 @@
       "$ref": "/docs/references/schemas/NotificationInterfaceNotificationTriggerMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/OvenInterfaceSetTargetTemperatureMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/OvenInterfaceStopMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/PercentageInterfaceAdjustPercentageMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/PercentageInterfaceSetPercentageMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PetFeederInterfaceSetCallRepetitionsMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PetFeederInterfaceSetSlowFeedMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/PetFeederInterfaceTriggerFeedMessageEnvelope.json"
@@ -287,6 +374,15 @@
     },
     {
       "$ref": "/docs/references/schemas/PowerLevelInterfaceSetPowerLevelMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfaceCancelJobMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfaceGetJobMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/PrinterInterfacePrintDocumentMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/PumpConfigurationAndControlInterfaceSetModeMessageEnvelope.json"
@@ -328,10 +424,10 @@
       "$ref": "/docs/references/schemas/RemoteControlInterfaceStopSessionMessageEnvelope.json"
     },
     {
-      "$ref": "/docs/references/schemas/RemoteControlInterfaceUnaryMoveMessageEnvelope.json"
+      "$ref": "/docs/references/schemas/RoboticVacuumCleanerInterfaceCleanRoomMessageEnvelope.json"
     },
     {
-      "$ref": "/docs/references/schemas/RoboticVacuumCleanerInterfaceCleanRoomMessageEnvelope.json"
+      "$ref": "/docs/references/schemas/RoboticVacuumCleanerInterfaceGoToPointMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RoboticVacuumCleanerInterfacePauseMessageEnvelope.json"
@@ -361,10 +457,31 @@
       "$ref": "/docs/references/schemas/RouteDiscoveryInterfaceSetGroupRouteNameMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/RtcSessionInterfaceCompleteSessionWithAnswerMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/RtcSessionInterfaceDisconnectSessionMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/RtcSessionInterfaceInitiateSessionForAnswerMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/RtcSessionInterfaceInitiateSessionWithOfferMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceCompleteViewingWithAnswerMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceSendViewingDataMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceStopViewingMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewSessionForAnswerMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/RtcViewerInterfaceViewSessionWithOfferMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/RtspSessionInterfaceStartSessionMessageEnvelope.json"
@@ -376,7 +493,13 @@
       "$ref": "/docs/references/schemas/SceneInterfaceActivateMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/SceneInterfaceCreateSceneMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/SceneInterfaceDeactivateMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SceneInterfaceDeleteSceneMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/SecurityPanelInterfaceArmMessageEnvelope.json"
@@ -418,6 +541,18 @@
       "$ref": "/docs/references/schemas/SpeechSynthesizerInterfaceSpeakMessageEnvelope.json"
     },
     {
+      "$ref": "/docs/references/schemas/SpeechToSpeechInterfaceConvertSpeechMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SystemCommandsInterfaceAuthLinkDisconnectMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SystemCommandsInterfaceAuthLinkRefreshMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/SystemCommandsInterfaceGatewayPushMessageEnvelope.json"
+    },
+    {
       "$ref": "/docs/references/schemas/TextInterfaceTextMessageEnvelope.json"
     },
     {
@@ -428,6 +563,9 @@
     },
     {
       "$ref": "/docs/references/schemas/ThermostatInterfaceSetThermostatModeMessageEnvelope.json"
+    },
+    {
+      "$ref": "/docs/references/schemas/TouchInputInterfaceTapMessageEnvelope.json"
     },
     {
       "$ref": "/docs/references/schemas/WaterHeaterInterfaceSetModeMessageEnvelope.json"

@@ -33,6 +33,13 @@
     "resourceId": {
       "type": "string",
       "description": "The resource the failure applies to, when it is not the operation's primary target."
+    },
+    "errors": {
+      "type": "array",
+      "description": "Typed validation failures inside this operation when one report contains several rejected routes, interfaces or relationships.",
+      "items": {
+        "$ref": "/docs/references/schemas/SynchronizationItemError.json"
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "description": "Set the cleaning mode the vacuum uses.",
   "type": "object",
   "properties": {
     "mode": {

@@ -1,23 +1,61 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "plugin",
+        "manifestDocument"
+      ],
+      "not": {
+        "required": [
+          "connection"
+        ]
+      }
+    },
+    {
+      "required": [
+        "connection"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "plugin"
+            ]
+          },
+          {
+            "required": [
+              "manifestDocument"
+            ]
+          },
+          {
+            "required": [
+              "applePushNotificationSecret"
+            ]
+          },
+          {
+            "required": [
+              "secretReferenceId"
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "properties": {
+    "connection": {
+      "$ref": "/docs/references/schemas/ConnectionPluginRegistrationRequest.json"
+    },
+    "manifestDocument": {
+      "$ref": "/docs/references/schemas/PluginManifestDocument.json"
+    },
     "plugin": {
-      "$ref": "/docs/references/schemas/Plugin.json"
+      "$ref": "/docs/references/schemas/PluginInput.json"
     },
     "applePushNotificationSecret": {
-      "type": "object",
-      "description": "APNS authentication token secret (required when creating an APPLE_PUSH_NOTIFICATION plugin with new credentials)",
-      "properties": {
-        "keyId": {
-          "type": "string",
-          "description": "The Apple Push Notification key ID"
-        },
-        "authKey": {
-          "type": "string",
-          "description": "The Apple Push Notification private key (P8 file contents)"
-        }
-      }
+      "$ref": "/docs/references/schemas/ApplePushNotificationSecret.json"
     },
     "secretReferenceId": {
       "type": "string",

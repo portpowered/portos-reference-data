@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Quoted strong entity tag read from the resource. The wildcard is accepted only when the owning operation explicitly permits it.",
+  "minLength": 1
+}

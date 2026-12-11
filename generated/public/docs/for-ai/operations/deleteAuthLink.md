@@ -1,18 +1,16 @@
 # deleteAuthLink
 
-DELETE `/auth-links`
+DELETE `/auth-links/{id}`
 
-Delete Auth Link
+Delete an auth link
 
-Deletes an auth link
-
-Requires a signed user/session or the existing authenticated client flow. The anonymous DCR delegated device profile cannot invoke this operation.
+Deletes the link and derived routes atomically. The response is retained for 24 hours under the caller's key.
 
 ## Authorization
 
 ```yaml
-path: /auth-links
-runtimePath: /auth-links
+path: /auth-links/{id}
+runtimePath: /auth-links/{id}
 method: DELETE
 operationId: deleteAuthLink
 security:
@@ -25,42 +23,50 @@ resourcePermissionRequired: true
 ## Complete operation contract
 
 ```yaml
-path: /auth-links
+path: /auth-links/{id}
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: Full auth link ID, URL encoded as one path segment.
+    schema:
+      type: string
 delete:
   operationId: deleteAuthLink
+  summary: Delete an auth link
   tags:
     - Auth Links
   description: >-
-    Deletes an auth link
-
-
-    Requires a signed user/session or the existing authenticated client flow. The anonymous DCR
-    delegated device profile cannot invoke this operation.
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: /docs/references/schemas/DeleteAuthLinkRequest.json
-        example:
-          id: port1/principals/user123/resources/abc-123
-  responses:
-    '200':
-      description: Auth link deleted successfully
-    '400':
-      description: Invalid request payload
-    '500':
-      description: Internal server error
+    Deletes the link and derived routes atomically. The response is retained for 24 hours under the
+    caller's key.
+  parameters:
+    - $ref: /docs/references/parameters/IdempotencyKey.json
+    - $ref: /docs/references/parameters/IfMatch.json
   x-portos-delegated: false
   x-portos-resource-permission: true
   security:
     - oauth2: []
     - bearerAuth: []
-  summary: Delete Auth Link
+  responses:
+    '200':
+      description: Auth link deleted.
+    '400':
+      description: Missing or invalid Idempotency-Key or a DELETE body.
+    '404':
+      description: Auth link not found.
+    '409':
+      description: An identical key is in flight.
+    '412':
+      description: The resource changed since If-Match.
+    '422':
+      description: The key was used for a different payload.
+    '428':
+      description: If-Match is required.
 ```
 
 ## Linked components
 
-- [DeleteAuthLinkRequest.json](/docs/references/schemas/DeleteAuthLinkRequest.json)
+- [IdempotencyKey.json](/docs/references/parameters/IdempotencyKey.json)
+- [IfMatch.json](/docs/references/parameters/IfMatch.json)
 
 Follow only the linked components needed for this operation. [Schema directory](/docs/for-ai/schemas.md). [Auth guide](/docs/for-ai/guides/authentication-and-dcr.md).

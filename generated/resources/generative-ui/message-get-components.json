@@ -1,0 +1,9 @@
+{
+  "externalDocs": {
+    "description": "A2UI component reference",
+    "url": "https://a2ui.org/reference/components/"
+  },
+  "description": "List the components, catalog ids, payload limit and screen of this device. Call this first; it works while the device sleeps.",
+  "type": "object",
+  "additionalProperties": false
+}

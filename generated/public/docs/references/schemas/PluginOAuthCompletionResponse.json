@@ -3,7 +3,10 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "authLinkId"
+    "authLinkId",
+    "id",
+    "etag",
+    "status"
   ],
   "properties": {
     "authLinkId": {
@@ -13,6 +16,21 @@
         }
       ],
       "description": "Canonical ID of the committed connection, including a newly created connection."
+    },
+    "id": {
+      "type": "string",
+      "description": "Server-assigned immutable authorization request resource ID."
+    },
+    "etag": {
+      "type": "string",
+      "description": "Strong stored version of this request resource."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "SUCCEEDED"
+      ],
+      "description": "This request completed its operation. A code link or MFA challenge still requires the user to finish provider authorization."
     }
   }
 }

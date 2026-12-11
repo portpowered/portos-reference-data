@@ -1,3 +1,6 @@
+description: >-
+  Whether the device detects a person, and the methods (audio or video) used to
+  detect them.
 type: object
 properties:
   value:

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Provider synchronization policy. BEST_EFFORT asks declared providers first and saves local fallback intent on failure. FAIL_ON_PROVIDER_ERROR fails the customer batch on a failed supported dispatch while retaining received provider truth. PORTOS_ONLY changes local intent. Undeclared messages are reported as NOT_SUPPORTED and do not prevent local changes.",
+  "enum": [
+    "PORTOS_ONLY",
+    "BEST_EFFORT",
+    "FAIL_ON_PROVIDER_ERROR"
+  ],
+  "default": "BEST_EFFORT",
+  "x-enum-varnames": [
+    "EndpointGroupProviderSyncPortosOnly",
+    "EndpointGroupProviderSyncBestEffort",
+    "EndpointGroupProviderSyncFailOnProviderError"
+  ]
+}

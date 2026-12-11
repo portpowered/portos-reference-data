@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clientId"
+  ],
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "clientSecret": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "writeOnly": true,
+      "description": "Required for a new client or a changed clientId. Omit on replacement to retain the encrypted secret for the unchanged clientId."
+    }
+  }
+}

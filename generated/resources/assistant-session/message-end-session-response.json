@@ -1,0 +1,17 @@
+{
+  "description": "The assistant's state after end-session, IDLE unless the microphone latch is set.",
+  "type": "object",
+  "required": [
+    "state"
+  ],
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "MUTED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

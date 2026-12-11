@@ -1,3 +1,6 @@
+description: >-
+  How far a barrier, such as a garage door or gate, is open, as a percentage
+  from 0 to 100.
 type: object
 properties:
   value:

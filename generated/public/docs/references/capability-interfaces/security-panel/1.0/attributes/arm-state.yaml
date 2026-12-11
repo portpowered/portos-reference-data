@@ -1,3 +1,4 @@
+description: Whether the security panel is armed away, armed stay, armed night or disarmed.
 type: object
 properties:
   value:

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "description": "Atomic batch of static endpoint group management operations. Operations are applied in order inside one transaction; either all commit or none do. `requestId` values must be unique within the request. Physical control is never part of this request. Every operation that writes a group advances its etag by one, so a later operation on a group already written in the same request must send the etag the earlier operation reports; each result reports the group's etag right after its operation.\n",
+  "description": "One bounded batch of intended group changes. Contradictory edits return 400 before provider dispatch; list position does not turn the batch into a procedural program. requestId values must be unique. Every reference to a group uses the same starting etag. Provider messages run before one final transaction reconciles received truth and commits permitted customer intent, advancing each meaningfully changed group once. Results use final committed etags.",
   "additionalProperties": false,
   "required": [
     "operations"
@@ -10,7 +10,7 @@
     "validateOnly": {
       "type": "boolean",
       "default": false,
-      "description": "When true, runs authorization and validation and returns what would happen, writing nothing. A validate-only request neither requires nor consumes an `Idempotency-Key`.\n"
+      "description": "When true, runs authorization and validation and returns what would happen, writing nothing and sending no provider messages. Dispatches are PLANNED or NOT_SUPPORTED. A validate-only request neither requires nor consumes an `Idempotency-Key`.\n"
     },
     "operations": {
       "type": "array",

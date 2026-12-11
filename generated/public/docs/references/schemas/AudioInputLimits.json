@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "What an audio input accepts.",
+  "required": [
+    "formats"
+  ],
+  "properties": {
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Accepted media types of the input."
+    },
+    "minSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Shortest accepted duration, when the model has one."
+    },
+    "maxSeconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Longest accepted duration, when the model has one."
+    },
+    "maxBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Largest accepted input in decoded bytes."
+    }
+  },
+  "additionalProperties": false
+}

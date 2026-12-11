@@ -1,3 +1,4 @@
+description: The temperature the thermostat is set to hold, with its scale.
 type: object
 properties:
   value:
